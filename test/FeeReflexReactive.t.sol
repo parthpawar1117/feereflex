@@ -134,9 +134,41 @@ contract FeeReflexReactiveTest is Test {
         rc.react(swapLog(BASE, BASE_PM, LEAD_ID, SQRT_1, 1));
     }
 
-    function test_noCallbackUntilBothPricesKnown() public {
+    /// Regression (found in the fork rehearsal): right after deployment nobody has swapped on our
+    /// own pool, so its price is unknown. The first lead move must still reach the hook.
+    function test_firstLeadMovePushesBeforeGuardedPriceKnown() public {
         lead(sqrtFromBps(200), 10);
-        assertEq(sys.callbackCount(), 0);
+        assertEq(sys.callbackCount(), 1);
+        // ...and a burst right after is still de-duplicated
+        lead(sqrtFromBps(201), 11);
+        assertEq(sys.callbackCount(), 1);
+    }
+
+    function test_guardedSwapReArmsExpiredReference() public {
+        guarded(SQRT_1);
+        lead(sqrtFromBps(200), 1); // push #1
+        vm.warp(block.timestamp + 61); // hook's reference has expired
+        guarded(SQRT_1); // our pool trades, still 2% away from the true price
+        assertEq(sys.callbackCount(), 2, "expired reference must be re-armed from the last lead price");
+        ISystemContract.CallbackConfiguration_V_1_0 memory c = sys.callbackAt(1);
+        (,, uint160 ref, uint256 originBlock,) =
+            abi.decode(_args(c.payload), (address, bytes32, uint160, uint256, uint256));
+        assertEq(ref, sqrtFromBps(200));
+        assertEq(originBlock, 1, "re-armed reference keeps the lead block it came from");
+    }
+
+    function test_guardedSwapWithFreshReferenceIsNoOp() public {
+        guarded(SQRT_1);
+        lead(sqrtFromBps(200), 1);
+        guarded(sqrtFromBps(100)); // arb half-closes the gap; hook already has a fresh reference
+        assertEq(sys.callbackCount(), 1);
+    }
+
+    function _args(bytes memory payload) internal pure returns (bytes memory out) {
+        out = new bytes(payload.length - 4);
+        for (uint256 i; i < out.length; i++) {
+            out[i] = payload[i + 4];
+        }
     }
 
     function test_smallGapDoesNothing() public {
@@ -210,6 +242,57 @@ contract FeeReflexReactiveTest is Test {
         inv.react(swapLog(BASE, BASE_PM, LEAD_ID, FeeMath.invertSqrtPrice(p), 1));
         vm.stopPrank();
         assertApproxEqRel(inv.leadSqrtPriceX96(), p, 1e9);
+    }
+
+    // ------------------------------------------------------------------ gas (paid in REACT on Lasna)
+    /// Gas of react() for the two paths that dominate cost on a busy lead pool: a swap that does
+    /// NOT trigger a callback (most of them, thanks to de-duplication) and one that does.
+    function test_gas_react() public {
+        guarded(SQRT_1);
+        lead(sqrtFromBps(200), 1); // warm up: first push
+
+        IReactive.LogRecord memory quiet = swapLog(BASE, BASE_PM, LEAD_ID, sqrtFromBps(201), 2);
+        vm.prank(SYSTEM);
+        uint256 g0 = gasleft();
+        rc.react(quiet);
+        uint256 quietGas = g0 - gasleft();
+
+        IReactive.LogRecord memory push = swapLog(BASE, BASE_PM, LEAD_ID, sqrtFromBps(300), 3);
+        vm.prank(SYSTEM);
+        g0 = gasleft();
+        rc.react(push);
+        uint256 pushGas = g0 - gasleft();
+
+        emit log_named_uint("react(): lead swap, no callback", quietGas);
+        emit log_named_uint("react(): lead swap, callback requested", pushGas);
+        assertEq(sys.callbackCount(), 2);
+    }
+
+    function test_hookConfirmationIsRecorded() public {
+        IReactive.LogRecord memory l;
+        l.chainId = UNICHAIN;
+        l.contractAddress = HOOK;
+        l.topic0 = uint256(keccak256("ReferenceSet(bytes32,uint160,uint256,uint256,uint256)"));
+        l.topic1 = uint256(GUARD_ID);
+        l.data = abi.encode(sqrtFromBps(200), uint256(42), uint256(0), uint256(0));
+        feed(l);
+        assertEq(rc.confirmedRef(), sqrtFromBps(200));
+    }
+
+    function test_confirmationFromAnotherContractIsIgnored() public {
+        IReactive.LogRecord memory l;
+        l.chainId = UNICHAIN;
+        l.contractAddress = address(0xBAD); // same event, wrong emitter
+        l.topic0 = uint256(keccak256("ReferenceSet(bytes32,uint160,uint256,uint256,uint256)"));
+        l.data = abi.encode(sqrtFromBps(200), uint256(42), uint256(0), uint256(0));
+        feed(l);
+        assertEq(rc.confirmedRef(), 0);
+    }
+
+    function test_coverDebtIsCallable() public {
+        vm.deal(address(rc), 1 ether);
+        rc.coverDebt(); // MockSystem reports zero debt: must not revert or move funds
+        assertEq(address(rc).balance, 1 ether);
     }
 
     function test_rejectsBadTuning() public {

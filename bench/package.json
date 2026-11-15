@@ -1,0 +1,16 @@
+{
+  "name": "feereflex-bench",
+  "private": true,
+  "type": "module",
+  "description": "Live benchmark for FeeReflex: full-loop latency and LP savings vs arbitrageur speed",
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "status": "node status.ts",
+    "run": "node run.ts",
+    "summary": "node summary.ts",
+    "relay-sim": "node relay-sim.ts"
+  },
+  "dependencies": {
+    "viem": "2.57.13"
+  }
+}

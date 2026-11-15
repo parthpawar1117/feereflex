@@ -11,8 +11,11 @@ the project well enough to explain it in an interview or a demo video.
 | 3 | [Reactive Network](03-reactive-network.md) | Subscriptions, `react()`, callbacks, the proxy, paying for gas |
 | 4 | [FeeReflex design decisions](04-design-decisions.md) | Why every rule in our contracts is the way it is |
 | 5 | [Testing like a pro](05-testing.md) | Foundry, fuzzing, mocks, and the economic A/B test |
+| 6 | [Deploying across three chains](06-deploy.md) | Deployment order, mining a hook address, fork rehearsals, funding |
+| 7 | [Benchmarking honestly](07-benchmark.md) | What the live benchmark measures, how, and its limits |
+| 8 | [What went wrong](08-what-went-wrong.md) | Nine real bugs, how each was caught, and the pattern behind it |
 
-Coming next, as we build them: deployment and hook-address mining, then live benchmarking.
+Also read: [results](../RESULTS.md) · [architecture](../ARCHITECTURE.md) · [threat model](../SECURITY.md) · [judge Q&A](../JUDGE-QA.md) · [your tasks](../YOUR-TASKS.md) · [demo script](../DEMO-SCRIPT.md)
 
 ## Vocabulary cheat-sheet
 

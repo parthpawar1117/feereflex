@@ -15,6 +15,7 @@ import {PoolId, PoolIdLibrary} from "v4-core/src/types/PoolId.sol";
 import {BalanceDelta} from "v4-core/src/types/BalanceDelta.sol";
 import {FixedPointMathLib} from "solmate/src/utils/FixedPointMathLib.sol";
 import {FeeReflexHook} from "../src/FeeReflexHook.sol";
+import {HookMiner} from "../script/lib/HookMiner.sol";
 
 /// Tests run against a REAL Uniswap v4 PoolManager deployed locally by v4-core's Deployers.
 contract FeeReflexHookTest is Test, Deployers {
@@ -38,7 +39,9 @@ contract FeeReflexHookTest is Test, Deployers {
     });
 
     function defaultConfig() internal pure returns (FeeReflexHook.Config memory) {
-        return FeeReflexHook.Config({baseFee: 3000, maxFee: 50_000, captureBps: 6000, minGapBps: 10, refTtl: 60});
+        return FeeReflexHook.Config({
+            baseFee: 3000, maxFee: 50_000, captureBps: 6000, minGapBps: 10, maxTrustedGapBps: 1000, refTtl: 60
+        });
     }
 
     function setUp() public {
@@ -49,7 +52,9 @@ contract FeeReflexHookTest is Test, Deployers {
         // low 14 bits are exactly BEFORE_INITIALIZE | BEFORE_SWAP. (On a real chain we mine a
         // CREATE2 salt for this; in tests Foundry can place code anywhere.)
         address flags = address(uint160(Hooks.BEFORE_INITIALIZE_FLAG | Hooks.BEFORE_SWAP_FLAG) ^ (0x4444 << 144));
-        deployCodeTo("FeeReflexHook.sol:FeeReflexHook", abi.encode(manager, PROXY, defaultConfig()), flags);
+        deployCodeTo(
+            "FeeReflexHook.sol:FeeReflexHook", abi.encode(manager, PROXY, address(this), defaultConfig()), flags
+        );
         hook = FeeReflexHook(payable(flags));
         hook.setReactive(REACTIVE);
 
@@ -118,6 +123,133 @@ contract FeeReflexHookTest is Test, Deployers {
         (uint24 fee, bool toxic,) = hook.quoteFee(guardedId, true); // selling token0 moves price down, away
         assertEq(fee, 3000);
         assertFalse(toxic);
+    }
+
+    function test_implausibleGap_isDistrusted() public {
+        // A reference 25% away from our pool within seconds: treat as a manipulated lead pool.
+        pushRef(sqrtOf(1.25e18), 1);
+        (uint24 fee, bool toxic, uint256 gap) = hook.quoteFee(guardedId, false);
+        assertGt(gap, 1000);
+        assertEq(fee, 3000);
+        assertFalse(toxic);
+    }
+
+    function test_rejectsBadConfig() public {
+        FeeReflexHook.Config memory c = defaultConfig();
+        c.maxTrustedGapBps = c.minGapBps; // must be strictly above the noise floor
+        vm.expectRevert(FeeReflexHook.BadConfig.selector);
+        hook.setConfig(c);
+        c = defaultConfig();
+        c.baseFee = 60_000; // above maxFee
+        vm.expectRevert(FeeReflexHook.BadConfig.selector);
+        hook.setConfig(c);
+    }
+
+    function test_onlyOwnerCanConfigure() public {
+        vm.prank(address(0xDEAD));
+        vm.expectRevert(FeeReflexHook.NotOwner.selector);
+        hook.setConfig(defaultConfig());
+    }
+
+    /// Gas the hook adds to every swap on the guarded pool (paid by swappers on Unichain).
+    function test_gas_beforeSwap() public {
+        pushRef(sqrtOf(1.02e18), 1);
+        vm.prank(address(manager));
+        uint256 g0 = gasleft();
+        hook.beforeSwap(
+            address(this),
+            guardedKey,
+            IPoolManager.SwapParams({zeroForOne: false, amountSpecified: -1e18, sqrtPriceLimitX96: MAX_PRICE_LIMIT}),
+            ZERO_BYTES
+        );
+        emit log_named_uint("beforeSwap() gas, toxic path, cold", g0 - gasleft());
+        vm.prank(PROXY);
+        g0 = gasleft();
+        hook.setReference(REACTIVE, guardedId, sqrtOf(1.03e18), 2, block.timestamp);
+        emit log_named_uint("setReference() gas (callback execution)", g0 - gasleft());
+    }
+
+    /// The deploy script's salt mining, end to end: mined address == CREATE2 result, and the hook's
+    /// own constructor check (validateHookPermissions) accepts it. Then a pool can use it.
+    function test_hookMiner_findsDeployableAddress() public {
+        uint160 flags = Hooks.BEFORE_INITIALIZE_FLAG | Hooks.BEFORE_SWAP_FLAG;
+        bytes memory args = abi.encode(manager, PROXY, address(this), defaultConfig());
+        (address predicted, bytes32 salt) = HookMiner.find(address(this), flags, type(FeeReflexHook).creationCode, args);
+        FeeReflexHook mined = new FeeReflexHook{salt: salt}(manager, PROXY, address(this), defaultConfig());
+        assertEq(address(mined), predicted);
+        assertEq(uint160(address(mined)) & HookMiner.FLAG_MASK, flags);
+        initPool(currency0, currency1, IHooks(address(mined)), LPFeeLibrary.DYNAMIC_FEE_FLAG, SQRT_PRICE_1_1);
+    }
+
+    function test_hookAtWrongAddress_reverts() public {
+        // Deployed with plain CREATE: the address bits are random, so the constructor must refuse.
+        vm.expectRevert();
+        new FeeReflexHook(manager, PROXY, address(this), defaultConfig());
+    }
+
+    // ------------------------------------------------------------------ paying for callbacks
+    function test_callbackProxyCanCollectPayment() public {
+        vm.deal(address(hook), 1 ether);
+        vm.prank(PROXY);
+        hook.pay(0.1 ether);
+        assertEq(PROXY.balance, 0.1 ether);
+        assertEq(address(hook).balance, 0.9 ether);
+    }
+
+    function test_onlyCallbackProxyCanCollectPayment() public {
+        vm.deal(address(hook), 1 ether);
+        vm.prank(address(0xBAD));
+        vm.expectRevert(FeeReflexHook.NotCallbackProxy.selector);
+        hook.pay(0.1 ether);
+    }
+
+    function test_coverDebtPaysExactlyTheProxyDebt() public {
+        vm.deal(address(hook), 1 ether);
+        vm.mockCall(PROXY, abi.encodeWithSignature("debt(address)", address(hook)), abi.encode(0.003 ether));
+        vm.prank(address(0x1234)); // anyone may trigger it: funds can only go to the proxy
+        hook.coverDebt();
+        assertEq(PROXY.balance, 0.003 ether);
+    }
+
+    function test_onlyOwnerCanWithdraw() public {
+        vm.deal(address(hook), 1 ether);
+        vm.prank(address(0xBAD));
+        vm.expectRevert(FeeReflexHook.NotOwner.selector);
+        hook.withdraw(1 ether);
+        uint256 before = address(this).balance;
+        hook.withdraw(0.4 ether);
+        assertEq(address(this).balance - before, 0.4 ether);
+    }
+
+    function test_unusedHookEntryPointsRevert() public {
+        IPoolManager.ModifyLiquidityParams memory mp;
+        IPoolManager.SwapParams memory sp;
+        BalanceDelta zero;
+        vm.expectRevert(FeeReflexHook.HookNotImplemented.selector);
+        hook.afterInitialize(address(0), guardedKey, 0, 0);
+        vm.expectRevert(FeeReflexHook.HookNotImplemented.selector);
+        hook.beforeAddLiquidity(address(0), guardedKey, mp, "");
+        vm.expectRevert(FeeReflexHook.HookNotImplemented.selector);
+        hook.afterAddLiquidity(address(0), guardedKey, mp, zero, zero, "");
+        vm.expectRevert(FeeReflexHook.HookNotImplemented.selector);
+        hook.beforeRemoveLiquidity(address(0), guardedKey, mp, "");
+        vm.expectRevert(FeeReflexHook.HookNotImplemented.selector);
+        hook.afterRemoveLiquidity(address(0), guardedKey, mp, zero, zero, "");
+        vm.expectRevert(FeeReflexHook.HookNotImplemented.selector);
+        hook.afterSwap(address(0), guardedKey, sp, zero, "");
+        vm.expectRevert(FeeReflexHook.HookNotImplemented.selector);
+        hook.beforeDonate(address(0), guardedKey, 0, 0, "");
+        vm.expectRevert(FeeReflexHook.HookNotImplemented.selector);
+        hook.afterDonate(address(0), guardedKey, 0, 0, "");
+    }
+
+    function test_hookEntryPointsOnlyCallableByPoolManager() public {
+        IPoolManager.SwapParams memory sp =
+            IPoolManager.SwapParams({zeroForOne: true, amountSpecified: -1, sqrtPriceLimitX96: MIN_PRICE_LIMIT});
+        vm.expectRevert(FeeReflexHook.NotPoolManager.selector);
+        hook.beforeSwap(address(this), guardedKey, sp, "");
+        vm.expectRevert(FeeReflexHook.NotPoolManager.selector);
+        hook.beforeInitialize(address(this), guardedKey, SQRT_PRICE_1_1);
     }
 
     function test_tinyGap_isIgnored() public {

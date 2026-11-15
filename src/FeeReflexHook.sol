@@ -72,6 +72,7 @@ contract FeeReflexHook is IHooks {
         uint24 maxFee; // cap for toxic swaps in pips (50000 = 5%)
         uint16 captureBps; // share of the gap charged to toxic swaps (6000 = 60%)
         uint16 minGapBps; // ignore gaps smaller than this (noise)
+        uint16 maxTrustedGapBps; // distrust references implying a bigger gap (manipulated lead pool)
         uint32 refTtl; // seconds a reference stays valid
     }
 
@@ -91,11 +92,16 @@ contract FeeReflexHook is IHooks {
     Config public config;
     mapping(PoolId => Reference) public refs;
 
-    constructor(IPoolManager poolManager_, address callbackProxy_, Config memory config_) {
-        if (address(poolManager_) == address(0) || callbackProxy_ == address(0)) revert ZeroAddress();
+    /// @param owner_ Passed explicitly, NOT msg.sender: the hook is deployed through the CREATE2
+    ///        factory (needed to mine its address), so msg.sender here would be the factory and
+    ///        nobody could ever call setReactive().
+    constructor(IPoolManager poolManager_, address callbackProxy_, address owner_, Config memory config_) {
+        if (address(poolManager_) == address(0) || callbackProxy_ == address(0) || owner_ == address(0)) {
+            revert ZeroAddress();
+        }
         poolManager = poolManager_;
         callbackProxy = callbackProxy_;
-        owner = msg.sender;
+        owner = owner_;
         _setConfig(config_);
         // Reverts unless this contract was deployed at an address whose low bits match exactly
         // these permissions. Catches a mis-mined deploy address before it can be used.
@@ -135,7 +141,10 @@ contract FeeReflexHook is IHooks {
     }
 
     function _setConfig(Config memory c) internal {
-        if (c.baseFee > c.maxFee || c.maxFee > 100_000 || c.captureBps > 10_000 || c.refTtl == 0) {
+        if (
+            c.baseFee > c.maxFee || c.maxFee > 100_000 || c.captureBps > 10_000 || c.refTtl == 0
+                || c.maxTrustedGapBps <= c.minGapBps
+        ) {
             revert BadConfig();
         }
         config = c;
@@ -186,6 +195,10 @@ contract FeeReflexHook is IHooks {
         (uint160 current,,,) = poolManager.getSlot0(id);
         gap = FeeMath.gapBps(r.sqrtPriceX96, current);
         if (gap < c.minGapBps) return (c.baseFee, false, gap);
+        // Fail open: a gap this large in seconds is more likely a manipulated (thin) lead pool than
+        // a real move. Charging normal users up to maxFee on a fake signal is worse than letting a
+        // genuine crash be arbitraged at the base fee, which is just today's status quo.
+        if (gap > c.maxTrustedGapBps) return (c.baseFee, false, gap);
 
         // zeroForOne sells token0, which pushes the price (token1 per token0) DOWN.
         // So it moves toward the reference only when the reference is below the current price.

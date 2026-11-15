@@ -8,8 +8,12 @@ script = "script"
 # Why no fixed `solc` version?
 # Uniswap's PoolManager is pinned to exactly 0.8.26, while reactive-lib-omni needs ^0.8.29.
 # They can never sit in the same compile unit, so we let Foundry pick a compiler per file:
-#   - Unichain side (hook, tests that deploy a PoolManager)  -> 0.8.26
-#   - Lasna side (reactive contract + its tests)              -> 0.8.29+
+#   - anything that imports PoolManager (the hook TESTS)  -> 0.8.26
+#   - everything else, incl. the DEPLOYED hook and reactive contract (the deploy scripts don't
+#     import PoolManager)                                 -> newest installed (0.8.38 for the live
+#     deployment, as recorded by Sourcify)
+# So unit tests run the hook compiled with 0.8.26; the deployed hook bytecode is from 0.8.38 and
+# was exercised end to end by the fork rehearsal and the live benchmark.
 auto_detect_solc = true
 
 # Cancun gives us transient storage (EIP-1153), which v4's PoolManager depends on.

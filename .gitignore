@@ -18,3 +18,13 @@ out/
 
 # Node (benchmark scripts)
 node_modules/
+
+# Fork rehearsals: keep them out of the real deployment records
+# (run rehearsals with FOUNDRY_BROADCAST=broadcast-local, see docs/learn/06-deploy.md)
+broadcast-local/
+deployments/local-fork/
+results/*.log
+deployments/dry-run/
+
+# Foundry internal lock files (not deployment records)
+*.recovery.lock

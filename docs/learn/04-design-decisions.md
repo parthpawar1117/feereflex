@@ -83,6 +83,17 @@ Lasna side, the pool degrades into an ordinary 0.30% pool. It never gets stuck c
 | `maxFee` cap (5%) | A bad reference can never make the pool unusable |
 | `minGapBps` (10 bps) | Don't react to rounding noise |
 | `setReactive` only once | The authentication can't be changed later by a compromised owner key |
+| `maxTrustedGapBps` (10%) | A gap that large in seconds is more likely a manipulated thin lead pool than a real move. Fail open: charge the base fee. See [SECURITY.md](../SECURITY.md) |
+| Owner passed to the constructor | Deploying through the CREATE2 factory makes `msg.sender` the factory (lesson 6) |
+
+## 7. Stage-2 review: what changed after reading the code like a judge
+
+| Change | Why | Evidence |
+|---|---|---|
+| Reactive config moved to `immutable`s, hot state packed | every `react()` is paid in REACT; reading 9 cold storage slots per event was waste | `test_gas_react`: 59,138 → 42,623 gas per non-pushing event (−28%) |
+| Push even when our own pool's price is unknown | right after deployment nobody has swapped on the guarded pool, so the first lead move was silently ignored (found in the fork rehearsal) | `test_firstLeadMovePushesBeforeGuardedPriceKnown` |
+| Guarded-pool swaps re-arm an expired reference | normal user flow can push our pool away from the true price after a reference has expired | `test_guardedSwapReArmsExpiredReference` |
+| Distrust implausible gaps | manipulation resistance | `test_implausibleGap_isDistrusted` |
 
 ## Check yourself
 

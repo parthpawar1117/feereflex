@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "label": "live-first-loop",
+    "startedAt": "2026-11-15T13:47:37.879Z",
+    "commit": "e5246f7",
+    "rpcHosts": {
+      "base": "sepolia.base.org",
+      "uni": "sepolia.unichain.org",
+      "lasna": "lasna-rpc.rnk.dev"
+    },
+    "params": {
+      "delays": [
+        5000
+      ],
+      "repeat": 1,
+      "shockBps": 200,
+      "refTimeoutMs": 90000,
+      "gapMs": 1000,
+      "pollMs": 250
+    },
+    "contracts": {
+      "hook": "0x5323057F37Af59216D7de5CA7c3e965c57f8A080",
+      "reactive": "0xb313C579ba754C1d04046Bd9c47eDdD88daa2eA4",
+      "leadPool": "0x33d3ba4ccca57ab35dace2e36b2186d94853af958311ff9d6bc4fd8d6bed3d00",
+      "guardedPool": "0x1e718e93d536b597e4134dbb9eb6010d8904d4377be6f4287413109b0a273197",
+      "controlPool": "0xec1871fc64f4af562778c9b10d30432f083779b63f27b9aef4071bf9d886e952"
+    },
+    "leadInverted": true
+  },
+  "signConvention": "swapper",
+  "runs": [
+    {
+      "i": 0,
+      "delayMs": 5000,
+      "direction": "up",
+      "gapAtArbBps": 204,
+      "origin": {
+        "tx": "0x2e2cb5b9393511471bd92d229495140ba3edb858da92add708bd88dfb2fc6211",
+        "block": "59142959",
+        "timestamp": 1794750460,
+        "gasUsed": "133563",
+        "sentAtMs": 1794750459197,
+        "minedSeenAtMs": 1794750460882
+      },
+      "lasna": {
+        "tx": "0xde5e984017c9797c14b379acf076c0826c120786e88a751216c828eb37fda300",
+        "block": "8412652",
+        "timestamp": 1794750461,
+        "gasUsed": "156310",
+        "gapBps": 65535,
+        "reason": 1
+      },
+      "callback": {
+        "tx": "0x7a9dba5261d9166229f8112d848a087f1379b6bf27786f2e4fe65872aebdc3ae",
+        "block": "67898036",
+        "timestamp": 1794750464,
+        "gasUsed": "97963",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794750465614,
+        "ref": "4383562199548007509695193408262",
+        "reactTimestamp": 1794750461,
+        "originBlockInEvent": "59142959"
+      },
+      "latency": {
+        "fullLoopChainSec": 4,
+        "fullLoopWallMs": 4732,
+        "lasnaLegSec": 1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 13440,
+          "paidFee": 13440,
+          "tx": "0x63d4879166908d012a5f34cfb5448f52029e8697026ae80e1f880532952e420f",
+          "block": "67898042",
+          "gasUsed": "148213",
+          "sentAtMs": 1794750469611,
+          "profit": "3392399096423627995"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0x21d99124693389ba5ad3048479b8cf9042a77fb7a79bf7e3d78501b0789d2025",
+          "block": "67898043",
+          "gasUsed": "134068",
+          "sentAtMs": 1794750470424,
+          "profit": "22441465861926126028"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1258683178197373712",
+          "rounds": 1
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0
+        }
+      },
+      "refSqrtPriceX96": "4383562199548007509695193408262"
+    }
+  ]
+}

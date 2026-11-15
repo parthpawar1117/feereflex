@@ -20,6 +20,10 @@ import {FeeMath} from "./libraries/FeeMath.sol";
 ///     hook only gets a transaction when it matters.
 ///   - Base Sepolia makes a block every 200 ms; a busy pool emits many Swaps per second. Without
 ///     the de-duplication below we would spam one callback per swap.
+///
+/// Gas: every react() is paid from this contract's REACT balance, and a busy lead pool calls it
+/// several times a second. So all configuration is `immutable` (read from bytecode, ~3 gas each,
+/// instead of a 2,100-gas cold storage read) and the hot state is packed into few slots.
 contract FeeReflexReactive is AbstractReactive {
     // keccak256 of the event signatures. PoolId is a bytes32 under the hood.
     uint256 public constant SWAP_TOPIC =
@@ -27,6 +31,10 @@ contract FeeReflexReactive is AbstractReactive {
     uint256 public constant REFERENCE_SET_TOPIC =
         uint256(keccak256("ReferenceSet(bytes32,uint160,uint256,uint256,uint256)"));
     uint64 public constant CALLBACK_GAS = 250_000;
+
+    uint256 internal constant REASON_GAP_OPENED = 1;
+    uint256 internal constant REASON_REFRESH = 2;
+    uint256 internal constant REASON_DRIFT = 3;
 
     struct Pools {
         uint256 leadChainId;
@@ -46,86 +54,104 @@ contract FeeReflexReactive is AbstractReactive {
         uint32 refTtlSeconds; // must match the hook's refTtl: how long a pushed reference stays live
     }
 
-    Pools public pools;
-    Tuning public tuning;
+    // ------------------------------------------------------------------ configuration (immutable)
+    uint256 public immutable leadChainId;
+    address public immutable leadPoolManager;
+    bytes32 public immutable leadPoolId;
+    uint256 public immutable guardedChainId;
+    address public immutable guardedPoolManager;
+    bytes32 public immutable guardedPoolId;
+    address public immutable hook;
+    bool public immutable leadInverted;
+    uint16 public immutable triggerGapBps;
+    uint16 public immutable resendDeltaBps;
+    uint32 public immutable refreshSeconds;
+    uint32 public immutable refTtlSeconds;
 
+    // ------------------------------------------------------------------ state (packed)
+    // slot 0: written on every lead swap
     uint160 public leadSqrtPriceX96; // already converted to the guarded pool's orientation
+    uint48 public lastSentAt;
+    uint48 public callbacksSent;
+    // slot 1: written on every guarded swap / lead swap
     uint160 public guardedSqrtPriceX96;
+    uint64 public leadOriginBlock; // lead-chain block of the latest lead price we hold
+    // slot 2: written only when we push
     uint160 public lastSentRef;
-    uint256 public lastSentAt;
-    uint256 public lastSentOriginBlock;
+    uint64 public lastSentOriginBlock;
+    // slot 3: written on delivery confirmation
     uint160 public confirmedRef; // last reference the hook confirmed it stored
-    uint256 public callbacksSent;
 
     event LeadPrice(uint160 sqrtPriceX96, uint256 originBlock);
     event GuardedPrice(uint160 sqrtPriceX96, uint256 originBlock);
     event ReferencePushed(uint160 refSqrtPriceX96, uint256 gapBps, uint256 originBlock, uint256 reason);
     event ReferenceConfirmed(uint160 refSqrtPriceX96, uint256 originBlock);
 
-    uint256 internal constant REASON_GAP_OPENED = 1;
-    uint256 internal constant REASON_REFRESH = 2;
-    uint256 internal constant REASON_DRIFT = 3;
-
     error BadTuning();
 
-    constructor(Pools memory pools_, Tuning memory tuning_) payable {
-        if (tuning_.refreshSeconds == 0 || tuning_.refreshSeconds >= tuning_.refTtlSeconds) revert BadTuning();
-        pools = pools_;
-        tuning = tuning_;
+    constructor(Pools memory p, Tuning memory t) payable {
+        if (t.refreshSeconds == 0 || t.refreshSeconds >= t.refTtlSeconds) revert BadTuning();
+        leadChainId = p.leadChainId;
+        leadPoolManager = p.leadPoolManager;
+        leadPoolId = p.leadPoolId;
+        guardedChainId = p.guardedChainId;
+        guardedPoolManager = p.guardedPoolManager;
+        guardedPoolId = p.guardedPoolId;
+        hook = p.hook;
+        leadInverted = p.leadInverted;
+        triggerGapBps = t.triggerGapBps;
+        resendDeltaBps = t.resendDeltaBps;
+        refreshSeconds = t.refreshSeconds;
+        refTtlSeconds = t.refTtlSeconds;
+
         // Topic filters: only Swaps whose indexed `id` (topic1) is OUR pool. The PoolManager is a
         // singleton for every v4 pool on a chain, so without topic1 we'd receive all of them.
         SYSTEM.subscribe(
-            pools_.leadChainId,
-            pools_.leadPoolManager,
+            p.leadChainId, p.leadPoolManager, SWAP_TOPIC, uint256(p.leadPoolId), REACTIVE_IGNORE, REACTIVE_IGNORE
+        );
+        SYSTEM.subscribe(
+            p.guardedChainId,
+            p.guardedPoolManager,
             SWAP_TOPIC,
-            uint256(pools_.leadPoolId),
+            uint256(p.guardedPoolId),
             REACTIVE_IGNORE,
             REACTIVE_IGNORE
         );
         SYSTEM.subscribe(
-            pools_.guardedChainId,
-            pools_.guardedPoolManager,
-            SWAP_TOPIC,
-            uint256(pools_.guardedPoolId),
-            REACTIVE_IGNORE,
-            REACTIVE_IGNORE
-        );
-        SYSTEM.subscribe(
-            pools_.guardedChainId,
-            pools_.hook,
-            REFERENCE_SET_TOPIC,
-            uint256(pools_.guardedPoolId),
-            REACTIVE_IGNORE,
-            REACTIVE_IGNORE
+            p.guardedChainId, p.hook, REFERENCE_SET_TOPIC, uint256(p.guardedPoolId), REACTIVE_IGNORE, REACTIVE_IGNORE
         );
     }
 
     /// @notice Entry point. Only the Reactive system contract may call it.
     function react(LogRecord calldata log_) external onlySystem {
-        Pools memory p = pools;
-
         if (log_.topic0 == SWAP_TOPIC) {
             (,, uint160 sqrtPriceX96,,,) = abi.decode(log_.data, (int128, int128, uint160, uint128, int24, uint24));
 
             if (
-                log_.chainId == p.leadChainId && log_.contractAddress == p.leadPoolManager
-                    && bytes32(log_.topic1) == p.leadPoolId
+                log_.chainId == leadChainId && log_.contractAddress == leadPoolManager
+                    && bytes32(log_.topic1) == leadPoolId
             ) {
-                leadSqrtPriceX96 = p.leadInverted ? FeeMath.invertSqrtPrice(sqrtPriceX96) : sqrtPriceX96;
-                emit LeadPrice(leadSqrtPriceX96, log_.blockNumber);
-                _maybePush(p, log_.blockNumber);
+                uint160 lead = leadInverted ? FeeMath.invertSqrtPrice(sqrtPriceX96) : sqrtPriceX96;
+                leadSqrtPriceX96 = lead;
+                // forge-lint: disable-next-line(unsafe-typecast)
+                leadOriginBlock = uint64(log_.blockNumber); // safe: block numbers fit uint64
+                emit LeadPrice(lead, log_.blockNumber);
+                _maybePush(lead, log_.blockNumber);
             } else if (
-                log_.chainId == p.guardedChainId && log_.contractAddress == p.guardedPoolManager
-                    && bytes32(log_.topic1) == p.guardedPoolId
+                log_.chainId == guardedChainId && log_.contractAddress == guardedPoolManager
+                    && bytes32(log_.topic1) == guardedPoolId
             ) {
                 guardedSqrtPriceX96 = sqrtPriceX96;
                 emit GuardedPrice(sqrtPriceX96, log_.blockNumber);
-                // No push here: a swap on our own pool doesn't change the true price. The hook
-                // already prices it against the reference it holds.
+                // The true price didn't change, but our pool may have moved away from it (normal
+                // user flow). If the hook's reference has expired, re-arm it with the latest lead
+                // price we know. While a fresh reference is live this is a no-op: the hook already
+                // measures the gap against its live price on every swap.
+                uint160 lead = leadSqrtPriceX96;
+                if (lead != 0) _maybePush(lead, leadOriginBlock);
             }
-        } else if (
-            log_.topic0 == REFERENCE_SET_TOPIC && log_.contractAddress == p.hook && log_.chainId == p.guardedChainId
-        ) {
+        } else if (log_.topic0 == REFERENCE_SET_TOPIC && log_.contractAddress == hook && log_.chainId == guardedChainId)
+        {
             (uint160 ref, uint256 originBlock,,) = abi.decode(log_.data, (uint160, uint256, uint256, uint256));
             confirmedRef = ref;
             emit ReferenceConfirmed(ref, originBlock);
@@ -137,37 +163,43 @@ contract FeeReflexReactive is AbstractReactive {
     ///     update it (keeps the hook honest, including when the lead price moves BACK).
     ///   - Else if the two pools are far enough apart, push a reference, unless we pushed one
     ///     recently that is still fresh.
-    function _maybePush(Pools memory p, uint256 originBlock) internal {
-        uint160 lead = leadSqrtPriceX96;
+    ///   - If we've never seen a swap on our own pool, we can't measure the gap; push anyway.
+    ///     The hook compares the reference with its LIVE price on every swap and ignores small
+    ///     gaps, so an unneeded push costs one callback and nothing else. (Without this, the very
+    ///     first price move after deployment was ignored: found in the fork rehearsal.)
+    function _maybePush(uint160 lead, uint256 originBlock) internal {
         uint160 guarded = guardedSqrtPriceX96;
-        if (lead == 0 || guarded == 0) return; // need both prices before deciding anything
 
-        Tuning memory t = tuning;
-        uint256 gap = FeeMath.gapBps(lead, guarded);
-        bool haveRef = lastSentRef != 0;
-        uint256 drift = haveRef ? FeeMath.gapBps(lead, lastSentRef) : type(uint256).max;
+        uint160 sentRef = lastSentRef;
+        uint256 sentAt = lastSentAt;
+        bool haveRef = sentRef != 0;
+        uint256 drift = haveRef ? FeeMath.gapBps(lead, sentRef) : type(uint256).max;
         // Wall-clock seconds, not blocks: on Omni, react() runs in a regular ~1 s Lasna block.
         // forge-lint: disable-next-line(block-timestamp)
-        bool alive = haveRef && block.timestamp < lastSentAt + t.refTtlSeconds; // hook still uses it
+        bool alive = haveRef && block.timestamp < sentAt + refTtlSeconds; // hook still uses it
         // forge-lint: disable-next-line(block-timestamp)
-        bool fresh = haveRef && block.timestamp < lastSentAt + t.refreshSeconds; // no need to refresh
+        bool fresh = haveRef && block.timestamp < sentAt + refreshSeconds; // no need to refresh
 
+        uint256 gap = guarded == 0 ? type(uint16).max : FeeMath.gapBps(lead, guarded); // unknown = "open"
         uint256 reason = 0;
-        if (alive && drift >= t.resendDeltaBps) reason = REASON_DRIFT;
-        else if (gap >= t.triggerGapBps && !fresh) reason = haveRef ? REASON_REFRESH : REASON_GAP_OPENED;
+        if (alive && drift >= resendDeltaBps) reason = REASON_DRIFT;
+        else if (gap >= triggerGapBps && !fresh) reason = haveRef ? REASON_REFRESH : REASON_GAP_OPENED;
         if (reason == 0) return;
 
+        // Safe narrowing: timestamps, counts and block numbers fit uint48/uint64 for millennia.
+        // forge-lint: disable-next-line(unsafe-typecast)
+        lastSentAt = uint48(block.timestamp);
+        callbacksSent += 1;
         lastSentRef = lead;
-        lastSentAt = block.timestamp;
-        lastSentOriginBlock = originBlock;
-        callbacksSent++;
+        // forge-lint: disable-next-line(unsafe-typecast)
+        lastSentOriginBlock = uint64(originBlock);
 
         // The first argument is a placeholder: the callback proxy overwrites it with this
         // contract's address, which is how the hook knows the call really came from us.
         bytes memory payload = abi.encodeWithSignature(
             "setReference(address,bytes32,uint160,uint256,uint256)",
             address(0),
-            p.guardedPoolId,
+            guardedPoolId,
             lead,
             originBlock,
             block.timestamp
@@ -176,7 +208,7 @@ contract FeeReflexReactive is AbstractReactive {
         // forge-lint: disable-next-line(reentrancy-events)
         emit ReferencePushed(lead, gap, originBlock, reason);
         SYSTEM.requestCallbackV_1_0(
-            ISystemContract.CallbackConfiguration_V_1_0(p.guardedChainId, p.hook, CALLBACK_GAS, payload)
+            ISystemContract.CallbackConfiguration_V_1_0(guardedChainId, hook, CALLBACK_GAS, payload)
         );
     }
 

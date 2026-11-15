@@ -1,0 +1,1059 @@
+{
+  "meta": {
+    "label": "live",
+    "startedAt": "2026-11-15T14:03:06.518Z",
+    "commit": "e5246f7",
+    "rpcHosts": {
+      "base": "sepolia.base.org",
+      "uni": "sepolia.unichain.org",
+      "lasna": "lasna-rpc.rnk.dev"
+    },
+    "params": {
+      "delays": [
+        0,
+        2000,
+        4000,
+        6000,
+        10000
+      ],
+      "repeat": 4,
+      "shockBps": 200,
+      "refTimeoutMs": 60000,
+      "gapMs": 3000,
+      "pollMs": 250
+    },
+    "contracts": {
+      "hook": "0x5323057F37Af59216D7de5CA7c3e965c57f8A080",
+      "reactive": "0xb313C579ba754C1d04046Bd9c47eDdD88daa2eA4",
+      "leadPool": "0x33d3ba4ccca57ab35dace2e36b2186d94853af958311ff9d6bc4fd8d6bed3d00",
+      "guardedPool": "0x1e718e93d536b597e4134dbb9eb6010d8904d4377be6f4287413109b0a273197",
+      "controlPool": "0xec1871fc64f4af562778c9b10d30432f083779b63f27b9aef4071bf9d886e952"
+    },
+    "leadInverted": true
+  },
+  "signConvention": "swapper",
+  "runs": [
+    {
+      "i": 0,
+      "delayMs": 0,
+      "direction": "up",
+      "gapAtArbBps": 148,
+      "origin": {
+        "tx": "0xc678cb74b1766087127ecf39203174fe6af53312379eb03a4d706cad65eddfa7",
+        "block": "59147602",
+        "timestamp": 1794751389,
+        "gasUsed": "116435",
+        "sentAtMs": 1794751387773,
+        "minedSeenAtMs": 1794751389027
+      },
+      "lasna": {
+        "tx": "0xe1b882cd2062617ef86e473f07404598daed390698c573e67be8038220a910c1",
+        "block": "8413523",
+        "timestamp": 1794751389,
+        "gasUsed": "106175",
+        "gapBps": 148,
+        "reason": 2
+      },
+      "callback": {
+        "tx": "0xdfc38beea5f9b70bcfffa7ea8c1afeb4af880ef2c90927125f3083499a66c8c1",
+        "block": "67898963",
+        "timestamp": 1794751391,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751392183,
+        "ref": "4438708763888447597517981126609",
+        "reactTimestamp": 1794751389,
+        "originBlockInEvent": "59147602"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 3156,
+        "lasnaLegSec": 0
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 10080,
+          "tx": "0x783ef56a35414191c6cf5592f4d564d1d705a94e7fe30cd2b4c2966b0662230c",
+          "block": "67898966",
+          "gasUsed": "131213",
+          "sentAtMs": 1794751393057,
+          "profit": "-2275534288018074181"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0x81f8a469cef6625a8f999c8251dfbde93e993f55457e155433298c6a0ab5d087",
+          "block": "67898967",
+          "gasUsed": "117000",
+          "sentAtMs": 1794751393935,
+          "profit": "15497268074404672107"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4438708763888447597517981126609"
+    },
+    {
+      "i": 1,
+      "delayMs": 2000,
+      "direction": "down",
+      "gapAtArbBps": 166,
+      "origin": {
+        "tx": "0x6c271686a20465cc956ec64f69a660d342e1f1d2de2ffc46c271471a24f01bfb",
+        "block": "59147690",
+        "timestamp": 1794751406,
+        "gasUsed": "116600",
+        "sentAtMs": 1794751405646,
+        "minedSeenAtMs": 1794751406754
+      },
+      "lasna": {
+        "tx": "0xf36b548fa349142af83519ee336364220cb509a215f0fbb79fc8e36c7d51e8d7",
+        "block": "8413539",
+        "timestamp": 1794751406,
+        "gasUsed": "106100",
+        "gapBps": 166,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0xa9f62475f8fe743864920e17ab884ceb600ffd318aadfefdafe4473d6d5f77f5",
+        "block": "67898980",
+        "timestamp": 1794751408,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751409919,
+        "ref": "4394976576553177567845199135840",
+        "reactTimestamp": 1794751406,
+        "originBlockInEvent": "59147690"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 3165,
+        "lasnaLegSec": 0
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 11160,
+          "tx": "0x0cbb226f02a988a7ee3e6dea3148cadf977690f66bf403b659bee70e0eafd250",
+          "block": "67898983",
+          "gasUsed": "130941",
+          "sentAtMs": 1794751410446,
+          "profit": "-2788142396169253222"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0x0d9c0bb0b543ae8b1eecce9463bb21411fa0a3dccd6d776e663364185eb9e502",
+          "block": "67898984",
+          "gasUsed": "116739",
+          "sentAtMs": 1794751411320,
+          "profit": "14492261640292776279"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4394976576553177567845199135840"
+    },
+    {
+      "i": 2,
+      "delayMs": 4000,
+      "direction": "up",
+      "gapAtArbBps": 173,
+      "origin": {
+        "tx": "0x2c669b8ac947ba1f5ac15ce3c6593c2a81bea67b17e8b4d43c1708a90459103c",
+        "block": "59147776",
+        "timestamp": 1794751424,
+        "gasUsed": "116431",
+        "sentAtMs": 1794751422653,
+        "minedSeenAtMs": 1794751424260
+      },
+      "lasna": {
+        "tx": "0xefbe9b28bd37ebe1034fd60184226d74ed63a905c0089049af84c31b0fb1684b",
+        "block": "8413555",
+        "timestamp": 1794751423,
+        "gasUsed": "106062",
+        "gapBps": 173,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0x97db1145d967222447ed46368241dc031152f49c626dc9017782c6efe8dc9a9c",
+        "block": "67898997",
+        "timestamp": 1794751425,
+        "gasUsed": "80851",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751426289,
+        "ref": "4439596772052556379974450242397",
+        "reactTimestamp": 1794751423,
+        "originBlockInEvent": "59147776"
+      },
+      "latency": {
+        "fullLoopChainSec": 1,
+        "fullLoopWallMs": 2029,
+        "lasnaLegSec": -1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 11580,
+          "paidFee": 11580,
+          "tx": "0xd9f6160a4e5c87289734e9a0c39f998269381dc73945f000f3c68975abd60ecb",
+          "block": "67899003",
+          "gasUsed": "130296",
+          "sentAtMs": 1794751430154,
+          "profit": "2384048712373210313"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0xce7da208df6aff36829e127301ee8211a0baac0aad9462aa79c54cd8312a47ad",
+          "block": "67899004",
+          "gasUsed": "117032",
+          "sentAtMs": 1794751430999,
+          "profit": "15500368458165689569"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1378916028071553974",
+          "rounds": 9,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4439596772052556379974450242397"
+    },
+    {
+      "i": 3,
+      "delayMs": 6000,
+      "direction": "down",
+      "gapAtArbBps": 166,
+      "origin": {
+        "tx": "0x74a1103555a7c2cd99403a4404a423710fce0e824952c4f3f9470ee0a4c5e598",
+        "block": "59148082",
+        "timestamp": 1794751485,
+        "gasUsed": "116660",
+        "sentAtMs": 1794751483904,
+        "minedSeenAtMs": 1794751485127
+      },
+      "lasna": {
+        "tx": "0x86789427bd2d73aa789b8a624fc5f086fdcf27431c405208874aafa82d0d4896",
+        "block": "8413612",
+        "timestamp": 1794751484,
+        "gasUsed": "106088",
+        "gapBps": 166,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0x2e8e849ea044b24054f7f074d8cc4cc85bc4c25317838af6fcd8707a45e44d53",
+        "block": "67899059",
+        "timestamp": 1794751487,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751488795,
+        "ref": "4395855835655013106175580978268",
+        "reactTimestamp": 1794751484,
+        "originBlockInEvent": "59148082"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 3668,
+        "lasnaLegSec": -1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 11160,
+          "paidFee": 11160,
+          "tx": "0xc00a49b5beda6dc2ab4a10b7e8234c068fc34da13601381917a01b00cf5b8868",
+          "block": "67899066",
+          "gasUsed": "130937",
+          "sentAtMs": 1794751492982,
+          "profit": "2381319398284248962"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0xe20ab5f63c68abeb1f6414836492a037204ca2f07304e0af6b6177d99e827d84",
+          "block": "67899066",
+          "gasUsed": "116771",
+          "sentAtMs": 1794751493793,
+          "profit": "14495160962446481785"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1258503780229296433",
+          "rounds": 9,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4395855835655013106175580978268"
+    },
+    {
+      "i": 4,
+      "delayMs": 10000,
+      "direction": "up",
+      "gapAtArbBps": 173,
+      "origin": {
+        "tx": "0x4556be2c39f3c431f40f6120655531fc818795e17a21dd17202c86928c0bace0",
+        "block": "59148391",
+        "timestamp": 1794751547,
+        "gasUsed": "116399",
+        "sentAtMs": 1794751545719,
+        "minedSeenAtMs": 1794751546944
+      },
+      "lasna": {
+        "tx": "0xa601758a28d7e355f1194f74e15ae02cfb7369620efdba212e09eb697d811a36",
+        "block": "8413671",
+        "timestamp": 1794751546,
+        "gasUsed": "106074",
+        "gapBps": 173,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0xf9cc4805740ab65b05c980cb6f909d9ec98e76a12c16e1961902e9aa149b5362",
+        "block": "67899121",
+        "timestamp": 1794751549,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751551109,
+        "ref": "4440484957871596240415955923981",
+        "reactTimestamp": 1794751546,
+        "originBlockInEvent": "59148391"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 4165,
+        "lasnaLegSec": -1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 11580,
+          "paidFee": 11580,
+          "tx": "0xb3a63749840b54a8c16937be9f1d9f8fc66240c2e2b25ec6cd75d687dcd27485",
+          "block": "67899132",
+          "gasUsed": "131181",
+          "sentAtMs": 1794751559443,
+          "profit": "2384525665206307231"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0xf8d960f7d2dadc5d8b61cb43f859b59e3509ce9911c07992bf0b172335cb26ff",
+          "block": "67899133",
+          "gasUsed": "117000",
+          "sentAtMs": 1794751560289,
+          "profit": "15503469462189547659"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1379191894039717621",
+          "rounds": 9,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4440484957871596240415955923981"
+    },
+    {
+      "i": 5,
+      "delayMs": 0,
+      "direction": "down",
+      "gapAtArbBps": 166,
+      "origin": {
+        "tx": "0x05a96bb46789442dff01407f02cde8b6a6cf23c9b0d5aeba0b4d5832c5cea631",
+        "block": "59148721",
+        "timestamp": 1794751613,
+        "gasUsed": "116660",
+        "sentAtMs": 1794751611735,
+        "minedSeenAtMs": 1794751612896
+      },
+      "lasna": {
+        "tx": "0x5c583b3a1c58e85e1fe09020081f11d614f135fecc6e75f2c74d5459349adb5c",
+        "block": "8413733",
+        "timestamp": 1794751612,
+        "gasUsed": "106088",
+        "gapBps": 166,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0xc7777c1b9d55526e39caba041566d301764d6438aee09a293f53da9ff2db7dd6",
+        "block": "67899187",
+        "timestamp": 1794751615,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751617064,
+        "ref": "4396735270661442149063264227958",
+        "reactTimestamp": 1794751612,
+        "originBlockInEvent": "59148721"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 4168,
+        "lasnaLegSec": -1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 11160,
+          "tx": "0x742bb9c4c3a3c63156f590853bee728f260024f252d287eb5e83df057e0695a6",
+          "block": "67899187",
+          "gasUsed": "131001",
+          "sentAtMs": 1794751614748,
+          "profit": "-2789258099409017269"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0x8e9c34d8553af8699d5932af288735fba3ce7a6a8b23d890210a98074d62da67",
+          "block": "67899188",
+          "gasUsed": "116799",
+          "sentAtMs": 1794751615570,
+          "profit": "14498060864638632045"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4396735270661442149063264227958"
+    },
+    {
+      "i": 6,
+      "delayMs": 2000,
+      "direction": "up",
+      "gapAtArbBps": 173,
+      "origin": {
+        "tx": "0x47f09e2fa450ca92191c8473c6f007ec468a84f544e5bb9c71be5ea92a0f9c70",
+        "block": "59148803",
+        "timestamp": 1794751629,
+        "gasUsed": "116431",
+        "sentAtMs": 1794751628221,
+        "minedSeenAtMs": 1794751629351
+      },
+      "lasna": {
+        "tx": "0xe5d0513eb704bad72983dce48eb23fbbf56ba392410c26087482d7f05041b5e9",
+        "block": "8413749",
+        "timestamp": 1794751629,
+        "gasUsed": "106050",
+        "gapBps": 173,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0x6fd12cd90d223416805faec7d44229708e6a61769706b7182d6b4eae77bc3c90",
+        "block": "67899204",
+        "timestamp": 1794751632,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751633611,
+        "ref": "4441373321381108827908302604729",
+        "reactTimestamp": 1794751629,
+        "originBlockInEvent": "59148803"
+      },
+      "latency": {
+        "fullLoopChainSec": 3,
+        "fullLoopWallMs": 4260,
+        "lasnaLegSec": 0
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 11580,
+          "tx": "0x3d87b7600ec39608718e7bedc14c8dd3655e96714631e32d8462cbbd769d9049",
+          "block": "67899206",
+          "gasUsed": "131245",
+          "sentAtMs": 1794751633028,
+          "profit": "-3393100962072869304"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0x12c29ec71222f87649bf657fbadd4dbf95bacf2c79f4e2064d22e887ce1382c4",
+          "block": "67899207",
+          "gasUsed": "117032",
+          "sentAtMs": 1794751633923,
+          "profit": "15506571086600329755"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4441373321381108827908302604729"
+    },
+    {
+      "i": 7,
+      "delayMs": 4000,
+      "direction": "down",
+      "gapAtArbBps": 166,
+      "origin": {
+        "tx": "0xb0f95bd827593327212e1b59541377191c16244ebd79302a3efcbe0c4b89c95e",
+        "block": "59148891",
+        "timestamp": 1794751647,
+        "gasUsed": "116692",
+        "sentAtMs": 1794751645595,
+        "minedSeenAtMs": 1794751647280
+      },
+      "lasna": {
+        "tx": "0x447729b2f87fc009818f6d564faa989d677906dbd0c1a9fa40eca46f0726c213",
+        "block": "8413765",
+        "timestamp": 1794751647,
+        "gasUsed": "106088",
+        "gapBps": 166,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0xb8e3f0024356a6184a592ab86aa9fb17ee493762d38bc5e4035d11ecf70ccc28",
+        "block": "67899221",
+        "timestamp": 1794751649,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751651075,
+        "ref": "4397614881607656173004094353038",
+        "reactTimestamp": 1794751647,
+        "originBlockInEvent": "59148891"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 3795,
+        "lasnaLegSec": 0
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 11160,
+          "paidFee": 11160,
+          "tx": "0x80b70f71921d2622a22f6e61e5fa220d330abb31259cb949e5d686d8b766c42e",
+          "block": "67899226",
+          "gasUsed": "130973",
+          "sentAtMs": 1794751653146,
+          "profit": "2382272307207132068"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0xc847d329b7d423bea9c3df3f9a2bb0d1b3d03ec8274a976a68e75d9363629224",
+          "block": "67899227",
+          "gasUsed": "116803",
+          "sentAtMs": 1794751653961,
+          "profit": "14500961346985276210"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1259007383182565808",
+          "rounds": 9,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4397614881607656173004094353038"
+    },
+    {
+      "i": 8,
+      "delayMs": 6000,
+      "direction": "up",
+      "gapAtArbBps": 173,
+      "origin": {
+        "tx": "0xfeda1106521667f510af09b3e1de1fd8a3c47058c5fdfa546614d1aac9a1b431",
+        "block": "59149212",
+        "timestamp": 1794751711,
+        "gasUsed": "116467",
+        "sentAtMs": 1794751709877,
+        "minedSeenAtMs": 1794751711053
+      },
+      "lasna": {
+        "tx": "0x162abeb83c61b56dfed2a902c54edf5a33b73c2d8fe4df586788fd5a4e262d53",
+        "block": "8413825",
+        "timestamp": 1794751710,
+        "gasUsed": "106074",
+        "gapBps": 173,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0xa1b20a06e2d1a816f72ed85465da00976960e0d2b576de6158c860697849d6a6",
+        "block": "67899285",
+        "timestamp": 1794751713,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751714667,
+        "ref": "4442261862616642901980317894299",
+        "reactTimestamp": 1794751710,
+        "originBlockInEvent": "59149212"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 3614,
+        "lasnaLegSec": -1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 11580,
+          "paidFee": 11580,
+          "tx": "0x482b0ab139eab62fcdea637a088d057076d2a8e51da22bcf15629398c552a999",
+          "block": "67899292",
+          "gasUsed": "131145",
+          "sentAtMs": 1794751719058,
+          "profit": "2385479857149166991"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0xb72c50434c97089134c9aae5addf629fddd6d7771874d81c277c5152cf9be60c",
+          "block": "67899293",
+          "gasUsed": "117032",
+          "sentAtMs": 1794751719895,
+          "profit": "15509673331522154871"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1379743791556344685",
+          "rounds": 9,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4442261862616642901980317894299"
+    },
+    {
+      "i": 9,
+      "delayMs": 10000,
+      "direction": "down",
+      "gapAtArbBps": 166,
+      "origin": {
+        "tx": "0xbfedfb9e6623c73c3b8c9b446e5e192e2630f8cb07ee935c571750916f9d7385",
+        "block": "59149521",
+        "timestamp": 1794751773,
+        "gasUsed": "116632",
+        "sentAtMs": 1794751771590,
+        "minedSeenAtMs": 1794751772985
+      },
+      "lasna": {
+        "tx": "0xb4abbc29fec1ea60dfc5dac571f5d14154d8fadb7682a046503280f931f6c7bf",
+        "block": "8413883",
+        "timestamp": 1794751772,
+        "gasUsed": "106100",
+        "gapBps": 166,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0x60e603ab8d29d9e27696f59f16134e013485c1f52ef5dd2f6e328b037b8b62ed",
+        "block": "67899347",
+        "timestamp": 1794751775,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751777245,
+        "ref": "4398494668528853694901408650945",
+        "reactTimestamp": 1794751772,
+        "originBlockInEvent": "59149521"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 4260,
+        "lasnaLegSec": -1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 11160,
+          "paidFee": 11160,
+          "tx": "0x2377ec5054fafbbafe702a8f96ce6003509128c4579715c24ba841bb86522bda",
+          "block": "67899358",
+          "gasUsed": "130877",
+          "sentAtMs": 1794751785560,
+          "profit": "2382748904652577600"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0xdeedb06842b0e1b5ce69171975d1309bd26402f337591378f5e32209348539d5",
+          "block": "67899360",
+          "gasUsed": "116771",
+          "sentAtMs": 1794751786823,
+          "profit": "14503862409602472029"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1259259260224834648",
+          "rounds": 9,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4398494668528853694901408650945"
+    },
+    {
+      "i": 10,
+      "delayMs": 0,
+      "direction": "up",
+      "gapAtArbBps": 173,
+      "origin": {
+        "tx": "0x9692d430978e549ed5a2f1d9f2ba9558c6ed6fe3d6619776411421a66827da14",
+        "block": "59149855",
+        "timestamp": 1794751839,
+        "gasUsed": "116463",
+        "sentAtMs": 1794751838447,
+        "minedSeenAtMs": 1794751839914
+      },
+      "lasna": {
+        "tx": "0x950e3b771edfa94136b741cd0ad3a25b0b38a7bd0bf8de28fce151c5d6ff097a",
+        "block": "8413946",
+        "timestamp": 1794751839,
+        "gasUsed": "106074",
+        "gapBps": 173,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0xee4f12ea88d3d9dd16e4931adc23fbfceab741a34b14690d39fe81a83dfa06f5",
+        "block": "67899414",
+        "timestamp": 1794751842,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751843570,
+        "ref": "4443150581613754334046371973014",
+        "reactTimestamp": 1794751839,
+        "originBlockInEvent": "59149855"
+      },
+      "latency": {
+        "fullLoopChainSec": 3,
+        "fullLoopWallMs": 3656,
+        "lasnaLegSec": 0
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 11580,
+          "tx": "0xf60c666f9d5bf0d4d7afb8f2151ee79ad3995f433c68326e4c0c8c3a81526b36",
+          "block": "67899414",
+          "gasUsed": "131277",
+          "sentAtMs": 1794751841801,
+          "profit": "-3394458745571096510"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0x7b688d4c5d5d95cbe704660fd6e6be1eee34cea218be8d3b7f919a8608d0c660",
+          "block": "67899415",
+          "gasUsed": "117064",
+          "sentAtMs": 1794751842627,
+          "profit": "15512776197079162671"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4443150581613754334046371973014"
+    },
+    {
+      "i": 11,
+      "delayMs": 2000,
+      "direction": "down",
+      "gapAtArbBps": 166,
+      "origin": {
+        "tx": "0x3ee04c565d7068f45e4538eb8c565740f30c4d5503b76a4249a6c9901a6ed390",
+        "block": "59149935",
+        "timestamp": 1794751855,
+        "gasUsed": "116692",
+        "sentAtMs": 1794751854679,
+        "minedSeenAtMs": 1794751855771
+      },
+      "lasna": {
+        "tx": "0xef878189138dcfcb2764360a536153f4a1c2684f7ab88e70befed66561c73a60",
+        "block": "8413962",
+        "timestamp": 1794751856,
+        "gasUsed": "106088",
+        "gapBps": 166,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0xc5c329a8421d78bcad4d9f14c943afccf5e9f4d9916f6758e560057ce8068fb0",
+        "block": "67899431",
+        "timestamp": 1794751859,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751860389,
+        "ref": "4399374631460240273474540326998",
+        "reactTimestamp": 1794751856,
+        "originBlockInEvent": "59149935"
+      },
+      "latency": {
+        "fullLoopChainSec": 4,
+        "fullLoopWallMs": 4618,
+        "lasnaLegSec": 1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 11160,
+          "tx": "0xc5c34e3547bc76ef22da6026e28dffa16011a6f3f360ce3399c13b40cb5a8b8d",
+          "block": "67899432",
+          "gasUsed": "131001",
+          "sentAtMs": 1794751859416,
+          "profit": "-2790932491436761115"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0x9a43908a845ceed071eef83a7aae2b738eb0ed9aa48a5638d5a33b9a23321efe",
+          "block": "67899433",
+          "gasUsed": "116799",
+          "sentAtMs": 1794751860236,
+          "profit": "14506764052606319073"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4399374631460240273474540326998"
+    },
+    {
+      "i": 12,
+      "delayMs": 4000,
+      "direction": "up",
+      "gapAtArbBps": 173,
+      "origin": {
+        "tx": "0x0697c0d06e2f6426c42a423c4ddd044c02d66e4357711d3b359178c0ebf71ba7",
+        "block": "59150021",
+        "timestamp": 1794751873,
+        "gasUsed": "116399",
+        "sentAtMs": 1794751871719,
+        "minedSeenAtMs": 1794751872931
+      },
+      "lasna": {
+        "tx": "0xd4d2504757714ffb6a528041fac2a1c19d2e56ed544bedec910de0f34d8a2cb4",
+        "block": "8413977",
+        "timestamp": 1794751872,
+        "gasUsed": "106086",
+        "gapBps": 173,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0x44585e679614fe1519a686f19e2a2146e1a8850c412be85c9f32663480af90a2",
+        "block": "67899446",
+        "timestamp": 1794751874,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751875563,
+        "ref": "4444039478408006108829181542160",
+        "reactTimestamp": 1794751872,
+        "originBlockInEvent": "59150021"
+      },
+      "latency": {
+        "fullLoopChainSec": 1,
+        "fullLoopWallMs": 2632,
+        "lasnaLegSec": -1
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 11580,
+          "paidFee": 11580,
+          "tx": "0x157ab5d2510cef009a169d072e27c7d566207c02cb3ef82751763c25b5739397",
+          "block": "67899452",
+          "gasUsed": "131181",
+          "sentAtMs": 1794751878953,
+          "profit": "2386434430921533439"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0x2c9baf118a539323e9334ea64f54f93c0d194c0b867dce98ded0dfa608b8a3cb",
+          "block": "67899453",
+          "gasUsed": "116900",
+          "sentAtMs": 1794751879848,
+          "profit": "15515879683395514157"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1380295909920309749",
+          "rounds": 9,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4444039478408006108829181542160"
+    },
+    {
+      "i": 13,
+      "delayMs": 6000,
+      "direction": "down",
+      "gapAtArbBps": 166,
+      "origin": {
+        "tx": "0x0812464af8512a4243521dd1bcb8fba8a14a04b31d526cac1cdfc8dfa06e8d99",
+        "block": "59150318",
+        "timestamp": 1794751932,
+        "gasUsed": "116692",
+        "sentAtMs": 1794751931114,
+        "minedSeenAtMs": 1794751932573
+      },
+      "lasna": {
+        "tx": "0xeddd152068deaa8045d1ab17cd451499775d4bbe6a8ae9c458f0d6634f360b07",
+        "block": "8414033",
+        "timestamp": 1794751932,
+        "gasUsed": "106100",
+        "gapBps": 166,
+        "reason": 3
+      },
+      "callback": {
+        "tx": "0x46f1b986a5e21449b1a924f20e52d1719ee3b1e14d1a49793bb4ed54ecedead1",
+        "block": "67899506",
+        "timestamp": 1794751934,
+        "gasUsed": "80863",
+        "from": "0xf7e866d726658f6c3f14b8ee537fe268a4d91ddb",
+        "seenAtMs": 1794751935688,
+        "ref": "4400254770437028510667604322959",
+        "reactTimestamp": 1794751932,
+        "originBlockInEvent": "59150318"
+      },
+      "latency": {
+        "fullLoopChainSec": 2,
+        "fullLoopWallMs": 3115,
+        "lasnaLegSec": 0
+      },
+      "arb": {
+        "guarded": {
+          "skipped": false,
+          "quotedFee": 11160,
+          "paidFee": 11160,
+          "tx": "0x4ffec24a4e445ee3755e49eabe0cebc4c2027b0200b69f98d0d05fe9cf742bde",
+          "block": "67899513",
+          "gasUsed": "130909",
+          "sentAtMs": 1794751940401,
+          "profit": "2383702385606818230"
+        },
+        "control": {
+          "skipped": false,
+          "quotedFee": 3000,
+          "paidFee": 3000,
+          "tx": "0xe73b4e0a9ff1d2f3f58cc12347b3300e20030f5329539ed3eec09ed4d0c258b6",
+          "block": "67899514",
+          "gasUsed": "115854",
+          "sentAtMs": 1794751941204,
+          "profit": "14509666276112921093"
+        }
+      },
+      "cleanup": {
+        "guarded": {
+          "profit": "1259763165491037135",
+          "rounds": 9,
+          "reverts": 0
+        },
+        "control": {
+          "profit": "0",
+          "rounds": 0,
+          "reverts": 0
+        }
+      },
+      "refSqrtPriceX96": "4400254770437028510667604322959"
+    }
+  ]
+}
