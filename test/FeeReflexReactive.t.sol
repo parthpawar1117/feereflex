@@ -1,0 +1,222 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.29;
+
+import {Test} from "forge-std/Test.sol";
+import {IReactive} from "reactive-lib/interfaces/IReactive.sol";
+import {ISystemContract} from "reactive-lib/interfaces/ISystemContract.sol";
+import {AbstractPayer} from "reactive-lib/base/AbstractPayer.sol";
+import {FeeReflexReactive} from "../src/FeeReflexReactive.sol";
+import {FeeMath} from "../src/libraries/FeeMath.sol";
+
+/// A stand-in for Reactive Network's system contract (0x8888...8888). It records what our
+/// contract subscribes to and which callbacks it requests, so tests can assert on them.
+contract MockSystem {
+    struct Sub {
+        uint256 chainId;
+        address target;
+        uint256 topic0;
+        uint256 topic1;
+    }
+
+    Sub[] public subs;
+    ISystemContract.CallbackConfiguration_V_1_0[] internal callbacks;
+
+    function subscribe(uint256 chainId, address target, uint256 t0, uint256 t1, uint256, uint256) external {
+        subs.push(Sub(chainId, target, t0, t1));
+    }
+
+    function requestCallbackV_1_0(ISystemContract.CallbackConfiguration_V_1_0 memory c) external {
+        callbacks.push(c);
+    }
+
+    function subCount() external view returns (uint256) {
+        return subs.length;
+    }
+
+    function callbackCount() external view returns (uint256) {
+        return callbacks.length;
+    }
+
+    function callbackAt(uint256 i) external view returns (ISystemContract.CallbackConfiguration_V_1_0 memory) {
+        return callbacks[i];
+    }
+
+    function debt(address) external pure returns (uint256) {
+        return 0;
+    }
+
+    receive() external payable {}
+}
+
+contract FeeReflexReactiveTest is Test {
+    address constant SYSTEM = 0x8888888888888888888888888888888888888888;
+    uint256 constant BASE = 84532;
+    uint256 constant UNICHAIN = 1301;
+    address constant BASE_PM = address(0xB0);
+    address constant UNI_PM = address(0xB1);
+    address constant HOOK = address(0xB2);
+    bytes32 constant LEAD_ID = keccak256("lead");
+    bytes32 constant GUARD_ID = keccak256("guarded");
+    uint160 constant SQRT_1 = 79228162514264337593543950336;
+
+    MockSystem sys;
+    FeeReflexReactive rc;
+
+    function setUp() public {
+        vm.etch(SYSTEM, address(new MockSystem()).code);
+        sys = MockSystem(payable(SYSTEM));
+        rc = deploy(false);
+    }
+
+    function deploy(bool inverted) internal returns (FeeReflexReactive) {
+        return new FeeReflexReactive(
+            FeeReflexReactive.Pools(BASE, BASE_PM, LEAD_ID, UNICHAIN, UNI_PM, GUARD_ID, HOOK, inverted),
+            FeeReflexReactive.Tuning({triggerGapBps: 30, resendDeltaBps: 10, refreshSeconds: 20, refTtlSeconds: 60})
+        );
+    }
+
+    // ------------------------------------------------------------------ helpers
+    function sqrtFromBps(int256 bpsAbove1) internal pure returns (uint160) {
+        // sqrt(1 + bps/1e4) * 2^96, good enough for small moves via sqrt on 1e36 scale
+        uint256 p = uint256(int256(1e18) + bpsAbove1 * 1e14);
+        return uint160(uint256(SQRT_1) * _sqrt(p * 1e18) / 1e18);
+    }
+
+    function _sqrt(uint256 x) internal pure returns (uint256 z) {
+        z = x;
+        uint256 y = x / 2 + 1;
+        while (y < z) {
+            z = y;
+            y = (x / y + y) / 2;
+        }
+    }
+
+    function swapLog(uint256 chainId, address pm, bytes32 id, uint160 sqrtP, uint256 blockNo)
+        internal
+        pure
+        returns (IReactive.LogRecord memory l)
+    {
+        l.chainId = chainId;
+        l.contractAddress = pm;
+        l.topic0 = uint256(keccak256("Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)"));
+        l.topic1 = uint256(id);
+        l.data = abi.encode(int128(-1), int128(1), sqrtP, uint128(1e18), int24(0), uint24(3000));
+        l.blockNumber = blockNo;
+    }
+
+    function feed(IReactive.LogRecord memory l) internal {
+        vm.prank(SYSTEM);
+        rc.react(l);
+    }
+
+    function guarded(uint160 p) internal {
+        feed(swapLog(UNICHAIN, UNI_PM, GUARD_ID, p, 1));
+    }
+
+    function lead(uint160 p, uint256 blockNo) internal {
+        feed(swapLog(BASE, BASE_PM, LEAD_ID, p, blockNo));
+    }
+
+    // ------------------------------------------------------------------ tests
+    function test_subscribesToBothPoolsAndTheHook() public view {
+        assertEq(sys.subCount(), 3);
+        (uint256 c0, address a0,, uint256 t0) = sys.subs(0);
+        assertEq(c0, BASE);
+        assertEq(a0, BASE_PM);
+        assertEq(bytes32(t0), LEAD_ID, "must filter on the lead pool id, not every v4 pool");
+        (uint256 c2, address a2,,) = sys.subs(2);
+        assertEq(c2, UNICHAIN);
+        assertEq(a2, HOOK);
+    }
+
+    function test_onlySystemCanCallReact() public {
+        vm.expectRevert(abi.encodeWithSelector(AbstractPayer.NotAuthorized.selector, address(this), SYSTEM));
+        rc.react(swapLog(BASE, BASE_PM, LEAD_ID, SQRT_1, 1));
+    }
+
+    function test_noCallbackUntilBothPricesKnown() public {
+        lead(sqrtFromBps(200), 10);
+        assertEq(sys.callbackCount(), 0);
+    }
+
+    function test_smallGapDoesNothing() public {
+        guarded(SQRT_1);
+        lead(sqrtFromBps(20), 10); // 20 bps < 30 bps trigger
+        assertEq(sys.callbackCount(), 0);
+    }
+
+    function test_bigGapPushesReferenceToHook() public {
+        guarded(SQRT_1);
+        uint160 p = sqrtFromBps(200);
+        lead(p, 777);
+        assertEq(sys.callbackCount(), 1);
+        ISystemContract.CallbackConfiguration_V_1_0 memory c = sys.callbackAt(0);
+        assertEq(c.chainId, UNICHAIN);
+        assertEq(c.recipient, HOOK);
+        bytes memory expected = abi.encodeWithSignature(
+            "setReference(address,bytes32,uint160,uint256,uint256)",
+            address(0),
+            GUARD_ID,
+            p,
+            uint256(777),
+            block.timestamp
+        );
+        assertEq(c.payload, expected);
+    }
+
+    function test_burstOfSwapsSendsOneCallback() public {
+        // Base makes 5 blocks a second. Many swaps at nearly the same price must not spam callbacks.
+        guarded(SQRT_1);
+        for (uint256 i; i < 10; i++) {
+            lead(sqrtFromBps(200 + int256(i % 3)), 100 + i);
+        }
+        assertEq(sys.callbackCount(), 1);
+    }
+
+    function test_furtherMoveUpdatesReference() public {
+        guarded(SQRT_1);
+        lead(sqrtFromBps(200), 1);
+        lead(sqrtFromBps(260), 2); // drifted 60 bps > 10 bps resend threshold
+        assertEq(sys.callbackCount(), 2);
+    }
+
+    function test_priceMovingBackUpdatesReference() public {
+        // The hook must not keep charging for a gap that no longer exists.
+        guarded(SQRT_1);
+        lead(sqrtFromBps(200), 1);
+        lead(SQRT_1, 2); // lead returns to our price: gap closed, but the hook still holds the old ref
+        assertEq(sys.callbackCount(), 2);
+    }
+
+    function test_openGapIsRefreshedBeforeExpiry() public {
+        guarded(SQRT_1);
+        lead(sqrtFromBps(200), 1);
+        vm.warp(block.timestamp + 21); // past refreshSeconds, before refTtl
+        lead(sqrtFromBps(201), 2);
+        assertEq(sys.callbackCount(), 2);
+    }
+
+    function test_ignoresOtherPoolsAndChains() public {
+        guarded(SQRT_1);
+        feed(swapLog(BASE, BASE_PM, keccak256("someone else's pool"), sqrtFromBps(500), 1));
+        feed(swapLog(UNICHAIN, BASE_PM, LEAD_ID, sqrtFromBps(500), 1)); // right id, wrong chain
+        assertEq(sys.callbackCount(), 0);
+    }
+
+    function test_invertedLeadPoolIsNormalised() public {
+        FeeReflexReactive inv = deploy(true);
+        uint160 p = sqrtFromBps(200);
+        vm.startPrank(SYSTEM);
+        inv.react(swapLog(BASE, BASE_PM, LEAD_ID, FeeMath.invertSqrtPrice(p), 1));
+        vm.stopPrank();
+        assertApproxEqRel(inv.leadSqrtPriceX96(), p, 1e9);
+    }
+
+    function test_rejectsBadTuning() public {
+        vm.expectRevert(FeeReflexReactive.BadTuning.selector);
+        new FeeReflexReactive(
+            FeeReflexReactive.Pools(BASE, BASE_PM, LEAD_ID, UNICHAIN, UNI_PM, GUARD_ID, HOOK, false),
+            FeeReflexReactive.Tuning({triggerGapBps: 30, resendDeltaBps: 10, refreshSeconds: 60, refTtlSeconds: 60})
+        );
+    }
+}
