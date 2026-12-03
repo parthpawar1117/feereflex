@@ -1,7 +1,7 @@
 # Results
 
-Every number below says which run it comes from. Runs are never mixed silently. **Final performance
-claims use only the corrected live benchmark (§1).** Raw data, per-loop tx hashes and summaries live
+Every number below says which run it comes from. Runs are never mixed silently. **Testnet claims use
+only the corrected live benchmark (§1). Claims about real markets use only the mainnet replays (§7).** Raw data, per-loop tx hashes and summaries live
 in `results/`.
 
 | Run | Where | Status | Used for |
@@ -10,6 +10,7 @@ in `results/`.
 | Live benchmark v1 `superseded/live-2026-11-15T13-49-10-992Z.json` | same | **SUPERSEDED** | delivery count only (see §3) |
 | First live loop `live-first-loop-…json` | same | valid, single loop | demo tx hashes, delivery count |
 | Incomplete loop 14 (`INCOMPLETE-loop-14.md`) | same | not a measurement | delivery count only |
+| Mainnet replays `mainnet-replay/`, `mainnet-replay-30bps/` | real past trades on Base and Unichain | planned before results, plus a labelled exploratory part | whether 2 s is fast enough (§7) |
 | Foundry economic test `test_LPsKeepMoreOfTheGap` | local real v4 PoolManager | deterministic | model check |
 | Fork rehearsals `rehearsal-*-sim` | local forks + **simulated** Reactive timing | **simulation** | pipeline check, "why Omni" illustration |
 
@@ -78,7 +79,7 @@ How to read it:
 - **Arbitrageurs sent within 0–2 s all executed after the reference landed** (6/6) and, having sized
   their trade for the old 0.30% fee, lost money. LPs gained; the conservative metric counts that as
   0 extraction (100% reduction) rather than more. This shows the Omni loop beats a public-RPC bot; it
-  does **not** show it beats a co-located arbitrageur (see Limitations).
+  does **not** show it beats real bots. §7 tests that, and it mostly doesn't.
 - Both pools end each loop at the same price band: price accuracy is unchanged.
 
 ### Gas (receipts, p50 of 14)
@@ -157,3 +158,21 @@ node audit-savings.ts  ../results/live-2026-11-15T14-03-05-394Z.json --out-name=
 node summary.ts        ../results/live-2026-11-15T14-03-05-394Z.json --out-name=live-corrected-final
 ```
 All read-only.
+
+## 7. Is 2 seconds fast enough on real pools?
+
+**Not in the two we tested.** We replayed every swap from 26 November to 2 December 2026. Both plans were committed before
+their results: [plan 1](EVALUATION-PLAN.md) and [plan 2](EVALUATION-PLAN-2.md).
+
+| Uniswap v4 pool on Unichain | Volume | LP loss opened by Base moves | Median delay of those trades | Share of that loss later than 2 s |
+|---|---|---|---|---|
+| [ETH/USDC 0.05%](../results/mainnet-replay/README.md) | $14.32 million | $271 | 0.4 s | **2.2%** (95% interval 1.1% to 3.8%) |
+| [ETH/USDC 0.30%](../results/mainnet-replay-30bps/README.md) | $13,802 | $1.30 | 0.6 s | **15.4%** (8.3% to 25.2%) |
+
+The second result is less certain. With Unichain's clock shifted by one second, its interval includes 50%.
+
+**Exploratory:** in the 0.05% pool, the fee rule would recover 81.1% of that loss with no delay, 58.3% at 0.2 s, 39.1% at
+0.4 s, 3.6% at 1 s and 1.8% at 2 s.
+
+Confidence intervals for the testnet run in §1 are in
+[CONFIDENCE-INTERVALS.md](../results/CONFIDENCE-INTERVALS.md). They were chosen after that run.

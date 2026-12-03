@@ -51,7 +51,8 @@ lower one: that's the real race, kept in the data.
 
 Not modelled: arbitrageurs co-located with the sequencer, private orderflow, or bots that watch
 Base directly and bid for Unichain's next block. Those are the fastest arbitrageurs, the ones the
-delay sweep's left end represents.
+delay sweep's left end represents. The [mainnet replay](../../results/mainnet-replay/README.md) covers them
+with real trades instead.
 
 ## Rehearsal vs live
 

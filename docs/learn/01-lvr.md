@@ -39,9 +39,10 @@ Point 1 is where Reactive Network comes in (lesson 3).
 
 Arbitrageurs act within seconds. If our pool learns the true price 7 seconds late (the old Reactive
 Network block time), the arbitrage already happened. With Reactive Omni (~1 s blocks) the full loop
-is about 2–3 seconds, which is fast enough to catch arbitrageurs who aren't running a co-located
-bot. That's why this project belongs in the **Every Second Counts** track, and why our benchmark
-measures LP savings against arbitrageur speed.
+is about 2–3 seconds. That beats a bot on public RPCs, like the one in our benchmark. It doesn't beat
+most real ones: we replayed a week of real trades, and half of the losing trades came within 0.4 s of
+the Base move ([results](../RESULTS.md)). That's why this project belongs in the **Every Second
+Counts** track, and why we measure what each fraction of a second is worth.
 
 ## Check yourself
 

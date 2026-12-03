@@ -87,7 +87,7 @@ so findings are documented, not patched; "fix" describes what a redeploy would c
 | F4 | Info | Owner is one EOA and can `withdraw` the hook's callback funding, which stops callbacks (fail-safe to base fee). | `withdraw` | multisig + timelock |
 | F5 | Info | During the window, a normal user trading in the arbitrage direction also pays the higher fee (≤ 5%). On-chain the two are indistinguishable. | design | inherent; bounded by cap and TTL |
 | F6 | Info | The hook adds 14,198 gas to every swap on the guarded pool, paid by all traders. | live gas table | event emission could be dropped in production (`FeeApplied` is for analytics) |
-| F7 | Info | An arbitrageur faster than the loop (co-located, watching Base directly) pays only the base fee. The benchmark's public-RPC bot never beat the loop in the corrected run (0/6 at 0–2 s); in superseded run v1 (timing still valid) 2 of 4 zero-delay trades did. Neither is evidence about co-located bots. | RESULTS §1 | inherent: a few-second loop narrows the window, it does not close it |
+| F7 | Info | An arbitrageur faster than the loop (co-located, watching Base directly) pays only the base fee. The benchmark's public-RPC bot never beat the loop in the corrected run (0/6 at 0–2 s); in superseded run v1 (timing still valid) 2 of 4 zero-delay trades did. Neither is evidence about real bots. The mainnet replay is: in the two pools tested, the median losing trade came 0.4 s and 0.6 s after the Base move. | RESULTS §1, §7 | inherent: a few-second loop narrows the window, it does not close it |
 
 Benchmark/tooling issues found and handled (no contract impact):
 - Stale reads from load-balanced public RPCs made clean-up revert and stop early (benchmark v1,
