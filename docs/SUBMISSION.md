@@ -1,7 +1,7 @@
 # DoraHacks submission: FeeReflex
 
-Copy-paste source for the Reactive Omni Buildathon form. Every number is from the corrected live
-benchmark (docs/RESULTS.md §1) unless it says otherwise. Track: **Every Second Counts**.
+Copy-paste source for the Reactive Omni Buildathon form. Track: **Every Second Counts**. Testnet numbers come from
+[RESULTS.md](RESULTS.md), and real-market numbers from the two studies in `results/mainnet-replay*/`.
 
 ## Name
 
@@ -9,12 +9,13 @@ FeeReflex
 
 ## One-liner (vision)
 
-A Uniswap v4 pool that raises its own fee the moment its price goes stale, so arbitrageurs pay LPs
-instead of draining them. Keeperless and cross-chain on Reactive Omni, measured live.
+A Uniswap v4 pool that raises its own fee when its price goes stale. Built on Reactive Omni, measured live, then tested
+against a week of real trades to see what each fraction of a second is worth to LPs.
 
 ## Links
 
-- Repository: https://github.com/parthpawar1117/feereflex *(make public before submitting)*
+- Repository: https://github.com/parthpawar1117/feereflex
+- Demo site: *(add after publishing)*
 - Demo video: *(add after recording, < 3 min; script in docs/DEMO-SCRIPT.md)*
 
 ## Form Q1: Deployed contract addresses, and which network (Reactive mainnet or Lasna)?
@@ -50,10 +51,12 @@ every 250 ms, so an upper bound). The Lasna `react()` lands within about 1 s of 
 
 Method: `bench/run.ts` sends a 2% swap on the Base lead pool, polls for the hook's `ReferenceSet`
 event (which carries the origin block), and finds the Lasna transaction by the reactive contract's
-`ReferencePushed` event. Each leg is a separate, linkable transaction. Then an arbitrageur trades
-the guarded pool and an identical plain pool after a set delay, which measures what the latency is
-worth: arbitrageurs who traded after the reference landed and sized for it took **75.2–75.5% less**
-from LPs than on the plain pool; all six sent within 0–2 s executed after the reference and lost money.
+`ReferencePushed` event. Each leg is a separate, linkable transaction. With 14 loops, the 95% interval is 2 to 3 s for
+the median by chain time and 76.8% to 100% for delivery.
+
+We also measured what that latency is worth. On our testnet pools, a bot that traded after the warning and allowed for
+the fee took about 75% less than from an identical plain pool. On two real Unichain pools, 2 s is too slow: only 2.2%
+and 15.4% of the loss from Base price moves arrived later than that (details in the description).
 
 ## Form Q4: Was this your first time building with Reactive? Your first smart contract?
 
@@ -76,10 +79,14 @@ destination has to be designed around it from the start.
 
 ## Description (DoraHacks page)
 
-**The problem.** When an asset's price moves on one venue, every other pool still quotes the old
-price for a few seconds. Arbitrageurs trade against the stale price, and their profit comes out of
-liquidity providers: loss-versus-rebalancing (LVR). Every arbitrage project in this track takes that
-value. FeeReflex is the defence.
+**A real example.** On 1 December 2026 at 22:37 UTC, the ETH price moved on Base. The same pair on Unichain still offered
+the old price. About 1.4 seconds later one trade took $9.84 from the people who funded that pool
+(Unichain mainnet, `0x8bd03e25718546f56bb06c0402035b76841de687b55b632250784d21442a5b96`). The pool charged it the usual
+0.05%. Researchers call this loss-versus-rebalancing (Milionis et al., 2022, arXiv 2208.06046). In many of the largest
+Uniswap pools it is bigger than the fees LPs earn (Fritsch and Canidio, 2024, arXiv 2404.05803).
+
+**What FeeReflex does.** It warns the Unichain pool, which then charges those trades more. There is no server or bot of
+ours in between. No real users yet: we have live testnet loops and a replay of real trades.
 
 **How it works.** A reactive contract on Lasna watches a Uniswap v4 lead pool on Base Sepolia and
 our pool on Unichain Sepolia. When the lead price moves, it calls back into a Uniswap v4 hook on
@@ -88,26 +95,40 @@ Unichain. The hook prices every swap by direction: a trade moving our price towa
 Arbitrage still closes the gap down to the normal fee band, so prices stay accurate; the
 arbitrageur just hands LPs most of the gap. References expire after 60 s, so the pool fails safe.
 
-**Measured live** (14 loops, every transaction re-verified on-chain, savings independently rebuilt
-from 100 raw swap events and matched to the wei):
-- Full loop p50 **2 s** (block timestamps), 3.66 s wall clock; 14/14 delivered (40/40 overall).
-- Arbitrageurs that traded after the reference took **75.2–75.5% less** from LPs than on an
-  identical plain pool; the deterministic model predicts 76%.
-- Hook overhead 14,198 gas per swap; callback 80,863 gas; `react()` 106,088 gas.
+**It works on testnet.** 14 of 14 warnings arrived, with a median of 2 s by chain time. When our bot traded after the
+warning and allowed for the fee, it took about 75% less than from an identical plain pool. All 70 recorded transactions
+were fetched again and match, and the savings were rebuilt from 100 raw swap events.
 
-**Why Omni.** The fee only matters if it lands first. With ~1 s blocks the loop is 2 s; in a fork
-rehearsal with simulated ~7 s react timing, no arbitrageur in a 0–9 s sweep paid the higher fee.
+**It is too slow for the real pools we tested.** We replayed every swap of one week (26 November to 2 December 2026) in
+two ETH/USDC pools on Unichain. We committed the method and the wording of each possible claim before computing results.
+- 0.05% pool, $14.3 million volume: the median losing trade came 0.4 s after the Base move. Only 2.2% of that loss (95%
+  interval 1.1% to 3.8%) arrived later than 2 s.
+- 0.30% pool, $13,802 volume: median 0.6 s, and 15.4% (8.3% to 25.2%) arrived later than 2 s.
+
+**What each fraction of a second is worth.** In the 0.05% pool, the same fee rule would recover 81% of the loss from Base
+moves with no delay, 58% at 0.2 s, 39% at 0.4 s, 4% at 1 s and 2% at our 2 s. We chose this breakdown after seeing the
+main result. It shows the fee rule isn't the weak part, and it gives a speed to aim for.
+
+**How it compares.** Lagless, Tremor, Parallax and Hikae also protect LPs in this track. Hikae can even charge a bot that
+trades before the update, which we can't. In their repositories we found no test on real market trades. That test is what
+we add.
+
+**Why Omni.** The fee only matters if it lands first. Blocks of about 1 second make a 2 s loop possible. The old network's
+blocks took about 7 seconds.
 
 **Integration.** The reactive contract decides: it mirrors both prices (with token-order
 correction), de-duplicates Base's 5 blocks/s, refreshes before expiry, corrects drift when the lead
 price moves back, and pushes before its own pool's price is known. The hook only enforces, per swap,
 with the live price, after authenticating both the proxy and the injected sender.
 
-**Craft.** 52 tests (fuzz, gas, an economic A/B test against a real PoolManager), 98% line
-coverage, one-command deploy with a mined hook address, a fork rehearsal of all three chains,
-verified source, a threat model, and eight lessons in docs/learn.
+**Craft.** 52 contract tests (fuzz, gas, and an economic test against a real PoolManager), 20 analysis tests, verified
+source, a one-command deploy, a threat model, eight lessons in docs/learn, and a demo page that needs no wallet.
 
-**Honest limits.** Testnet only, not audited. An arbitrageur faster than the loop pays the base fee.
+**For the Reactive team.** Four feature requests from problems we hit, in docs/REACTIVE.md: a minimum interval on
+subscriptions, the origin timestamp in `LogRecord`, one ID that links the whole loop, and an official local relay.
+
+**Honest limits.** Testnet only, not audited. A bot faster than the loop pays the base fee, and on the real pools we
+tested most are. We haven't found a market where 2 s is enough.
 Every swap on the guarded pool triggers a paid `react()` on Lasna (≈ 0.0106 lREACT each), so swap
 spam could drain the reactive contract's REACT; the pool then falls back to a normal 0.30% pool
 (finding F1, fix described for a redeploy).
