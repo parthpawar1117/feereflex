@@ -36,6 +36,10 @@ keeps the difference and the liquidity providers (LPs) pay for it. The research 
 of them this loss is bigger than the fees LPs earn
 ([Fritsch and Canidio, 2024](https://arxiv.org/abs/2404.05803)).
 
+**Uniswap wants this solved too.** Its [November 2025 plan](https://blog.uniswap.org/unification) lists "LVR-reducing
+hooks to capture more value for LPs and the protocol" among the things its team will build, and says LP returns typically
+range between -$1.00 and $1.00 for every $10,000 traded.
+
 **In the pool we studied:** LPs in the Uniswap v4 ETH/USDC 0.05% pool on Unichain lost $1,538 to stale-price trades in
 one week, on $14.32 million of volume. Price moves on Base opened $271 of it. That part is what FeeReflex is built for.
 
