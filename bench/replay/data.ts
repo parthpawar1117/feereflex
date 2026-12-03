@@ -4,8 +4,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { bootstrapShare, decodeV3, decodeV4, type Guarded, type Lead, type Trade } from "./model.ts";
 
-export const START = Date.UTC(2026, 10, 26);
-export const END = Date.UTC(2026, 11, 3);
+const DESIGN_WEEK = "2026-11-26"; // the week of the first two studies
+const week = process.argv.find((a) => a.startsWith("--week="))?.slice(7) ?? DESIGN_WEEK;
+export const START = Date.parse(`${week}T00:00:00Z`);
+export const END = START + 7 * 86_400_000;
+export const dataDir = (chain: string) => join(import.meta.dirname, "data", week === DESIGN_WEEK ? chain : `${week}-${chain}`);
 const HOUR = 3_600_000;
 
 type Row = [block: number, logIndex: number, tx: string, data: string];
@@ -13,7 +16,7 @@ type Meta = { first: number; end: number; blockMs: number; anchors: { block: num
 
 /** Loads every chunk and refuses to continue if one is missing or out of order. */
 export function load(chain: string, chunk: number) {
-  const dir = join(import.meta.dirname, "data", chain);
+  const dir = dataDir(chain);
   const meta: Meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
   const hash = createHash("sha256");
   const rows: Row[] = [];

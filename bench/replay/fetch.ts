@@ -4,14 +4,16 @@
 //   node replay/fetch.ts base        (from bench/)
 //   node replay/fetch.ts unichain
 //   node replay/fetch.ts unichain-30bps
+//   add --week=2026-11-19 for the week in docs/EVALUATION-PLAN-3.md
 //
 // Each chunk of blocks is saved to its own file in data/, so a run that stops can be started again
 // and continues where it left off. analyze.ts reads the chunks.
 import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { dataDir, END, START } from "./data.ts";
 
-const WARMUP_START = Date.UTC(2026, 10, 25, 23); // one hour before the window
-const WINDOW_END = Date.UTC(2026, 11, 3);
+const WARMUP_START = START - 3_600_000; // one hour before the window
+const WINDOW_END = END;
 const PAUSE_MS = 200;
 
 const CHAINS = {
@@ -93,7 +95,7 @@ async function firstBlockAt(t: number): Promise<number> {
   return hi;
 }
 
-const dir = join(import.meta.dirname, "data", name);
+const dir = dataDir(name);
 mkdirSync(dir, { recursive: true });
 
 const first = await firstBlockAt(WARMUP_START);
