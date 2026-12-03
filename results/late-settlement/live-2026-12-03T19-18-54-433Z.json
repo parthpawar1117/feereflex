@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "startedAt": "2026-12-03T19:18:54.437Z",
+    "commit": "2a6be1f",
+    "params": {
+      "loops": 2,
+      "shockBps": 60
+    },
+    "contracts": {
+      "hook": "0xFFB7f19b5cC66fF8DcE89451C285C6Efe4F220C4",
+      "reactive": "0x88aA0E9F2DDd698B0361f1d98d250285aB8167Aa",
+      "leadPool": "0xb6dabc6044bd5958446a7528d6788f45fa2640ca9f204ab69f04bb0bfef82daa",
+      "guardedPool": "0x011f3555f2e76980767f34b5139377be46e92446613eb3e7d6ed9827c25eee32",
+      "controlPool": "0xd7748d1dc6412bf2ae03aa036b57ae18495a85a62bac2b6f16458520dbefa749"
+    },
+    "note": "The bot trades as soon as it sees the Base move. Amounts are in wei. Profit is valued at the Base price, in token1 of the Unichain pools."
+  },
+  "runs": [
+    {
+      "i": 0,
+      "error": "BlockNotFoundError: Block at number \"69473111\" could not be found.\n\nVersion: viem@2.57.13"
+    },
+    {
+      "i": 1,
+      "error": "BlockNotFoundError: Block at number \"69473124\" could not be found.\n\nVersion: viem@2.57.13"
+    }
+  ]
+}

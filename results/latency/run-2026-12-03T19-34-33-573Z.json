@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "startedAt": "2026-12-03T19:34:33.573Z",
+    "commit": "9a382ba",
+    "params": {
+      "n": 60,
+      "pollMs": 60,
+      "timeoutMs": 45000
+    },
+    "contracts": {
+      "hook": "0xFFB7f19b5cC66fF8DcE89451C285C6Efe4F220C4",
+      "reactive": "0x88aA0E9F2DDd698B0361f1d98d250285aB8167Aa",
+      "leadPool": "0xb6dabc6044bd5958446a7528d6788f45fa2640ca9f204ab69f04bb0bfef82daa",
+      "guardedPool": "0x011f3555f2e76980767f34b5139377be46e92446613eb3e7d6ed9827c25eee32"
+    },
+    "hosts": {
+      "base": "sepolia.base.org",
+      "uni": "sepolia.unichain.org",
+      "lasna": "lasna-rpc.rnk.dev"
+    }
+  },
+  "runs": [
+    {
+      "i": 0,
+      "base": {
+        "tx": "0x9ed64c0dc82e733681ff24e88535c1f73060eddb80c95a4f7fc75c58d47d04dc",
+        "block": 67023033,
+        "seenAtMs": 1796326475561
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1643,
+        "blockSealed": 3419,
+        "seenOnLasna": 548
+      },
+      "callback": {
+        "tx": "0xc1d6d60f7be2493f23b2f578b6e3c488a29463df2a5dd2fd0ff9b64b03549dad",
+        "block": 69474049,
+        "blockTime": 1796326477,
+        "originBlock": 67023033,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 261,
+        "latest": 259,
+        "lasna": 162
+      }
+    },
+    {
+      "i": 1,
+      "base": {
+        "tx": "0xbc94bc34cf70dbfe5551d8f6cbe582f7acdaa7c3c1991d993754f65395025ca1",
+        "block": 67023071,
+        "seenAtMs": 1796326483059
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1333,
+        "blockSealed": 3160,
+        "seenOnLasna": 356
+      },
+      "callback": {
+        "tx": "0x47bde996b0da0ba0e40deec940a3a616c85da42859a421ccdd5348733d26a402",
+        "block": 69474056,
+        "blockTime": 1796326484,
+        "originBlock": 67023071,
+        "byBlockTimesMs": 1000
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 258,
+        "lasna": 172
+      }
+    },
+    {
+      "i": 2,
+      "base": {
+        "tx": "0x96166621d9c49c77e69702c04ab9eeb0795ab8e90f09fc94797a9f08bce7d22c",
+        "block": 67023118,
+        "seenAtMs": 1796326492540
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1880,
+        "blockSealed": 3472,
+        "seenOnLasna": 942
+      },
+      "callback": {
+        "tx": "0x18e68efa5e226748da503102ca663ec6d6fd4bf82263395ca081bafe847141e5",
+        "block": 69474066,
+        "blockTime": 1796326494,
+        "originBlock": 67023118,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 259,
+        "lasna": 170
+      }
+    },
+    {
+      "i": 3,
+      "base": {
+        "tx": "0xf43328f935399bd716bebe001901ee8f974eb57de9dcdde2b36612556796a160",
+        "block": 67023165,
+        "seenAtMs": 1796326501945
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2326,
+        "blockSealed": 3653,
+        "seenOnLasna": 1214
+      },
+      "callback": {
+        "tx": "0xff291737600582c695ab3080f0a2422110b11fa84c7256d6041bc55a16726bf1",
+        "block": 69474076,
+        "blockTime": 1796326504,
+        "originBlock": 67023165,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 259,
+        "latest": 259,
+        "lasna": 173
+      }
+    },
+    {
+      "i": 4,
+      "base": {
+        "tx": "0x1dae02b1702da376d857501c59ec1311878d11c199b18f0f6f626be409f90943",
+        "block": 67023214,
+        "seenAtMs": 1796326511627
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2588,
+        "blockSealed": 4491,
+        "seenOnLasna": 1494
+      },
+      "callback": {
+        "tx": "0x224e9439a74335c2ac55b38a798e8bac4b77600bfeb4fdceaaf59fe006a944ea",
+        "block": 69474086,
+        "blockTime": 1796326514,
+        "originBlock": 67023214,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 259,
+        "latest": 259,
+        "lasna": 157
+      }
+    },
+    {
+      "i": 5,
+      "base": {
+        "tx": "0x07765cb6cf04f723cc2f4ab27502fe505ecebf9e61c471b97d3e86731cb446d1",
+        "block": 67023268,
+        "seenAtMs": 1796326522556
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2594,
+        "blockSealed": 4796,
+        "seenOnLasna": 1422
+      },
+      "callback": {
+        "tx": "0xc490cbda562359f8cadd08e736443e7920af0afc0d32cd2aa2df1afc8c8017c3",
+        "block": 69474097,
+        "blockTime": 1796326525,
+        "originBlock": 67023268,
+        "byBlockTimesMs": 2600
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 258,
+        "lasna": 159
+      }
+    },
+    {
+      "i": 6,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 7,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 8,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 9,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 10,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 11,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 12,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 13,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 14,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    },
+    {
+      "i": 15,
+      "error": "ContractFunctionExecutionError: The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.\n\nThis error could arise when the account does not have enough funds to:\n - pay for the total gas fee,\n - pay for the value to send.\n \nThe cost of the transaction i"
+    }
+  ]
+}
