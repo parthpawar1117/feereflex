@@ -12,6 +12,8 @@ const ROOT = join(import.meta.dirname, "..");
 const HOOK = "src/FeeReflexHook.sol";
 const REACTIVE = "src/FeeReflexReactive.sol";
 const MATH = "src/libraries/FeeMath.sol";
+const HOLD = "src/FeeReflexHoldHook.sol";
+const HOLD_REACTIVE = "src/FeeReflexHoldReactive.sol";
 
 // [file, what the guard does, code to find (must occur once), broken version]
 const GUARDS: [string, string, string, string][] = [
@@ -55,6 +57,40 @@ const GUARDS: [string, string, string, string][] = [
   [REACTIVE, "a fresh reference isn't sent again", "gap >= triggerGapBps && !fresh", "gap >= triggerGapBps"],
   [REACTIVE, "small gaps don't cost a callback", "gap >= triggerGapBps && !fresh", "!fresh"],
   [REACTIVE, "the first move is sent before our pool's price is known", "guarded == 0 ? type(uint16).max :", "guarded == 0 ? 0 :"],
+  // The second version: FeeReflexHoldHook and FeeReflexHoldReactive
+  [HOLD, "only the callback proxy can send a warning", "if (msg.sender != callbackProxy) revert NotCallbackProxy();\n        if (rvmId", "if (rvmId"],
+  [HOLD, "only our reactive contract can send a warning", "if (rvmId != reactive || rvmId == address(0)) revert NotReactive();", ""],
+  [HOLD, "only the PoolManager can call the hook", "if (msg.sender != address(poolManager)) revert NotPoolManager();", ""],
+  [HOLD, "only the PoolManager can use the unlock callback", "unlockCallback(bytes calldata data) external onlyPoolManager", "unlockCallback(bytes calldata data) external"],
+  [HOLD, "only the owner can set the reactive contract", "if (msg.sender != owner) revert NotOwner();\n        if (reactive != address(0))", "if (reactive != address(0))"],
+  [HOLD, "the reactive contract can be set only once", "if (reactive != address(0)) revert ReactiveAlreadySet();", ""],
+  [HOLD, "the reactive contract can't be the zero address", "if (reactive_ == address(0)) revert ZeroAddress();", ""],
+  [HOLD, "only the callback proxy can collect payment", "if (msg.sender != callbackProxy) revert NotCallbackProxy();\n        _send", "_send"],
+  [HOLD, "only the owner can withdraw", "if (msg.sender != owner) revert NotOwner();\n        _send", "_send"],
+  [HOLD, "the held share can't be above 1%", "c.holdPips > 10_000", "false"],
+  [HOLD, "the hold can't last longer than 60 s", "c.holdSeconds > 60", "false"],
+  [HOLD, "the clock allowance can't be above 2 s", "clock.swapLagMs > 2000", "false"],
+  [HOLD, "the pool must use a dynamic fee", "if (!key.fee.isDynamicFee()) revert MustUseDynamicFee();", ""],
+  [HOLD, "native ETH pools are refused", "if (key.currency0.isAddressZero()) revert NativeCurrencyNotSupported();", ""],
+  [HOLD, "an older price can't replace a newer one", "if (originBlock < r.originBlock) {", "if (false) {"],
+  [HOLD, "a reference expires", " || block.timestamp > uint256(r.setAt) + refTtl", ""],
+  [HOLD, "gaps too small or too large to trust pay the base fee", "if (gap < minGapBps || gap > maxTrustedGapBps) return (baseFee, false, gap);", ""],
+  [HOLD, "trades in the other direction pay the base fee", "if (!towardRef) return (baseFee, false, gap);", ""],
+  [HOLD, "a hold can't be settled early", "if (block.timestamp <= uint256(h.swappedAt) + holdSeconds) break;", ""],
+  [HOLD, "a warning that lands too late doesn't count", "w.landedAt > uint256(h.swappedAt) + holdSeconds || ", ""],
+  [HOLD, "a price made after the swap doesn't count", " || w.madeAtMs > madeBy", ""],
+  [HOLD, "warnings that landed before the swap don't count", "uint256 i = h.firstWarning; i < end", "uint256 i = 0; i < end"],
+  [HOLD, "a trade that paid the higher fee isn't charged again", "if (due <= h.feePaid) return 0;\n        uint256 skipped = due - h.feePaid;", "uint256 skipped = due - baseFee;"],
+  [HOLD, "the late fee is never more than the held share", "skipped >= holdPips ? h.amount : ", ""],
+  [HOLD, "a blocked recipient can't stop the others", "poolManager.mint(h.trader, currency.toId(), refund);", "revert TransferFailed();"],
+  [HOLD, "settling doesn't pay LPs", "if (payLPs) _payLPs(id);", "_payLPs(id);"],
+  [HOLD, "a failed settlement doesn't undo the warning", "try poolManager.unlock(abi.encode(id, SETTLE_PER_WARNING, true)) {} catch {}", "poolManager.unlock(abi.encode(id, SETTLE_PER_WARNING, true));"],
+  [HOLD, "late fees wait while the pool has no liquidity", " || poolManager.getLiquidity(id) == 0", ""],
+  [HOLD_REACTIVE, "only Reactive's system contract can call react()", "function react(LogRecord calldata log_) external onlySystem {", "function react(LogRecord calldata log_) external {"],
+  [HOLD_REACTIVE, "a bot's own trade can't hide the move", "if (gapBefore > gap) gap = gapBefore;", ""],
+  [HOLD_REACTIVE, "the price before recent trades is kept long enough", "if (block.timestamp < uint256(guardedBeforeAt) + holdSeconds) return;", ""],
+  [HOLD_REACTIVE, "the price before recent trades is forgotten", "block.timestamp < uint256(guardedBeforeAt) + 2 * uint256(holdSeconds)", "true"],
+  [HOLD_REACTIVE, "a fresh reference isn't sent again", "gap >= triggerGapBps && !fresh", "gap >= triggerGapBps"],
 ];
 
 const read = (dir: string, f: string) => readFileSync(join(dir, f), "utf8").replaceAll("\r\n", "\n");

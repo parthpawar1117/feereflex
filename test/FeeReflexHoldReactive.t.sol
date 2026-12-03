@@ -317,6 +317,16 @@ contract FeeReflexHoldReactiveTest is Test {
         assertEq(sys.callbackCount(), 1);
     }
 
+    function test_tradesAfterTheBot_dontHideTheMove() public {
+        guarded(SQRT_1);
+        vm.warp(1000);
+        guarded(sqrtFromBps(190)); // the bot
+        vm.warp(1001);
+        guarded(sqrtFromBps(191)); // someone else, before we hear about Base
+        lead(sqrtFromBps(200), 10);
+        assertEq(sys.callbackCount(), 1);
+    }
+
     function test_oldTrades_areForgotten() public {
         guarded(SQRT_1);
         uint256 t = 1000; // fixed: the optimizer may read block.timestamp again after a warp

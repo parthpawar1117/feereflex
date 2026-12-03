@@ -239,6 +239,13 @@ contract FeeReflexHoldHookTest is Test, Deployers {
         assertEq(refunded(), held);
     }
 
+    function test_oldWarning_isNotUsedAgainstALaterTrade() public {
+        warn(sqrtOf(1.02e18), T * 1000 - 600, T);
+        uint256 held = buyAt(T + 100); // that reference has expired, and nothing newer has landed
+        settleAt(T + 107);
+        assertEq(refunded(), held);
+    }
+
     function test_warningInTheLastSecond_counts() public {
         buyAt(T);
         warn(sqrtOf(1.02e18), T * 1000 - 600, T + 6);
@@ -394,6 +401,21 @@ contract FeeReflexHoldHookTest is Test, Deployers {
         assertEq(fees0, held);
     }
 
+    function test_noLiquidity_endedHoldsAreStillRefunded() public {
+        chargeABot(); // a late fee is waiting for LPs
+        uint256 held = buyAt(T + 8);
+        addLiquidity(-1000e18);
+        warn(sqrtOf(1.0e18), (T + 15) * 1000, T + 16);
+        assertEq(refunded(), held);
+    }
+
+    function test_failedSettlement_doesNotUndoTheWarning() public {
+        vm.mockCallRevert(address(manager), abi.encodeWithSelector(IPoolManager.unlock.selector), "busy");
+        warn(sqrtOf(1.02e18), T * 1000, T + 1);
+        (uint160 ref,,) = hook.refs(id);
+        assertEq(ref, sqrtOf(1.02e18));
+    }
+
     function testFuzz_heldTokens_alwaysCoverWhatIsOwed(uint256 seed) public {
         uint256 t = T;
         for (uint256 i; i < 12; i++) {
@@ -534,6 +556,13 @@ contract FeeReflexHoldHookTest is Test, Deployers {
         vm.prank(address(0xDEAD));
         vm.expectRevert(FeeReflexHoldHook.NotOwner.selector);
         hook.setReactive(address(1));
+    }
+
+    function test_reactiveContract_cannotBeZero() public {
+        deploy(defaultConfig());
+        vm.store(FLAGS, bytes32(0), bytes32(0)); // not set yet
+        vm.expectRevert(FeeReflexHoldHook.ZeroAddress.selector);
+        hook.setReactive(address(0));
     }
 
     function test_payments_onlyTheProxyCollectsAndOnlyTheOwnerWithdraws() public {
