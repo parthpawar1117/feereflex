@@ -1,0 +1,142 @@
+{
+  "plan": "docs/EVALUATION-PLAN-3.md",
+  "window": {
+    "start": "2026-11-19T00:00:00.000Z",
+    "end": "2026-11-26T00:00:00.000Z"
+  },
+  "hold": {
+    "bps": 10,
+    "seconds": 6
+  },
+  "baseSwaps": 237270,
+  "baseSha256": "bda043ec6000a27c711019c50e464ca9ff0b1fc669b65c77babf3773019c4c7d",
+  "baseClockErrorMs": 0,
+  "pools": {
+    "0.05%": {
+      "data": {
+        "unichainSwaps": 91367,
+        "sha256": "2630a545b606ce24933d47f6940c8a3136be871bda6645001145207d477357a9",
+        "clockErrorMs": 0
+      },
+      "volumeUsd": 12743331.554672,
+      "trades": 90990,
+      "lossUsd": 2238.1192360357877,
+      "lossOpenedOnBaseUsd": 188.9252951408768,
+      "losingTradesOpenedOnBase": 3017,
+      "enoughData": true,
+      "medianDelayMs": 400,
+      "lossShareLaterThan2s": {
+        "estimate": 0.04450576173149346,
+        "lo": 0.02463599249716759,
+        "hi": 0.07016238359331692
+      },
+      "recoveredOpenedOnBase": {
+        "withHold2s": {
+          "estimate": 0.7586997495440875,
+          "lo": 0.7246304830158172,
+          "hi": 0.7860401858103938
+        },
+        "withoutHold2s": {
+          "estimate": 0.06727888625009225,
+          "lo": 0.02094552351018988,
+          "hi": 0.14514629652598326
+        },
+        "withHold1s": {
+          "estimate": 0.7594013373382262,
+          "lo": 0.7254338471934678,
+          "hi": 0.7869481844679429
+        },
+        "withHold4s": {
+          "estimate": 0.7623290770159254,
+          "lo": 0.7287640271669801,
+          "hi": 0.7888938952806672
+        },
+        "withHold2sClockMinus1s": {
+          "estimate": 0.8289675292021949,
+          "lo": 0.7810842631917998,
+          "hi": 0.8631517525973913
+        },
+        "withHold2sClockPlus1s": {
+          "estimate": 0.6916438810746427,
+          "lo": 0.6752203970358156,
+          "hi": 0.7061903539143598
+        }
+      },
+      "recoveredAllLoss2s": {
+        "estimate": 0.727100429495572,
+        "lo": 0.5587121762671708,
+        "hi": 0.8714414558123132
+      },
+      "others": {
+        "trades": 85427,
+        "paidExtraUsd": 81.83770757228626,
+        "paidExtraBpsOfVolume": 0.06422002536870561,
+        "shareFullyRefunded": 0.9945099324569515
+      },
+      "warningsPerDay": 3764.285714285714
+    },
+    "0.30%": {
+      "data": {
+        "unichainSwaps": 5202,
+        "sha256": "4f06c9b0e139833357068f980f22aa37554f089b9b84febc5f3179bf04fff982",
+        "clockErrorMs": 0
+      },
+      "volumeUsd": 30282.185753999947,
+      "trades": 5152,
+      "lossUsd": 9.780180116298574,
+      "lossOpenedOnBaseUsd": 2.766311838446627,
+      "losingTradesOpenedOnBase": 1014,
+      "enoughData": true,
+      "medianDelayMs": 600,
+      "lossShareLaterThan2s": {
+        "estimate": 0.3108451563434056,
+        "lo": 0.14824002555248095,
+        "hi": 0.41583988687085793
+      },
+      "recoveredOpenedOnBase": {
+        "withHold2s": {
+          "estimate": 0.6705988529594774,
+          "lo": 0.6174188766537936,
+          "hi": 0.706489273428551
+        },
+        "withoutHold2s": {
+          "estimate": 0.04270361093794426,
+          "lo": 0.021398846981657848,
+          "hi": 0.06019362222742885
+        },
+        "withHold1s": {
+          "estimate": 0.671425025046636,
+          "lo": 0.6177845820937053,
+          "hi": 0.7073929336037454
+        },
+        "withHold4s": {
+          "estimate": 0.6698925410888863,
+          "lo": 0.6163368730471713,
+          "hi": 0.7058630964755516
+        },
+        "withHold2sClockMinus1s": {
+          "estimate": 0.6154174396670592,
+          "lo": 0.5213483223600263,
+          "hi": 0.6842836588377313
+        },
+        "withHold2sClockPlus1s": {
+          "estimate": 0.5758314289965722,
+          "lo": 0.5300531957017596,
+          "hi": 0.6079676406871692
+        }
+      },
+      "recoveredAllLoss2s": {
+        "estimate": 0.3072563690345622,
+        "lo": 0.19404801564005847,
+        "hi": 0.6546194461109288
+      },
+      "others": {
+        "trades": 4132,
+        "paidExtraUsd": 0.3850055158918655,
+        "paidExtraBpsOfVolume": 0.12713927555279275,
+        "shareFullyRefunded": 0.9513552758954501
+      },
+      "warningsPerDay": 466.7142857142857
+    }
+  }
+}
