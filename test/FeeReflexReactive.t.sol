@@ -235,6 +235,20 @@ contract FeeReflexReactiveTest is Test {
         assertEq(sys.callbackCount(), 0);
     }
 
+    function test_leadPriceNeedsTheRightChainManagerAndPool() public {
+        feed(swapLog(UNICHAIN, BASE_PM, LEAD_ID, sqrtFromBps(500), 1)); // wrong chain
+        feed(swapLog(BASE, address(0xBAD), LEAD_ID, sqrtFromBps(500), 1)); // wrong PoolManager
+        feed(swapLog(BASE, BASE_PM, GUARD_ID, sqrtFromBps(500), 1)); // wrong pool
+        assertEq(rc.leadSqrtPriceX96(), 0);
+    }
+
+    function test_guardedPriceNeedsTheRightChainManagerAndPool() public {
+        feed(swapLog(BASE, UNI_PM, GUARD_ID, SQRT_1, 1)); // wrong chain
+        feed(swapLog(UNICHAIN, address(0xBAD), GUARD_ID, SQRT_1, 1)); // wrong PoolManager
+        feed(swapLog(UNICHAIN, UNI_PM, LEAD_ID, SQRT_1, 1)); // wrong pool
+        assertEq(rc.guardedSqrtPriceX96(), 0);
+    }
+
     function test_invertedLeadPoolIsNormalised() public {
         FeeReflexReactive inv = deploy(true);
         uint160 p = sqrtFromBps(200);
@@ -283,6 +297,16 @@ contract FeeReflexReactiveTest is Test {
         IReactive.LogRecord memory l;
         l.chainId = UNICHAIN;
         l.contractAddress = address(0xBAD); // same event, wrong emitter
+        l.topic0 = uint256(keccak256("ReferenceSet(bytes32,uint160,uint256,uint256,uint256)"));
+        l.data = abi.encode(sqrtFromBps(200), uint256(42), uint256(0), uint256(0));
+        feed(l);
+        assertEq(rc.confirmedRef(), 0);
+    }
+
+    function test_confirmationFromAnotherChainIsIgnored() public {
+        IReactive.LogRecord memory l;
+        l.chainId = BASE; // same address and event, wrong chain
+        l.contractAddress = HOOK;
         l.topic0 = uint256(keccak256("ReferenceSet(bytes32,uint160,uint256,uint256,uint256)"));
         l.data = abi.encode(sqrtFromBps(200), uint256(42), uint256(0), uint256(0));
         feed(l);

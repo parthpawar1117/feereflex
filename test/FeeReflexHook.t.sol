@@ -145,6 +145,31 @@ contract FeeReflexHookTest is Test, Deployers {
         hook.setConfig(c);
     }
 
+    function test_rejectsMaxFeeAboveTenPercent() public {
+        FeeReflexHook.Config memory c = defaultConfig();
+        c.maxFee = 100_000; // exactly 10% is allowed
+        hook.setConfig(c);
+        c.maxFee = 100_001;
+        vm.expectRevert(FeeReflexHook.BadConfig.selector);
+        hook.setConfig(c);
+    }
+
+    function test_rejectsCaptureAboveHundredPercent() public {
+        FeeReflexHook.Config memory c = defaultConfig();
+        c.captureBps = 10_000; // exactly 100% is allowed
+        hook.setConfig(c);
+        c.captureBps = 10_001;
+        vm.expectRevert(FeeReflexHook.BadConfig.selector);
+        hook.setConfig(c);
+    }
+
+    function test_rejectsZeroLifetime() public {
+        FeeReflexHook.Config memory c = defaultConfig();
+        c.refTtl = 0;
+        vm.expectRevert(FeeReflexHook.BadConfig.selector);
+        hook.setConfig(c);
+    }
+
     function test_onlyOwnerCanConfigure() public {
         vm.prank(address(0xDEAD));
         vm.expectRevert(FeeReflexHook.NotOwner.selector);
@@ -313,6 +338,29 @@ contract FeeReflexHookTest is Test, Deployers {
     function test_setReactiveOnlyOnce() public {
         vm.expectRevert(FeeReflexHook.ReactiveAlreadySet.selector);
         hook.setReactive(address(1));
+    }
+
+    /// A hook whose reactive contract hasn't been set yet, as it is right after deployment.
+    function unwiredHook() internal returns (FeeReflexHook) {
+        address at = address(uint160(Hooks.BEFORE_INITIALIZE_FLAG | Hooks.BEFORE_SWAP_FLAG) ^ (0x5555 << 144));
+        deployCodeTo("FeeReflexHook.sol:FeeReflexHook", abi.encode(manager, PROXY, address(this), defaultConfig()), at);
+        return FeeReflexHook(payable(at));
+    }
+
+    /// Whoever sets the reactive contract controls every reference, so a stranger must not get there first.
+    function test_onlyOwnerCanSetReactive() public {
+        FeeReflexHook h = unwiredHook();
+        vm.prank(address(0xDEAD));
+        vm.expectRevert(FeeReflexHook.NotOwner.selector);
+        h.setReactive(address(0xDEAD));
+        h.setReactive(REACTIVE);
+        assertEq(h.reactive(), REACTIVE);
+    }
+
+    function test_reactiveCannotBeZero() public {
+        FeeReflexHook h = unwiredHook();
+        vm.expectRevert(FeeReflexHook.ZeroAddress.selector);
+        h.setReactive(address(0));
     }
 
     // ------------------------------------------------------------------ the point of it all
