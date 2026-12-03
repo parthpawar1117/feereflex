@@ -163,3 +163,14 @@ test("without a hold, nothing is settled late", () => {
   assert.equal(x.lateFee, 0);
   assert.equal(x.savingWithHold, x.saving);
 });
+
+test("when Base moves in steps, the newest price made before the swap decides", () => {
+  // $3,003, then $3,030 half a second later, then the swap. Both warnings land after it.
+  const steps = [lead(0, 3000), lead(10_000, 3003), lead(10_400, 3030)];
+  near(heldAt(11_000, { ...HOLD, bps: 500n }, steps).lateFee, 3010 * 0.0057, 0.25);
+});
+
+test("a price made after the swap is never used against it", () => {
+  const steps = [lead(0, 3000), lead(10_000, 3030), lead(11_200, 3090)];
+  near(heldAt(11_000, { ...HOLD, bps: 500n }, steps).lateFee, 3010 * 0.0057, 0.25);
+});

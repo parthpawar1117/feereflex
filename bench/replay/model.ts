@@ -55,6 +55,7 @@ export const usd = (sqrtP: bigint): number => (Number(sqrtP) / 2 ** 96) ** 2 * 1
 /** The decision rule of FeeReflexReactive. Mirrors `_maybePush`. */
 class Reactive {
   lead = 0n;
+  leadAt = 0; // ms, when the lead price was made on Base
   guarded = 0n;
   sentRef = 0n;
   sentAt = 0;
@@ -90,28 +91,33 @@ export type Trade = {
   /** ms since the gap opened; 0 when the trade is not a stale-price trade. */
   delay: number; cause: "lead" | "guarded" | "none";
   loss: number; extraFee: number; saving: number;
+  /** Taken from the held share after the swap, and the saving with that included. */
+  lateFee: number; savingWithHold: number;
 };
+/** Share of each swap kept back, and for how long. See docs/EVALUATION-PLAN-3.md. */
+export type Hold = { bps: bigint; windowMs: number };
 type Open = { t: number; cause: "lead" | "guarded" } | null;
 
 /**
  * Replays both pools in time order. `lead` and `guarded` must be sorted. A Base swap with the same
  * time as a Unichain block is taken as visible to it. Only events from `windowStart` are reported.
  */
-export function replay(lead: Lead[], guarded: Guarded[], s: Settings, latencyMs: number, windowStart: number) {
+export function replay(lead: Lead[], guarded: Guarded[], s: Settings, latencyMs: number, windowStart: number, hold?: Hold) {
   const reactive = new Reactive(s);
   const poolFee = Number(s.baseFee) / 1e6; // the real pool charges the base fee
-  const inFlight: { at: number; p: bigint }[] = []; // in order, because the latency is constant
+  const inFlight: { at: number; madeAt: number; p: bigint }[] = []; // in order, because the latency is constant
   let next = 0;
   let ref: { p: bigint; setAt: number } | null = null;
   let pushes = 0;
   let up: Open = null; // Base price above ours by more than the pool fee: buying ETH here is arbitrage
   let down: Open = null;
   const trades: Trade[] = [];
+  const swaps: { before: bigint; buysEth: boolean; fee: bigint; paid: number }[] = []; // same order as trades
 
   const push = (t: number) => {
     const p = reactive.decide(Math.floor(t / 1000));
     if (p === null) return;
-    inFlight.push({ at: t + latencyMs, p });
+    inFlight.push({ at: t + latencyMs, madeAt: reactive.leadAt, p });
     if (t >= windowStart) pushes++;
   };
   const updateGap = (t: number, cause: "lead" | "guarded") => {
@@ -125,6 +131,7 @@ export function replay(lead: Lead[], guarded: Guarded[], s: Settings, latencyMs:
   for (const g of guarded) {
     for (; i < lead.length && lead[i].t <= g.t; i++) {
       reactive.lead = lead[i].sqrtP;
+      reactive.leadAt = lead[i].t;
       updateGap(lead[i].t, "lead");
       push(lead[i].t);
     }
@@ -144,8 +151,9 @@ export function replay(lead: Lead[], guarded: Guarded[], s: Settings, latencyMs:
       trades.push({
         t: g.t, volume: Math.abs(usdc), stale: open !== null,
         delay: open ? g.t - open.t : 0, cause: open ? open.cause : "none",
-        loss, extraFee, saving: Math.min(extraFee, loss),
+        loss, extraFee, saving: Math.min(extraFee, loss), lateFee: 0, savingWithHold: Math.min(extraFee, loss),
       });
+      swaps.push({ before: reactive.guarded, buysEth, fee, paid });
     }
     reactive.guarded = g.sqrtP;
     updateGap(g.t, "guarded");
@@ -153,9 +161,31 @@ export function replay(lead: Lead[], guarded: Guarded[], s: Settings, latencyMs:
   }
   for (; i < lead.length; i++) {
     reactive.lead = lead[i].sqrtP;
+    reactive.leadAt = lead[i].t;
     push(lead[i].t);
   }
+  if (hold) settleLate(trades, swaps, inFlight, s, hold);
   return { trades, pushes };
+}
+
+/**
+ * Each swap leaves a share behind. While it is held, warnings keep landing. The newest price made on Base no later
+ * than the swap is the price the swap should have paid for. If that asks for a higher fee, the difference is taken
+ * from the held share. Everything else is refunded.
+ */
+function settleLate(trades: Trade[], swaps: { before: bigint; buysEth: boolean; fee: bigint; paid: number }[], warnings: { at: number; madeAt: number; p: bigint }[], s: Settings, hold: Hold) {
+  let from = 0;
+  trades.forEach((x, i) => {
+    while (from < warnings.length && warnings[from].at <= x.t) from++;
+    const w = swaps[i];
+    let price: bigint | null = null;
+    for (let j = from; j < warnings.length && warnings[j].at <= x.t + hold.windowMs && warnings[j].madeAt <= x.t; j++) price = warnings[j].p;
+    if (price === null) return;
+    const due = quoteFee(s, { p: price, setAt: 0 }, 0, w.before, w.buysEth);
+    if (due <= w.fee) return;
+    x.lateFee = Math.min((Number(due - w.fee) / 1e6) * w.paid, (Number(hold.bps) / 1e4) * w.paid);
+    x.savingWithHold = Math.min(x.extraFee + x.lateFee, x.loss);
+  });
 }
 
 /** Small seeded generator (mulberry32), so that every run gives the same interval. */
