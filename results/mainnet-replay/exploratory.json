@@ -1,0 +1,242 @@
+{
+  "note": "Exploratory: chosen after the planned result was known.",
+  "groups": {
+    "openedOnBase": [
+      {
+        "latencyMs": 0,
+        "losingTrades": 1624,
+        "lossUsd": 270.86503264938534,
+        "recoveredUsd": 219.79015573367,
+        "shareRecovered": {
+          "estimate": 0.8114379090717558,
+          "lo": 0.7918478348178241,
+          "hi": 0.8308267853381534
+        }
+      },
+      {
+        "latencyMs": 200,
+        "losingTrades": 1624,
+        "lossUsd": 270.86503264938534,
+        "recoveredUsd": 157.8065647178627,
+        "shareRecovered": {
+          "estimate": 0.5826022029286134,
+          "lo": 0.5303999862914773,
+          "hi": 0.6366911163237435
+        }
+      },
+      {
+        "latencyMs": 400,
+        "losingTrades": 1624,
+        "lossUsd": 270.86503264938534,
+        "recoveredUsd": 105.77690748889454,
+        "shareRecovered": {
+          "estimate": 0.3905151818758936,
+          "lo": 0.31615697317500047,
+          "hi": 0.46526861662701985
+        }
+      },
+      {
+        "latencyMs": 600,
+        "losingTrades": 1624,
+        "lossUsd": 270.86503264938534,
+        "recoveredUsd": 61.023621759681106,
+        "shareRecovered": {
+          "estimate": 0.2252916190871772,
+          "lo": 0.1699027038843635,
+          "hi": 0.2808642191796385
+        }
+      },
+      {
+        "latencyMs": 1000,
+        "losingTrades": 1624,
+        "lossUsd": 270.86503264938534,
+        "recoveredUsd": 9.785497774720096,
+        "shareRecovered": {
+          "estimate": 0.036126840290185036,
+          "lo": 0.019224827235915364,
+          "hi": 0.05811313193389051
+        }
+      },
+      {
+        "latencyMs": 2000,
+        "losingTrades": 1624,
+        "lossUsd": 270.86503264938534,
+        "recoveredUsd": 4.769574165957242,
+        "shareRecovered": {
+          "estimate": 0.01760867439885127,
+          "lo": 0.008139972833741484,
+          "hi": 0.029326167140700278
+        }
+      },
+      {
+        "latencyMs": 4000,
+        "losingTrades": 1624,
+        "lossUsd": 270.86503264938534,
+        "recoveredUsd": 7.123972318545275,
+        "shareRecovered": {
+          "estimate": 0.026300819448211048,
+          "lo": 0.01151910879764518,
+          "hi": 0.04700155364635645
+        }
+      }
+    ],
+    "openedOnUnichainSameBlock": [
+      {
+        "latencyMs": 0,
+        "losingTrades": 365,
+        "lossUsd": 1167.2174380563627,
+        "recoveredUsd": 1057.8903978795922,
+        "shareRecovered": {
+          "estimate": 0.9063353265533627,
+          "lo": 0.8447603381435977,
+          "hi": 0.9654990339688484
+        }
+      },
+      {
+        "latencyMs": 200,
+        "losingTrades": 365,
+        "lossUsd": 1167.2174380563627,
+        "recoveredUsd": 437.89675372432197,
+        "shareRecovered": {
+          "estimate": 0.3751629640262255,
+          "lo": 0.10732697979918394,
+          "hi": 0.6905748184599209
+        }
+      },
+      {
+        "latencyMs": 400,
+        "losingTrades": 365,
+        "lossUsd": 1167.2174380563627,
+        "recoveredUsd": 437.422171923269,
+        "shareRecovered": {
+          "estimate": 0.3747563715734575,
+          "lo": 0.10601431336854648,
+          "hi": 0.6897108249112933
+        }
+      },
+      {
+        "latencyMs": 600,
+        "losingTrades": 365,
+        "lossUsd": 1167.2174380563627,
+        "recoveredUsd": 438.0019407493216,
+        "shareRecovered": {
+          "estimate": 0.3752530817896943,
+          "lo": 0.1074101251999513,
+          "hi": 0.6909458452131689
+        }
+      },
+      {
+        "latencyMs": 1000,
+        "losingTrades": 365,
+        "lossUsd": 1167.2174380563627,
+        "recoveredUsd": 438.69102767740003,
+        "shareRecovered": {
+          "estimate": 0.375843449021721,
+          "lo": 0.10821927231865644,
+          "hi": 0.6927373542901032
+        }
+      },
+      {
+        "latencyMs": 2000,
+        "losingTrades": 365,
+        "lossUsd": 1167.2174380563627,
+        "recoveredUsd": 423.67446801565575,
+        "shareRecovered": {
+          "estimate": 0.3629781857278913,
+          "lo": 0.09780077649836513,
+          "hi": 0.6668681311773499
+        }
+      },
+      {
+        "latencyMs": 4000,
+        "losingTrades": 365,
+        "lossUsd": 1167.2174380563627,
+        "recoveredUsd": 423.4217754826008,
+        "shareRecovered": {
+          "estimate": 0.36276169433150207,
+          "lo": 0.09775475509272147,
+          "hi": 0.6662750180989121
+        }
+      }
+    ],
+    "openedOnUnichainLaterBlock": [
+      {
+        "latencyMs": 0,
+        "losingTrades": 265,
+        "lossUsd": 100.19539472294957,
+        "recoveredUsd": 91.87708990686457,
+        "shareRecovered": {
+          "estimate": 0.9169791701596065,
+          "lo": 0.7626191192980007,
+          "hi": 0.9799644863675832
+        }
+      },
+      {
+        "latencyMs": 200,
+        "losingTrades": 265,
+        "lossUsd": 100.19539472294957,
+        "recoveredUsd": 90.38285776537344,
+        "shareRecovered": {
+          "estimate": 0.9020659883150436,
+          "lo": 0.7080900134798169,
+          "hi": 0.9799180280502522
+        }
+      },
+      {
+        "latencyMs": 400,
+        "losingTrades": 265,
+        "lossUsd": 100.19539472294957,
+        "recoveredUsd": 89.21779608170515,
+        "shareRecovered": {
+          "estimate": 0.8904380917745908,
+          "lo": 0.6681480606203823,
+          "hi": 0.9783823417436734
+        }
+      },
+      {
+        "latencyMs": 600,
+        "losingTrades": 265,
+        "lossUsd": 100.19539472294957,
+        "recoveredUsd": 88.10050426899573,
+        "shareRecovered": {
+          "estimate": 0.8792869623659104,
+          "lo": 0.6242540545729742,
+          "hi": 0.9783823417436734
+        }
+      },
+      {
+        "latencyMs": 1000,
+        "losingTrades": 265,
+        "lossUsd": 100.19539472294957,
+        "recoveredUsd": 83.51722428514016,
+        "shareRecovered": {
+          "estimate": 0.8335435427553703,
+          "lo": 0.4431632562758011,
+          "hi": 0.9783823417436734
+        }
+      },
+      {
+        "latencyMs": 2000,
+        "losingTrades": 265,
+        "lossUsd": 100.19539472294957,
+        "recoveredUsd": 16.011452650768597,
+        "shareRecovered": {
+          "estimate": 0.15980228128290616,
+          "lo": 0.04624851755074693,
+          "hi": 0.6191536374965158
+        }
+      },
+      {
+        "latencyMs": 4000,
+        "losingTrades": 265,
+        "lossUsd": 100.19539472294957,
+        "recoveredUsd": 25.78696048022655,
+        "shareRecovered": {
+          "estimate": 0.2573667238053217,
+          "lo": 0.051135890024536265,
+          "hi": 0.745100308387479
+        }
+      }
+    ]
+  }
+}
