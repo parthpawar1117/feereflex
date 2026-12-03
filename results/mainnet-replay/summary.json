@@ -1,0 +1,235 @@
+{
+  "plan": "docs/EVALUATION-PLAN.md",
+  "window": {
+    "start": "2026-11-26T00:00:00.000Z",
+    "end": "2026-12-03T00:00:00.000Z"
+  },
+  "data": {
+    "baseSwaps": 134150,
+    "unichainSwaps": 74812,
+    "baseSha256": "b8b59b87c88a4d9a9a449c89838954f59a00c0d458c76ee51f77087d555b072a",
+    "unichainSha256": "f0cc7e312ad78f812bc158821642582476f411085d13245e566ddb1fe87001c4",
+    "baseClockErrorMs": 0,
+    "unichainClockErrorMs": 0,
+    "swapsWithUnexpectedFee": 0,
+    "swapsWithUnexpectedSign": 0
+  },
+  "loss": {
+    "volumeUsd": 14322154.861513946,
+    "trades": 74443,
+    "staleTrades": 3168,
+    "losingTrades": 2254,
+    "totalUsd": 1538.2778654286963,
+    "openedOnBaseUsd": 270.86503264938534,
+    "shareOfVolume": {
+      "estimate": 0.00010740547636182201,
+      "lo": 0.00004667412269549885,
+      "hi": 0.000184512476135138
+    }
+  },
+  "delay": {
+    "tradesOpenedOnBase": 1624,
+    "medianMs": 400,
+    "p25Ms": 200,
+    "p75Ms": 600,
+    "headlineLossShareLaterThan2s": {
+      "estimate": 0.021975031861420805,
+      "lo": 0.01093189402062964,
+      "hi": 0.03789605225325423
+    },
+    "lossShareLaterThan": {
+      "1000": {
+        "estimate": 0.11711800749835752,
+        "lo": 0.0472181544508355,
+        "hi": 0.2001641683895781
+      },
+      "2000": {
+        "estimate": 0.021975031861420805,
+        "lo": 0.01093189402062964,
+        "hi": 0.03789605225325423
+      },
+      "4000": {
+        "estimate": 0.014341481127735796,
+        "lo": 0.0053955615437984075,
+        "hi": 0.02887092763147281
+      },
+      "7000": {
+        "estimate": 0.012922989348058142,
+        "lo": 0.004397841817773681,
+        "hi": 0.027113168280151118
+      }
+    },
+    "clockShift": {
+      "1000": {
+        "estimate": 0.11636340565192603,
+        "lo": 0.0817363505784017,
+        "hi": 0.15614085405536318
+      },
+      "-1000": {
+        "estimate": 0.0950567046199808,
+        "lo": 0.03220457232270161,
+        "hi": 0.39493659517421453
+      }
+    }
+  },
+  "recovery": {
+    "primary": [
+      {
+        "latencyMs": 1000,
+        "recoveredUsd": 531.99374973726,
+        "shareOfLoss": {
+          "estimate": 0.3458372259611244,
+          "lo": 0.11975676236508188,
+          "hi": 0.5501694070450361
+        },
+        "extraPaidByOthersUsd": 15.649661940615355,
+        "extraPaidByOthersTrades": 1176,
+        "referencesPerDay": 1233
+      },
+      {
+        "latencyMs": 2000,
+        "recoveredUsd": 444.4554948323819,
+        "shareOfLoss": {
+          "estimate": 0.2889305663307569,
+          "lo": 0.0837649416018521,
+          "hi": 0.477175154047364
+        },
+        "extraPaidByOthersUsd": 33.08851032702413,
+        "extraPaidByOthersTrades": 2550,
+        "referencesPerDay": 1233
+      },
+      {
+        "latencyMs": 4000,
+        "recoveredUsd": 456.3327082813729,
+        "shareOfLoss": {
+          "estimate": 0.29665167687646543,
+          "lo": 0.09722595999018398,
+          "hi": 0.48422144310506104
+        },
+        "extraPaidByOthersUsd": 83.23256880216265,
+        "extraPaidByOthersTrades": 3964,
+        "referencesPerDay": 1233
+      },
+      {
+        "latencyMs": 7000,
+        "recoveredUsd": 459.9948495274689,
+        "shareOfLoss": {
+          "estimate": 0.29903235290931957,
+          "lo": 0.10042647491704772,
+          "hi": 0.4862104602164533
+        },
+        "extraPaidByOthersUsd": 160.99314609756556,
+        "extraPaidByOthersTrades": 4831,
+        "referencesPerDay": 1233
+      }
+    ],
+    "secondary": [
+      {
+        "latencyMs": 1000,
+        "recoveredUsd": 167.02059689651458,
+        "shareOfLoss": {
+          "estimate": 0.10857635063868534,
+          "lo": 0.001554723679155437,
+          "hi": 0.27749206699201934
+        },
+        "extraPaidByOthersUsd": 4.885333758240132,
+        "extraPaidByOthersTrades": 52,
+        "referencesPerDay": 20
+      },
+      {
+        "latencyMs": 2000,
+        "recoveredUsd": 91.85222901584403,
+        "shareOfLoss": {
+          "estimate": 0.05971107761486645,
+          "lo": 0.0017918707549091333,
+          "hi": 0.11533865643912468
+        },
+        "extraPaidByOthersUsd": 11.841311888976975,
+        "extraPaidByOthersTrades": 135,
+        "referencesPerDay": 20
+      },
+      {
+        "latencyMs": 4000,
+        "recoveredUsd": 97.74864124901212,
+        "shareOfLoss": {
+          "estimate": 0.06354420319359594,
+          "lo": 0.0010103522456926537,
+          "hi": 0.12174385169104246
+        },
+        "extraPaidByOthersUsd": 14.279963926638102,
+        "extraPaidByOthersTrades": 176,
+        "referencesPerDay": 20
+      },
+      {
+        "latencyMs": 7000,
+        "recoveredUsd": 100.35885209973303,
+        "shareOfLoss": {
+          "estimate": 0.06524104282795773,
+          "lo": 0.002869838905618457,
+          "hi": 0.1234450495136156
+        },
+        "extraPaidByOthersUsd": 28.20098156985451,
+        "extraPaidByOthersTrades": 190,
+        "referencesPerDay": 20
+      }
+    ]
+  },
+  "byDay": [
+    {
+      "day": "2026-11-26",
+      "trades": 9736,
+      "volumeUsd": 1886761.1507230108,
+      "lossUsd": 457.0249261649805,
+      "lossShareLaterThan2s": 0.007291775232258897,
+      "recoveredShareAt2s": 0.35297258800088255
+    },
+    {
+      "day": "2026-11-27",
+      "trades": 14320,
+      "volumeUsd": 2765555.5720310016,
+      "lossUsd": 147.63934440276503,
+      "lossShareLaterThan2s": 0.0002829849646359539,
+      "recoveredShareAt2s": 0.48167390525259096
+    },
+    {
+      "day": "2026-11-28",
+      "trades": 5448,
+      "volumeUsd": 1089644.9766359995,
+      "lossUsd": 175.86201704622727,
+      "lossShareLaterThan2s": 0.009783493042890033,
+      "recoveredShareAt2s": 0.1737785293045648
+    },
+    {
+      "day": "2026-11-29",
+      "trades": 9618,
+      "volumeUsd": 1916106.6853420066,
+      "lossUsd": 115.56166900008061,
+      "lossShareLaterThan2s": 0.024424603545492352,
+      "recoveredShareAt2s": 0.1717903112602347
+    },
+    {
+      "day": "2026-11-30",
+      "trades": 12849,
+      "volumeUsd": 2402936.77988301,
+      "lossUsd": 210.7091967872169,
+      "lossShareLaterThan2s": 0.03066841318023948,
+      "recoveredShareAt2s": 0.6747218344703171
+    },
+    {
+      "day": "2026-12-01",
+      "trades": 13162,
+      "volumeUsd": 2553342.4930780153,
+      "lossUsd": 395.1288629918109,
+      "lossShareLaterThan2s": 0.01316492261239974,
+      "recoveredShareAt2s": 0.030423568830546678
+    },
+    {
+      "day": "2026-12-02",
+      "trades": 9310,
+      "volumeUsd": 1707807.2038210018,
+      "lossUsd": 36.35184903561512,
+      "lossShareLaterThan2s": 0.086377012620961,
+      "recoveredShareAt2s": 0.20410132486041727
+    }
+  ]
+}
