@@ -1,0 +1,1584 @@
+{
+  "meta": {
+    "startedAt": "2026-12-03T19:42:18.157Z",
+    "commit": "707ddab",
+    "params": {
+      "n": 60,
+      "pollMs": 60,
+      "timeoutMs": 45000
+    },
+    "contracts": {
+      "hook": "0xFFB7f19b5cC66fF8DcE89451C285C6Efe4F220C4",
+      "reactive": "0x88aA0E9F2DDd698B0361f1d98d250285aB8167Aa",
+      "leadPool": "0xb6dabc6044bd5958446a7528d6788f45fa2640ca9f204ab69f04bb0bfef82daa",
+      "guardedPool": "0x011f3555f2e76980767f34b5139377be46e92446613eb3e7d6ed9827c25eee32"
+    },
+    "hosts": {
+      "base": "sepolia.base.org",
+      "uni": "sepolia.unichain.org",
+      "lasna": "lasna-rpc.rnk.dev"
+    }
+  },
+  "runs": [
+    {
+      "i": 0,
+      "base": {
+        "tx": "0x286adba2f2243a1e8f84d44235da8eed527be9a0eabe444c4e5b2cacdf9a516b",
+        "block": 67025360,
+        "seenAtMs": 1796326940721
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1631,
+        "blockSealed": 3008,
+        "seenOnLasna": 778
+      },
+      "callback": {
+        "tx": "0x91a7ba0b59c7cb383047603a022fb8fd5d9761b4c497a77f84b11e0071f4c254",
+        "block": 69474514,
+        "blockTime": 1796326942,
+        "originBlock": 67025360,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 262,
+        "latest": 263,
+        "lasna": 195
+      }
+    },
+    {
+      "i": 1,
+      "base": {
+        "tx": "0xbd75906e95e85c5f89be3c0cddea364bbda51f6885c1e64c4bb7e307ff98d09d",
+        "block": 67025408,
+        "seenAtMs": 1796326950573
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1597,
+        "blockSealed": 3123,
+        "seenOnLasna": 697
+      },
+      "callback": {
+        "tx": "0x04204df0d7e6d9bef52bb42ad328233d4b7afa9cc870b3a35961465079faeef1",
+        "block": 69474524,
+        "blockTime": 1796326952,
+        "originBlock": 67025408,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 257,
+        "lasna": 163
+      }
+    },
+    {
+      "i": 2,
+      "base": {
+        "tx": "0x01d4bf69912de3ee41e5611096250f65f98ed4b48a716e3f4f941d29e8b32fa7",
+        "block": 67025457,
+        "seenAtMs": 1796326960338
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1913,
+        "blockSealed": 3761,
+        "seenOnLasna": 878
+      },
+      "callback": {
+        "tx": "0x510a9f8cca190fa9534bd2b15c2055a131295e34d7a64df7b8e0ac2c914f8efc",
+        "block": 69474534,
+        "blockTime": 1796326962,
+        "originBlock": 67025457,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 257,
+        "latest": 256,
+        "lasna": 231
+      }
+    },
+    {
+      "i": 3,
+      "base": {
+        "tx": "0x8d17fd4c1f4987974e9ee6fa428e00b1718861dc1a84726792c2f981bb90ef7a",
+        "block": 67025510,
+        "seenAtMs": 1796326971122
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2246,
+        "blockSealed": 3597,
+        "seenOnLasna": 1133
+      },
+      "callback": {
+        "tx": "0x27e4f04b8473843ddde7da4ac0e2413c197954e863e06b8b0416d7d33391efc7",
+        "block": 69474545,
+        "blockTime": 1796326973,
+        "originBlock": 67025510,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 259,
+        "latest": 259,
+        "lasna": 169
+      }
+    },
+    {
+      "i": 4,
+      "base": {
+        "tx": "0x937e14688e7a43ef92b7f5bd1cce9bc35925449cc956f77ad1f44ab5b39a5fd3",
+        "block": 67025553,
+        "seenAtMs": 1796326979452
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1926,
+        "blockSealed": 2727,
+        "seenOnLasna": 868
+      },
+      "callback": {
+        "tx": "0xff9466a5ce9c1e398ba9761cf47149ee59281d60d929555fb46776d5dbb52f04",
+        "block": 69474553,
+        "blockTime": 1796326981,
+        "originBlock": 67025553,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 258,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 5,
+      "base": {
+        "tx": "0xd834dfcb12f8aaeff5e46736bf9a113a38f588afd3c8b37c4bc72288921baad9",
+        "block": 67025589,
+        "seenAtMs": 1796326986758
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2640,
+        "blockSealed": 3724,
+        "seenOnLasna": 1454
+      },
+      "callback": {
+        "tx": "0x2794945ca0a3696aaae86283d777550e4bd7b347e21c134f7de388304c8e8e51",
+        "block": 69474561,
+        "blockTime": 1796326989,
+        "originBlock": 67025589,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 258,
+        "lasna": 170
+      }
+    },
+    {
+      "i": 6,
+      "base": {
+        "tx": "0x1364b43da21138133d903a65fa574d193f72ad2bbc7db9a4767f549bed259a0c",
+        "block": 67025634,
+        "seenAtMs": 1796326995543
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2703,
+        "blockSealed": 4530,
+        "seenOnLasna": 1317
+      },
+      "callback": {
+        "tx": "0x156e59f3fc0c4ec2285a440377e72796bcf3d763e0f57e3b4983820da25289b4",
+        "block": 69474570,
+        "blockTime": 1796326998,
+        "originBlock": 67025634,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 258,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 7,
+      "base": {
+        "tx": "0xf14f3d8156697ced22f32c53892ef0770263d6c5ab8636299bce57812d334aa8",
+        "block": 67025684,
+        "seenAtMs": 1796327005634
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1660,
+        "blockSealed": 2937,
+        "seenOnLasna": 881
+      },
+      "callback": {
+        "tx": "0x3379fb51ab00aa239f5b37607dc7a88459570e0b9b76934da2b57556bcc4ec9f",
+        "block": 69474579,
+        "blockTime": 1796327007,
+        "originBlock": 67025684,
+        "byBlockTimesMs": 1400
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 258,
+        "lasna": 171
+      }
+    },
+    {
+      "i": 8,
+      "base": {
+        "tx": "0xd87ddd86537641335e9c68ade909e68ce3bab872918cdcc4249bde108a6da547",
+        "block": 67025729,
+        "seenAtMs": 1796327014750
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2659,
+        "blockSealed": 3721,
+        "seenOnLasna": 1369
+      },
+      "callback": {
+        "tx": "0x0ac45adf4461f8add85c4d4d4eb45ee7bc12b461347a52201d019a46bb0e1850",
+        "block": 69474589,
+        "blockTime": 1796327017,
+        "originBlock": 67025729,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 259,
+        "latest": 259,
+        "lasna": 172
+      }
+    },
+    {
+      "i": 9,
+      "base": {
+        "tx": "0x5760210c649b8868f16eafdac1d1dc03a7a39ab8df839ae2f98b1b1ab8153f85",
+        "block": 67025773,
+        "seenAtMs": 1796327023539
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1841,
+        "blockSealed": 2650,
+        "seenOnLasna": 829
+      },
+      "callback": {
+        "tx": "0x21ef47ee4c36bb229222a766a3da2ef68088c033afa1d1247374df3233e575bf",
+        "block": 69474597,
+        "blockTime": 1796327025,
+        "originBlock": 67025773,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 259,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 10,
+      "base": {
+        "tx": "0x790c27932d7d75d9e66918fa77698102ec2fc9d4cead40585becbc5f8c03f4ec",
+        "block": 67025822,
+        "seenAtMs": 1796327033343
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1846,
+        "blockSealed": 3400,
+        "seenOnLasna": 931
+      },
+      "callback": {
+        "tx": "0x08f545605afc566da1fa11dcc228f9f8d9e53a9c3830d4f4fd40a394a0513465",
+        "block": 69474607,
+        "blockTime": 1796327035,
+        "originBlock": 67025822,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 259,
+        "latest": 257,
+        "lasna": 171
+      }
+    },
+    {
+      "i": 11,
+      "base": {
+        "tx": "0x501193ff59361fd4139b72dd27da6739c853cea148d5d885d18bd67cbdd762fb",
+        "block": 67025877,
+        "seenAtMs": 1796327044389
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2953,
+        "blockSealed": 4016,
+        "seenOnLasna": 2042
+      },
+      "callback": {
+        "tx": "0x6b43f1dca0be9b3ec15a73f68571b1bd15a64bae1874743dc2cf2ebb25c29b64",
+        "block": 69474619,
+        "blockTime": 1796327047,
+        "originBlock": 67025877,
+        "byBlockTimesMs": 2800
+      },
+      "networkTripMs": {
+        "pending": 257,
+        "latest": 258,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 12,
+      "base": {
+        "tx": "0x14926f5db8e69b76fd1f7db76dbf5cec8af092929e3abcc2da2a1b66b50b7811",
+        "block": 67025919,
+        "seenAtMs": 1796327052623
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2698,
+        "blockSealed": 3944,
+        "seenOnLasna": 1682
+      },
+      "callback": {
+        "tx": "0x1a87013fa1ff5359d4016a41cff83f6ec441c754978b39661e7894396279d8d8",
+        "block": 69474627,
+        "blockTime": 1796327055,
+        "originBlock": 67025919,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 263,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 13,
+      "base": {
+        "tx": "0x594dffd2ba055a30dcf38922ee5c95b7d42863629e0bcf256f10a8a41ee89560",
+        "block": 67025960,
+        "seenAtMs": 1796327060893
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1320,
+        "blockSealed": 2351,
+        "seenOnLasna": 544
+      },
+      "callback": {
+        "tx": "0x802d0cfa5e8a564e75b72686e326f55bc0b9d39bc24fdead26ad64d0de6aaa0f",
+        "block": 69474634,
+        "blockTime": 1796327062,
+        "originBlock": 67025960,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 257,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 14,
+      "base": {
+        "tx": "0xe387ac6959c8c45f460a8406ef941b41179edc53937a1d128ffbd7fc5598c313",
+        "block": 67026002,
+        "seenAtMs": 1796327069303
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1891,
+        "blockSealed": 2952,
+        "seenOnLasna": 1136
+      },
+      "callback": {
+        "tx": "0xae30ea5fa36351c5dd1b46d49d658f6330fc845d37825b3928a67791d65847c3",
+        "block": 69474643,
+        "blockTime": 1796327071,
+        "originBlock": 67026002,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 258,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 15,
+      "base": {
+        "tx": "0x67d4b68338477d340d1ad4d36770712c26d573c3ec8f5bf829d640b406abf1eb",
+        "block": 67026052,
+        "seenAtMs": 1796327079533
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1787,
+        "blockSealed": 3083,
+        "seenOnLasna": 430
+      },
+      "callback": {
+        "tx": "0x67097cf390aea56a6fbbecc473a32bf01c217ab7843ac6fa74528660ba19ce21",
+        "block": 69474653,
+        "blockTime": 1796327081,
+        "originBlock": 67026052,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 258,
+        "latest": 259,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 16,
+      "base": {
+        "tx": "0xb26cd1b439075c628c58b29be45596be73bef27f0c4aeb02a66b1d01a7ed3505",
+        "block": 67026092,
+        "seenAtMs": 1796327087411
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1733,
+        "blockSealed": 3346,
+        "seenOnLasna": 625
+      },
+      "callback": {
+        "tx": "0xe1a3c6ea62db5c2af8fae4b6388f5c8495f269579059a367420dc410e64e06fe",
+        "block": 69474661,
+        "blockTime": 1796327089,
+        "originBlock": 67026092,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 257,
+        "latest": 257,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 17,
+      "base": {
+        "tx": "0x29a5e4bf799ddd5bac7eaffaea8a02ba792ca308a633a309ba32f6e0900fa96a",
+        "block": 67026137,
+        "seenAtMs": 1796327096289
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 3941,
+        "blockSealed": 4188,
+        "seenOnLasna": 1133
+      },
+      "callback": {
+        "tx": "0xd38077a78e123fcd419bfef7e6215aab4763e6e45086a1e574c5f5b3f8f4ec86",
+        "block": 69474670,
+        "blockTime": 1796327098,
+        "originBlock": 67026137,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 257,
+        "latest": 257,
+        "lasna": 174
+      }
+    },
+    {
+      "i": 18,
+      "base": {
+        "tx": "0xcb505c27d518c8c703724ecb021dec6d3eb5f5b254e5f046b58b80b53706d9a0",
+        "block": 67026185,
+        "seenAtMs": 1796327105856
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2449,
+        "blockSealed": 3458,
+        "seenOnLasna": 1245
+      },
+      "callback": {
+        "tx": "0xec1b2c7f9d07bf7b7d4e796e3dbf9b51fd3e788830ad519adeb7da7aaa5d6894",
+        "block": 69474680,
+        "blockTime": 1796327108,
+        "originBlock": 67026185,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 256,
+        "latest": 257,
+        "lasna": 163
+      }
+    },
+    {
+      "i": 19,
+      "base": {
+        "tx": "0x34c6f1bd5816df59b2bb31e0b2237849398adee1f5d209c7b8905a211ee81af7",
+        "block": 67026240,
+        "seenAtMs": 1796327116949
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2206,
+        "blockSealed": 3359,
+        "seenOnLasna": 1409
+      },
+      "callback": {
+        "tx": "0x3492354fe03f76d8e08b6854f60e9493c69874bf44ccd5b4b4ea733b10d35a47",
+        "block": 69474691,
+        "blockTime": 1796327119,
+        "originBlock": 67026240,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 263,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 20,
+      "base": {
+        "tx": "0x457e9a228be5103d4b880a6810f3e47ca244088682e8e555bb553f2093d1d6c8",
+        "block": 67026287,
+        "seenAtMs": 1796327126321
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2984,
+        "blockSealed": 4013,
+        "seenOnLasna": 1755
+      },
+      "callback": {
+        "tx": "0xb1fe57621de3ced272984cdb2e98106157977d1f3bc624c0ecbe519552f34127",
+        "block": 69474701,
+        "blockTime": 1796327129,
+        "originBlock": 67026287,
+        "byBlockTimesMs": 2800
+      },
+      "networkTripMs": {
+        "pending": 264,
+        "latest": 263,
+        "lasna": 171
+      }
+    },
+    {
+      "i": 21,
+      "base": {
+        "tx": "0x9da5e42924d9d264333ffb433f9869c59e8bef7d4d0af0353de9cda7c4807242",
+        "block": 67026328,
+        "seenAtMs": 1796327134518
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1739,
+        "blockSealed": 2844,
+        "seenOnLasna": 712
+      },
+      "callback": {
+        "tx": "0xdb229d28b173e9a6124c39564ffdb5658cc8aa2ef646ea7b337ac058eb0b5869",
+        "block": 69474708,
+        "blockTime": 1796327136,
+        "originBlock": 67026328,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 264,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 22,
+      "base": {
+        "tx": "0x22d1512d3708dd095640baeb7d63874cbd4c6cd604e02c98cdde4da656fe45fd",
+        "block": 67026363,
+        "seenAtMs": 1796327141472
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2916,
+        "blockSealed": 4294,
+        "seenOnLasna": 1441
+      },
+      "callback": {
+        "tx": "0xb09fe8656e963abb745f5bb5804ff927d4ffd68fbf5977d33db5c692ac5b9e74",
+        "block": 69474716,
+        "blockTime": 1796327144,
+        "originBlock": 67026363,
+        "byBlockTimesMs": 2600
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 263,
+        "lasna": 169
+      }
+    },
+    {
+      "i": 23,
+      "base": {
+        "tx": "0xf11a9a559bf46a84749288105ec137e56ef6c6d6a8ae6b7fd6579e8900810f0a",
+        "block": 67026408,
+        "seenAtMs": 1796327150543
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1800,
+        "blockSealed": 3162,
+        "seenOnLasna": 784
+      },
+      "callback": {
+        "tx": "0xd4d3f8f99cc814a8f3a8dac5d416f26b0e7718f3a574acf6b7d73734e7547783",
+        "block": 69474724,
+        "blockTime": 1796327152,
+        "originBlock": 67026408,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 265,
+        "latest": 263,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 24,
+      "base": {
+        "tx": "0xbbc955792e3284fded651e1c7aa0cb4cbf2c062f734e4b37017b7dbe9acf50fa",
+        "block": 67026456,
+        "seenAtMs": 1796327160062
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2354,
+        "blockSealed": 3720,
+        "seenOnLasna": 926
+      },
+      "callback": {
+        "tx": "0x826b307fed8d8f64bfc076e4c62a62fa416a9b8adf8614420773b610645dbbf8",
+        "block": 69474734,
+        "blockTime": 1796327162,
+        "originBlock": 67026456,
+        "byBlockTimesMs": 2000
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 263,
+        "lasna": 174
+      }
+    },
+    {
+      "i": 25,
+      "base": {
+        "tx": "0x0456379c879ec189ca710d4866c1b3d93ef912397728294c6368943b5f3c8dcd",
+        "block": 67026495,
+        "seenAtMs": 1796327167759
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1525,
+        "blockSealed": 2948,
+        "seenOnLasna": 604
+      },
+      "callback": {
+        "tx": "0x377d1ec8315542ba4a75543d3b0fa6d6ad0993dcbe1507902bd606727c3d8624",
+        "block": 69474741,
+        "blockTime": 1796327169,
+        "originBlock": 67026495,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 263,
+        "lasna": 165
+      }
+    },
+    {
+      "i": 26,
+      "base": {
+        "tx": "0xd37b9c45031d6860b5387868e9434a21c4d988c5675d6a46e5462967089f584c",
+        "block": 67026529,
+        "seenAtMs": 1796327174678
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2738,
+        "blockSealed": 4132,
+        "seenOnLasna": 1422
+      },
+      "callback": {
+        "tx": "0xdf2d7c93297092bfea9e3a1433ef0b726d38d82fb1eed3ea6232ecad6b1e3041",
+        "block": 69474749,
+        "blockTime": 1796327177,
+        "originBlock": 67026529,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 264,
+        "latest": 264,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 27,
+      "base": {
+        "tx": "0xd3e8ae5c27e2813d054de656da42736e79a7388d6d32945ad268dd749cc11f5a",
+        "block": 67026582,
+        "seenAtMs": 1796327185402
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1833,
+        "blockSealed": 3188,
+        "seenOnLasna": 922
+      },
+      "callback": {
+        "tx": "0x929e69bde465bc23c5269c34f0f28649d0cc0fc70e1add904df68de8dc36d577",
+        "block": 69474759,
+        "blockTime": 1796327187,
+        "originBlock": 67026582,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 263,
+        "lasna": 174
+      }
+    },
+    {
+      "i": 28,
+      "base": {
+        "tx": "0x5a6a875507a9b377a647ed27eff534a7a0799131680dde6fda356612cb709ed2",
+        "block": 67026623,
+        "seenAtMs": 1796327193444
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2726,
+        "blockSealed": 4332,
+        "seenOnLasna": 1332
+      },
+      "callback": {
+        "tx": "0x679730f7e44dde9590be6c01e81f5ca5187d5a320c02d3b11e500845c504d413",
+        "block": 69474768,
+        "blockTime": 1796327196,
+        "originBlock": 67026623,
+        "byBlockTimesMs": 2600
+      },
+      "networkTripMs": {
+        "pending": 264,
+        "latest": 263,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 29,
+      "base": {
+        "tx": "0x68fe8d31b2ac015bba60c92e27c21b3aa4309f38ddf07f494c06bf98dece6916",
+        "block": 67026668,
+        "seenAtMs": 1796327202377
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1944,
+        "blockSealed": 3359,
+        "seenOnLasna": 947
+      },
+      "callback": {
+        "tx": "0x6eef158e690a74d8ec0e339cc6d85f547d37d368a89608a58f160b13065e3a7c",
+        "block": 69474776,
+        "blockTime": 1796327204,
+        "originBlock": 67026668,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 264,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 30,
+      "base": {
+        "tx": "0x8ab6dc191a80f51e66887e3cbe8f9468498b93b6f46f27923fde3e53502f664c",
+        "block": 67026710,
+        "seenAtMs": 1796327210732
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2523,
+        "blockSealed": 3895,
+        "seenOnLasna": 1612
+      },
+      "callback": {
+        "tx": "0xc488f65d19d574b3f1ea30d36c80d03b0d2f1e74fe87f3d0ba6a72d76c28df72",
+        "block": 69474785,
+        "blockTime": 1796327213,
+        "originBlock": 67026710,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 265,
+        "latest": 265,
+        "lasna": 174
+      }
+    },
+    {
+      "i": 31,
+      "base": {
+        "tx": "0xd2a3cc5f17ce414dcc9d79ae7d5aaad8a8edd5ca871cfa3928493d2b9c3e17b9",
+        "block": 67026784,
+        "seenAtMs": 1796327225709
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1704,
+        "blockSealed": 3064,
+        "seenOnLasna": 715
+      },
+      "callback": {
+        "tx": "0x110cd9c0d061d89b430638fa4df66ae0578d8378f46d2f35a1b8b11431063b3c",
+        "block": 69474799,
+        "blockTime": 1796327227,
+        "originBlock": 67026784,
+        "byBlockTimesMs": 1400
+      },
+      "networkTripMs": {
+        "pending": 267,
+        "latest": 263,
+        "lasna": 178
+      }
+    },
+    {
+      "i": 32,
+      "base": {
+        "tx": "0x190967e94e64ce669885281d2fb073ee14bf58f3ea8f77d31fa713f8781ef593",
+        "block": 67026832,
+        "seenAtMs": 1796327235337
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1869,
+        "blockSealed": 3478,
+        "seenOnLasna": 816
+      },
+      "callback": {
+        "tx": "0xa4aef957fbc0601d2790f492066b99fa2cd941817ea5eadf1e5fbfc429872b3c",
+        "block": 69474809,
+        "blockTime": 1796327237,
+        "originBlock": 67026832,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 264,
+        "latest": 264,
+        "lasna": 177
+      }
+    },
+    {
+      "i": 33,
+      "base": {
+        "tx": "0x782eac4c1abcfac6f168af6fb2fbecfa3e68633e1aa857e67ed0bc0a9d3823bd",
+        "block": 67026876,
+        "seenAtMs": 1796327244101
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2197,
+        "blockSealed": 3871,
+        "seenOnLasna": 1183
+      },
+      "callback": {
+        "tx": "0xbe749c05d62eb95d73f191746b76ba4d5c247d5ef2435ab8029912323b8fbd06",
+        "block": 69474818,
+        "blockTime": 1796327246,
+        "originBlock": 67026876,
+        "byBlockTimesMs": 2000
+      },
+      "networkTripMs": {
+        "pending": 264,
+        "latest": 264,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 34,
+      "base": {
+        "tx": "0x57ba4e4953d1c4994734f1618fe0ccfbede96b31e8db82d30d7e216afa5c5f12",
+        "block": 67026915,
+        "seenAtMs": 1796327251737
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1443,
+        "blockSealed": 3042,
+        "seenOnLasna": 1025
+      },
+      "callback": {
+        "tx": "0x9dddf70f6960de8e95c1648f71d31f7fe8f38adf04300912fdd60f17807bbd98",
+        "block": 69474825,
+        "blockTime": 1796327253,
+        "originBlock": 67026915,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 263,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 35,
+      "base": {
+        "tx": "0x7be94579bdd9028340991e8a9fd32629d4c34adce822d7fcd6ec253db45e2471",
+        "block": 67026949,
+        "seenAtMs": 1796327258696
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2581,
+        "blockSealed": 4193,
+        "seenOnLasna": 1420
+      },
+      "callback": {
+        "tx": "0x67e2dca4398f6dce468507463cd409aab0f7882100a520dadb2c304372ba3f03",
+        "block": 69474833,
+        "blockTime": 1796327261,
+        "originBlock": 67026949,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 264,
+        "latest": 263,
+        "lasna": 170
+      }
+    },
+    {
+      "i": 36,
+      "base": {
+        "tx": "0x32029f4a7023ff02b7b06cab746114a39610060050ecf24c4ecbab5f7754c656",
+        "block": 67027000,
+        "seenAtMs": 1796327268930
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2415,
+        "blockSealed": 3744,
+        "seenOnLasna": 993
+      },
+      "callback": {
+        "tx": "0xa4a6f4688b066f05ef047d7f9df5c4218ea12e0281d67afd1a72ae957be76448",
+        "block": 69474843,
+        "blockTime": 1796327271,
+        "originBlock": 67027000,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 262,
+        "lasna": 158
+      }
+    },
+    {
+      "i": 37,
+      "base": {
+        "tx": "0x780366bf8d4c5d28f7e8d255624c16fed8b628d61f71edc35f59d766837afe9f",
+        "block": 67027043,
+        "seenAtMs": 1796327277492
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": null,
+        "blockSealed": 3173,
+        "seenOnLasna": 839
+      },
+      "callback": {
+        "tx": "0xdd027e520d35e7352159e7a0bbf291907fae70cc8038c66c027a471200809f95",
+        "block": 69474851,
+        "blockTime": 1796327279,
+        "originBlock": 67027043,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 265,
+        "lasna": 169
+      }
+    },
+    {
+      "i": 38,
+      "base": {
+        "tx": "0x3d94a083616d75cfd9304b0b44e23d7c2521bafafb665f465e4d209ee732ac7c",
+        "block": 67027084,
+        "seenAtMs": 1796327285677
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2653,
+        "blockSealed": 4017,
+        "seenOnLasna": 1431
+      },
+      "callback": {
+        "tx": "0x92b4c39991c92ee16f49e09797a28c25629a9e6b577d572c74c6ab41fd5b18e8",
+        "block": 69474860,
+        "blockTime": 1796327288,
+        "originBlock": 67027084,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 263,
+        "lasna": 170
+      }
+    },
+    {
+      "i": 39,
+      "base": {
+        "tx": "0x39f7ffef60bdc2e870cb09f17a5b576365bae8272d58f9cefe034bfe917523e6",
+        "block": 67027132,
+        "seenAtMs": 1796327295236
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2136,
+        "blockSealed": 3568,
+        "seenOnLasna": 580
+      },
+      "callback": {
+        "tx": "0xadfd77611170d60721b57112f87e8576b50ad754648ce0857783fd9988a56be9",
+        "block": 69474869,
+        "blockTime": 1796327297,
+        "originBlock": 67027132,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 263,
+        "lasna": 174
+      }
+    },
+    {
+      "i": 40,
+      "base": {
+        "tx": "0x00da5d60857ba0164f62c0cb1a1de14476e3bf6514b51e3e008ba3ab0bfd7541",
+        "block": 67027177,
+        "seenAtMs": 1796327304176
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2244,
+        "blockSealed": 3834,
+        "seenOnLasna": 804
+      },
+      "callback": {
+        "tx": "0x15d335c80d2aa7f68195fd0e2d414a0a404e1630219f73c633866cf55fccad2a",
+        "block": 69474878,
+        "blockTime": 1796327306,
+        "originBlock": 67027177,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 264,
+        "lasna": 175
+      }
+    },
+    {
+      "i": 41,
+      "base": {
+        "tx": "0x18f6c8d6d52453852536ede8006a21661c5216fc6530740a5bc85485657a41bf",
+        "block": 67027225,
+        "seenAtMs": 1796327313932
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1357,
+        "blockSealed": 2779,
+        "seenOnLasna": 951
+      },
+      "callback": {
+        "tx": "0x8b4c2c216d99c4480738d60c0f274cb9f6ec34278f8c4d177e58585a2687fd3c",
+        "block": 69474887,
+        "blockTime": 1796327315,
+        "originBlock": 67027225,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 264,
+        "lasna": 174
+      }
+    },
+    {
+      "i": 42,
+      "base": {
+        "tx": "0x3b2a4284cb42ffab42401f118954bff1ca5810afb32d7bd11b62f795ff0aa1f2",
+        "block": 67027259,
+        "seenAtMs": 1796327320665
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1642,
+        "blockSealed": 3302,
+        "seenOnLasna": 784
+      },
+      "callback": {
+        "tx": "0x5d44a0288a589710d0df04e38f8c78e489600e7c3dd3a311e18696b036d5200b",
+        "block": 69474894,
+        "blockTime": 1796327322,
+        "originBlock": 67027259,
+        "byBlockTimesMs": 1400
+      },
+      "networkTripMs": {
+        "pending": 262,
+        "latest": 262,
+        "lasna": 172
+      }
+    },
+    {
+      "i": 43,
+      "base": {
+        "tx": "0xf86b8e5b1730daf8689ded1dad583780f30433d5437327c7f1aa6dd537711845",
+        "block": 67027296,
+        "seenAtMs": 1796327328121
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2211,
+        "blockSealed": 3556,
+        "seenOnLasna": 694
+      },
+      "callback": {
+        "tx": "0x106c0bf3f1a3996cb74c2c581ad4f8012c2f8f425f26a018a92a496d12bc4b69",
+        "block": 69474902,
+        "blockTime": 1796327330,
+        "originBlock": 67027296,
+        "byBlockTimesMs": 2000
+      },
+      "networkTripMs": {
+        "pending": 263,
+        "latest": 264,
+        "lasna": 176
+      }
+    },
+    {
+      "i": 44,
+      "base": {
+        "tx": "0x9d3bbce16359319189df1901f8b9c81df8441a1df0a97c95cb75155ed9e71399",
+        "block": 67027345,
+        "seenAtMs": 1796327337854
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2424,
+        "blockSealed": 2721,
+        "seenOnLasna": 549
+      },
+      "callback": {
+        "tx": "0x419043664d1f191367105fb39f5a5179e7c6f39709f7d5d3bf4c7a64553822a1",
+        "block": 69474911,
+        "blockTime": 1796327339,
+        "originBlock": 67027345,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 264,
+        "latest": 264,
+        "lasna": 171
+      }
+    },
+    {
+      "i": 45,
+      "base": {
+        "tx": "0xdda5e756298789d9888a653c6e83e20ef22770ef6c9a248d1a96583071a150ba",
+        "block": 67027390,
+        "seenAtMs": 1796327346787
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2445,
+        "blockSealed": 4117,
+        "seenOnLasna": 1729
+      },
+      "callback": {
+        "tx": "0xdb57c1f0eaf4a3af9855a70dff34854cb9a026afe9c817a96396a9a132ee8bb2",
+        "block": 69474921,
+        "blockTime": 1796327349,
+        "originBlock": 67027390,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 262,
+        "latest": 263,
+        "lasna": 183
+      }
+    },
+    {
+      "i": 46,
+      "base": {
+        "tx": "0x3c353faada9babc190011478f1c9d5c192b1fe24e4f4f52b5f5caebaceda4d03",
+        "block": 67027436,
+        "seenAtMs": 1796327355913
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1380,
+        "blockSealed": 2998,
+        "seenOnLasna": 1146
+      },
+      "callback": {
+        "tx": "0x708ccc80620d5230c7253cb837f62eb4a432c6943bddbbf13ae1610837cfda1a",
+        "block": 69474929,
+        "blockTime": 1796327357,
+        "originBlock": 67027436,
+        "byBlockTimesMs": 1000
+      },
+      "networkTripMs": {
+        "pending": 264,
+        "latest": 263,
+        "lasna": 184
+      }
+    },
+    {
+      "i": 47,
+      "base": {
+        "tx": "0x7213add4611906bf6d5a14debad824e815eef0ecf4e7a70554710bb55cfb62aa",
+        "block": 67027470,
+        "seenAtMs": 1796327362733
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2536,
+        "blockSealed": 3908,
+        "seenOnLasna": 1108
+      },
+      "callback": {
+        "tx": "0x7896e588557baabba968ad7b9bf30dc50c3f802b9c87cc3df5e4afc8cf44db75",
+        "block": 69474937,
+        "blockTime": 1796327365,
+        "originBlock": 67027470,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 273,
+        "latest": 270,
+        "lasna": 187
+      }
+    },
+    {
+      "i": 48,
+      "base": {
+        "tx": "0xc0802ed6c7e08ee181467472b8a7eb18507611d59cc65eb2bafd19bca2f1d719",
+        "block": 67027520,
+        "seenAtMs": 1796327372812
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1372,
+        "blockSealed": 2760,
+        "seenOnLasna": 575
+      },
+      "callback": {
+        "tx": "0x01b958cdb9e4cb5afe0cf7972f7d596a99425a7e6b5054c3a138b27e6091b31c",
+        "block": 69474946,
+        "blockTime": 1796327374,
+        "originBlock": 67027520,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 266,
+        "latest": 266,
+        "lasna": 187
+      }
+    },
+    {
+      "i": 49,
+      "base": {
+        "tx": "0xe70ddcca7b81bb103983df6510024d1139b44a81d26d636bb3ba50280407316b",
+        "block": 67027562,
+        "seenAtMs": 1796327381370
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1888,
+        "blockSealed": 3293,
+        "seenOnLasna": 1008
+      },
+      "callback": {
+        "tx": "0x71d8f0862dc8c14ccbe1813fc34614f481c245e1715e9b2adad2f2ac46121013",
+        "block": 69474955,
+        "blockTime": 1796327383,
+        "originBlock": 67027562,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 266,
+        "latest": 266,
+        "lasna": 177
+      }
+    },
+    {
+      "i": 50,
+      "base": {
+        "tx": "0x805e954f5eb8f12ad1acc14a3c129cdee6d9ced637b7c83220ab5f31f3ea4711",
+        "block": 67027604,
+        "seenAtMs": 1796327389508
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2832,
+        "blockSealed": 4177,
+        "seenOnLasna": 1543
+      },
+      "callback": {
+        "tx": "0xad0a07b366ef54726b2b8f15f61e81cfc1f5394da485d3409c0390a29d972dab",
+        "block": 69474964,
+        "blockTime": 1796327392,
+        "originBlock": 67027604,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 269,
+        "latest": 268,
+        "lasna": 186
+      }
+    },
+    {
+      "i": 51,
+      "base": {
+        "tx": "0xb0c646a0de708f4da5dfec606f846902ba93ca649d63c1211d509d5681c08aa4",
+        "block": 67027645,
+        "seenAtMs": 1796327397820
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2449,
+        "blockSealed": 3295,
+        "seenOnLasna": 961
+      },
+      "callback": {
+        "tx": "0xcfd23b96d9035abe205ca6ceffc97c4e2639240a941a6b958b73f9ba260d9ecf",
+        "block": 69474971,
+        "blockTime": 1796327399,
+        "originBlock": 67027645,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 267,
+        "latest": 267,
+        "lasna": 184
+      }
+    },
+    {
+      "i": 52,
+      "base": {
+        "tx": "0xe061f832ee4d3bc4054fdabae80369f3feb0373c7f8f26943521a1ea7ea633ab",
+        "block": 67027690,
+        "seenAtMs": 1796327406783
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1385,
+        "blockSealed": 3081,
+        "seenOnLasna": 707
+      },
+      "callback": {
+        "tx": "0x9b9325a7dca8a32dfe3a24e26da1622960dec25fc54408ffdb6de27be4da3b89",
+        "block": 69474980,
+        "blockTime": 1796327408,
+        "originBlock": 67027690,
+        "byBlockTimesMs": 1200
+      },
+      "networkTripMs": {
+        "pending": 266,
+        "latest": 267,
+        "lasna": 172
+      }
+    },
+    {
+      "i": 53,
+      "base": {
+        "tx": "0x2fc8f002bf6c87f6f0337f5f9a3a8cc7b95dcbbfaaedd2d23758c52ffb12efcd",
+        "block": 67027728,
+        "seenAtMs": 1796327414693
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1701,
+        "blockSealed": 3055,
+        "seenOnLasna": 714
+      },
+      "callback": {
+        "tx": "0x76b4b6ae8843df91445f0d801842dceb332eafd107582a5a60a119ff44366905",
+        "block": 69474988,
+        "blockTime": 1796327416,
+        "originBlock": 67027728,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 266,
+        "latest": 266,
+        "lasna": 186
+      }
+    },
+    {
+      "i": 54,
+      "base": {
+        "tx": "0xee4e6b6fdd24bed051fb3a2e0388e23181cdfe02dbfc08a4cab3ed80ad98d21c",
+        "block": 67027774,
+        "seenAtMs": 1796327423579
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2737,
+        "blockSealed": 4127,
+        "seenOnLasna": 1961
+      },
+      "callback": {
+        "tx": "0x3e8543867c37d46f13ee0d70a43cc700c3a062353c48f26b471b9bbf6b01e5d3",
+        "block": 69474998,
+        "blockTime": 1796327426,
+        "originBlock": 67027774,
+        "byBlockTimesMs": 2400
+      },
+      "networkTripMs": {
+        "pending": 265,
+        "latest": 265,
+        "lasna": 174
+      }
+    },
+    {
+      "i": 55,
+      "base": {
+        "tx": "0x41186768e145627f8ba64964108d6bfe6808cb11b08404bb531203a4a6422256",
+        "block": 67027828,
+        "seenAtMs": 1796327434380
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1896,
+        "blockSealed": 2915,
+        "seenOnLasna": 964
+      },
+      "callback": {
+        "tx": "0xa0afea2a2849ef33cb97cda103ec6553972223aa7db8645bf49cf3a94176cbaa",
+        "block": 69475008,
+        "blockTime": 1796327436,
+        "originBlock": 67027828,
+        "byBlockTimesMs": 1600
+      },
+      "networkTripMs": {
+        "pending": 253,
+        "latest": 253,
+        "lasna": 208
+      }
+    },
+    {
+      "i": 56,
+      "base": {
+        "tx": "0x40fada0b3e314b85dcb52f227426cf3ff36a9d9e2945b09a8f797ac83aae0bc8",
+        "block": 67027867,
+        "seenAtMs": 1796327442270
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1996,
+        "blockSealed": 3044,
+        "seenOnLasna": 985
+      },
+      "callback": {
+        "tx": "0x940caa7b8a4f9ce08e35037268e7ec97157d95bd069a4b8989cfe0e56c0d0f1c",
+        "block": 69475016,
+        "blockTime": 1796327444,
+        "originBlock": 67027867,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 254,
+        "latest": 253,
+        "lasna": 191
+      }
+    },
+    {
+      "i": 57,
+      "base": {
+        "tx": "0xbab99b7fc2cd3b3769af5e10663e5cec03fe435833e98f75f9fa94b0c8b8aa95",
+        "block": 67027907,
+        "seenAtMs": 1796327450257
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 1924,
+        "blockSealed": 2946,
+        "seenOnLasna": 1041
+      },
+      "callback": {
+        "tx": "0x558e74e63a0f2bc27082bcf23a2466c4f71411c1a5ec74b8baa17d3c6311883b",
+        "block": 69475024,
+        "blockTime": 1796327452,
+        "originBlock": 67027907,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 253,
+        "latest": 253,
+        "lasna": 198
+      }
+    },
+    {
+      "i": 58,
+      "base": {
+        "tx": "0xe55fdc809ee0b8d3ccd9e6148d8d8d59e399bf967a8d47285fb935ba723ef43a",
+        "block": 67027955,
+        "seenAtMs": 1796327459834
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2471,
+        "blockSealed": 4324,
+        "seenOnLasna": 1474
+      },
+      "callback": {
+        "tx": "0x6c141a93564dd4eedbde9ed3ad47a16aa84e82148a942631f493fc8230051843",
+        "block": 69475034,
+        "blockTime": 1796327462,
+        "originBlock": 67027955,
+        "byBlockTimesMs": 2200
+      },
+      "networkTripMs": {
+        "pending": 261,
+        "latest": 261,
+        "lasna": 172
+      }
+    },
+    {
+      "i": 59,
+      "base": {
+        "tx": "0x66a2d4d93f61ed55977e296afd21e43402c659fe0533744ea9c842f34b782e5d",
+        "block": 67028002,
+        "seenAtMs": 1796327469279
+      },
+      "delivered": true,
+      "ms": {
+        "hookKnows": 2132,
+        "blockSealed": 3212,
+        "seenOnLasna": 1155
+      },
+      "callback": {
+        "tx": "0xd6353a5ddda50dec9f238223ab9054b65a094eca2e6fab2f3c8316a42d5e86c7",
+        "block": 69475043,
+        "blockTime": 1796327471,
+        "originBlock": 67028002,
+        "byBlockTimesMs": 1800
+      },
+      "networkTripMs": {
+        "pending": 261,
+        "latest": 261,
+        "lasna": 174
+      }
+    }
+  ]
+}
