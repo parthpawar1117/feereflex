@@ -14,12 +14,13 @@
     <p class="name">FeeReflex</p>
     <h1>A pool that raises its own fee when its price goes stale</h1>
     <p class="lead">When ETH moves on Base, a pool on Unichain still offers the old price for a moment. Bots buy at that old price, and the people who funded the pool pay for it. FeeReflex uses Reactive Omni to warn the Unichain pool, which then charges those bots more.</p>
+    <p>FeeReflex runs on testnets: Base Sepolia, Reactive Lasna and Unichain Sepolia. The mainnet part of this page is a study of past trades.</p>
     <p><a href="https://github.com/parthpawar1117/feereflex">Code and docs on GitHub</a></p>
   </header>
 
   <section aria-labelledby="replay-h">
     <h2 id="replay-h">Replay a real loop</h2>
-    <p>These are 14 recorded testnet runs. In each one we moved the price on Base by about 2%. Our own bot then traded two Unichain pools that are identical except that one has FeeReflex. No wallet is needed.</p>
+    <p>These are 14 recorded testnet runs. In each one we moved the price on Base Sepolia by about 2%. Our own bot then traded two Unichain Sepolia pools that are identical except that one has FeeReflex. No wallet is needed.</p>
     <div class="controls">
       <label for="loop">Loop</label>
       <select id="loop"></select>
