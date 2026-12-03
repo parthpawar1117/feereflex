@@ -105,7 +105,7 @@ rehearsal with *simulated* ~7 s react timing, 0/12 arbitrageurs in a 0–9 s swe
 ### Craft and security
 
 **How is it tested?**
-52 Foundry tests including fuzzing, gas measurements and an economic A/B test against a real v4
+60 Foundry tests including fuzzing, gas measurements and an economic A/B test against a real v4
 PoolManager; 98% line coverage on `src/`; full deployment rehearsed on forks of all three chains
 (which caught two real deployment bugs); source verified on Sourcify (exact match).
 

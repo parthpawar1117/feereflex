@@ -23,7 +23,7 @@ Everything we deployed is on testnets. The mainnet part is a study of past trade
 | **Execution** | [One full loop](#one-full-loop-on-chain) with five transactions. All 14 benchmark loops are in [this table](results/SUMMARY-live-corrected-final.md) |
 | **Integration** | The reactive contract decides when a warning is worth sending: [`_maybePush`](src/FeeReflexReactive.sol#L170). [Why it can't be removed](docs/REACTIVE.md) |
 | **Usefulness** | [Who loses money](#who-its-for), and [an honest answer on real markets](#is-2-seconds-fast-enough) |
-| **Craft** | 52 contract tests, 20 analysis tests, [verified source](#deployed-contracts), [threat model](docs/SECURITY.md), and a [live demo](https://feereflex.vercel.app) |
+| **Craft** | 60 contract tests, 20 analysis tests, [verified source](#deployed-contracts), [threat model](docs/SECURITY.md), and a [live demo](https://feereflex.vercel.app) |
 | **Measured latency** | Median **2 s** by chain time, 3.66 s by wall clock, over 14 loops. [Method](docs/RESULTS.md#latency-base-swap--hook-holds-the-new-reference-on-unichain) |
 
 ## Who it's for
@@ -190,7 +190,7 @@ You need [Foundry](https://getfoundry.sh) and Node 23.6 or newer. Nothing here n
 
 ```bash
 git clone --recursive https://github.com/parthpawar1117/feereflex && cd feereflex
-forge test --no-dynamic-test-linking                      # 52 contract tests
+forge test --no-dynamic-test-linking                      # 60 contract tests
 
 cd bench && npm ci
 node --test replay/model.test.ts lib/stats.test.ts        # 20 analysis tests
