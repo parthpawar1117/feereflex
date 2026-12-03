@@ -121,8 +121,8 @@ correction), de-duplicates Base's 5 blocks/s, refreshes before expiry, corrects 
 price moves back, and pushes before its own pool's price is known. The hook only enforces, per swap,
 with the live price, after authenticating both the proxy and the injected sender.
 
-**Craft.** 60 contract tests (fuzz, gas, and an economic test against a real PoolManager), 20 analysis tests, verified
-source, a one-command deploy, a threat model, eight lessons in docs/learn, and a demo page that needs no wallet.
+**Craft.** 60 contract tests (fuzz, gas, and an economic test against a real PoolManager). We broke 36 safety guards one at
+a time: the tests caught 26 at first, and all 36 after we added 8 tests. Also 20 analysis tests, verified source, a one-command deploy, a threat model, eight lessons in docs/learn, and a demo page that needs no wallet.
 
 **For the Reactive team.** Four feature requests from problems we hit, in docs/REACTIVE.md: a minimum interval on
 subscriptions, the origin timestamp in `LogRecord`, one ID that links the whole loop, and an official local relay.

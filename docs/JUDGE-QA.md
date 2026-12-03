@@ -107,7 +107,8 @@ rehearsal with *simulated* ~7 s react timing, 0/12 arbitrageurs in a 0–9 s swe
 **How is it tested?**
 60 Foundry tests including fuzzing, gas measurements and an economic A/B test against a real v4
 PoolManager; 98% line coverage on `src/`; full deployment rehearsed on forks of all three chains
-(which caught two real deployment bugs); source verified on Sourcify (exact match).
+(which caught two real deployment bugs); source verified on Sourcify (exact match). We also broke 36
+safety guards one at a time to see if a test fails: 26 were caught at first, and all 36 after we added 8 tests.
 
 **What can go wrong?**
 See docs/SECURITY.md. Main one (F1): every guarded-pool swap triggers a paid `react()`, so swap spam

@@ -23,7 +23,7 @@ Everything we deployed is on testnets. The mainnet part is a study of past trade
 | **Execution** | [One full loop](#one-full-loop-on-chain) with five transactions. All 14 benchmark loops are in [this table](results/SUMMARY-live-corrected-final.md) |
 | **Integration** | The reactive contract decides when a warning is worth sending: [`_maybePush`](src/FeeReflexReactive.sol#L170). [Why it can't be removed](docs/REACTIVE.md) |
 | **Usefulness** | [Who loses money](#who-its-for), and [an honest answer on real markets](#is-2-seconds-fast-enough) |
-| **Craft** | 60 contract tests, 20 analysis tests, [verified source](#deployed-contracts), [threat model](docs/SECURITY.md), and a [live demo](https://feereflex.vercel.app) |
+| **Craft** | 60 contract tests that catch [36 of 36 broken safety guards](#do-the-tests-catch-a-broken-guard), 20 analysis tests, [verified source](#deployed-contracts), [threat model](docs/SECURITY.md), and a [live demo](https://feereflex.vercel.app) |
 | **Measured latency** | Median **2 s** by chain time, 3.66 s by wall clock, over 14 loops. [Method](docs/RESULTS.md#latency-base-swap--hook-holds-the-new-reference-on-unichain) |
 
 ## Who it's for
@@ -127,6 +127,13 @@ chose this breakdown after seeing the main result, so treat it as exploratory.
 **The fee rule isn't the weak part; the delay is.** In this pool a loop has to finish in about 0.2 seconds to recover
 more than half. That is a number Reactive, or anyone building this kind of hook, can aim at.
 
+### Do the tests catch a broken guard?
+
+**Yes, after we fixed the tests.** We broke 36 safety guards one at a time, such as "only the owner can set the reactive
+contract", and ran every contract test each time. The [first run](https://github.com/parthpawar1117/feereflex/blob/d95ef51/results/MUTATION-TEST.md)
+caught 26. The contracts had all 36 guards, but nothing tested the other 10. We added 8 tests, and the
+[second run](results/MUTATION-TEST.md) caught all 36. We chose the list by hand, so it isn't every possible bug.
+
 ## How it compares
 
 At least four other entries in this track protect LPs in a similar way. This is from their READMEs on 3 December 2026.
@@ -195,6 +202,7 @@ forge test --no-dynamic-test-linking                      # 60 contract tests
 cd bench && npm ci
 node --test replay/model.test.ts lib/stats.test.ts        # 20 analysis tests
 node verify-results.ts ../results/live-2026-11-15T14-03-05-394Z.json   # re-fetch all 70 loop transactions
+node mutation-test.ts                                     # optional, about 30 minutes: break each guard
 ```
 
 To rerun the mainnet replay from raw swaps, follow the commands in

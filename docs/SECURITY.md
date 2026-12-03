@@ -99,6 +99,10 @@ No critical or high findings. No reentrancy surface (the hook makes no external 
 read-only `getSlot0` and ETH transfers restricted to the proxy/owner); all state-changing entry points
 are access-controlled and tested (98% line coverage on `src/`).
 
+**Guard check (2026-12-03).** `bench/mutation-test.ts` breaks 36 guards one at a time and runs every contract test. The
+first run caught 26: 10 guards were in the contracts but untested, including the owner check on `setReactive`. We added 8
+tests, and all 36 are now caught ([results](../results/MUTATION-TEST.md)). The contracts didn't change.
+
 ## Out of scope / not done
 - No third-party audit. Testnet only.
 - Owner is a single EOA; production would use a multisig / timelock for `setConfig`.
