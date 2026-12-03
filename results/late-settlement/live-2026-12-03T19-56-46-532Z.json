@@ -1,0 +1,571 @@
+{
+  "meta": {
+    "startedAt": "2026-12-03T19:56:46.533Z",
+    "commit": "3a27f4e",
+    "params": {
+      "loops": 10,
+      "shockBps": 60,
+      "bot": "prepared"
+    },
+    "contracts": {
+      "hook": "0xFFB7f19b5cC66fF8DcE89451C285C6Efe4F220C4",
+      "reactive": "0x88aA0E9F2DDd698B0361f1d98d250285aB8167Aa",
+      "leadPool": "0xb6dabc6044bd5958446a7528d6788f45fa2640ca9f204ab69f04bb0bfef82daa",
+      "guardedPool": "0x011f3555f2e76980767f34b5139377be46e92446613eb3e7d6ed9827c25eee32",
+      "controlPool": "0xd7748d1dc6412bf2ae03aa036b57ae18495a85a62bac2b6f16458520dbefa749"
+    },
+    "note": "The bot trades as soon as it sees the Base move. Amounts are in wei. Profit is valued at the Base price, in token1 of the Unichain pools."
+  },
+  "runs": [
+    {
+      "i": 0,
+      "user": {
+        "tx": "0x15477a14e8764d10ec1eaeeadc9904e859f7effe91290f8a4aa7d7b29a20481d",
+        "at": 1796327812,
+        "held": "148637688249091492",
+        "holdId": "65",
+        "refund": "0",
+        "lateFee": "148637688249091492",
+        "settleTx": "0x77d79996ff13e8e3aeb05a14b5d2317baea04a4d87dc57c2b71b81da96b7cbc5"
+      },
+      "move": {
+        "tx": "0x88609e6ad1bce4a15904784ccd28f2fceb2c91ac852521ef488c2b9d61bbe7e3",
+        "block": "67029720",
+        "madeAtMs": 1796327812800,
+        "bps": 59,
+        "gapToOurPoolBps": 106
+      },
+      "warning": {
+        "tx": "0x7981a8d1961942e60a847dfbff0c50d4919c34d3a110668956ad95ec487f82ce",
+        "block": "69475387",
+        "index": 1,
+        "setAt": 1796327815,
+        "originBlock": "67029720",
+        "loopSeconds": 2.2,
+        "loopWallMs": 3794
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 292,
+        "tx": "0x2c6c4d4e28aef30b3c452c267be1907ee440208a17fdbe98bf8dac4b18dd5052",
+        "block": "69475386",
+        "at": 1796327814,
+        "feePaid": 3420,
+        "held": "858993815161443081",
+        "holdId": "66",
+        "gasUsed": "202050",
+        "index": 2,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "858993815161443081",
+        "settleTx": "0x77d79996ff13e8e3aeb05a14b5d2317baea04a4d87dc57c2b71b81da96b7cbc5",
+        "profitBeforeLateFee": "2952610909714108472",
+        "profit": "2093617094552665391"
+      },
+      "lasna": {
+        "tx": "0x6ba84813a300d1a311de65d833735f0bb7900e5b36cdb36fffad0a4d8883d81a",
+        "block": "9878729"
+      },
+      "control": {
+        "tx": "0xe1324946289fb95bd095b94e7bb533e208dd73031dbddd4278f0472c33716c50",
+        "gasUsed": "116767",
+        "profit": "3385872435737855282"
+      }
+    },
+    {
+      "i": 1,
+      "user": {
+        "tx": "0xe4536510807a5d07b14a4b33e20ef75d80d235aca799d25c1eefe3ce7150b596",
+        "at": 1796327846,
+        "held": "50646908560132",
+        "holdId": "68",
+        "refund": "50646908560132",
+        "lateFee": "0",
+        "settleTx": "0x3c1c23debce7738b3ff63648fdd0603d73c4b4e3d48a6f4b29e40051b80b8e07"
+      },
+      "move": {
+        "tx": "0x00f6aed5d0a6b388bb657a5319d0ab2bf758ec02b3fae2460665beba856d8712",
+        "block": "67029893",
+        "madeAtMs": 1796327847400,
+        "bps": 60,
+        "gapToOurPoolBps": 60
+      },
+      "warning": {
+        "tx": "0x4379fe0de99fc794de2742c31b50bc0b64f0cbaa2929dbd3e96b1d4672123548",
+        "block": "69475421",
+        "index": 1,
+        "setAt": 1796327849,
+        "originBlock": "67029893",
+        "loopSeconds": 1.6,
+        "loopWallMs": 3223
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 274,
+        "tx": "0xc3a3fcba0a0f5cf4db066d07e4e406810e2127fe2547ceba2050b4330f09acc5",
+        "block": "69475420",
+        "at": 1796327848,
+        "feePaid": 3000,
+        "held": "51431989474730",
+        "holdId": "69",
+        "gasUsed": "201045",
+        "index": 1,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "51431989474730",
+        "settleTx": "0x3c1c23debce7738b3ff63648fdd0603d73c4b4e3d48a6f4b29e40051b80b8e07",
+        "profitBeforeLateFee": "228592760842968495",
+        "profit": "75884621037411253"
+      },
+      "lasna": {
+        "tx": "0x1bc9c72b631f9ece2baf882db571dcd3627a05a0f7f690ea85ff546e566c3ca6",
+        "block": "9878761"
+      },
+      "control": {
+        "tx": "0xcf943a32291e0662d6822923ea8f9129cedff28912514ca66b0443ff87e88fbd",
+        "gasUsed": "117000",
+        "profit": "301454036280546942"
+      }
+    },
+    {
+      "i": 2,
+      "user": {
+        "tx": "0x9cdd28cfcf16fd871bccf44c53c00cfd9ada926f7ea6103636f6cd6b8cc8b7b7",
+        "at": 1796327880,
+        "held": "147937641685513120",
+        "holdId": "71",
+        "refund": "147937641685513120",
+        "lateFee": "0",
+        "settleTx": "0x7fb41ce528a8d79ef7e31429a199a062609dc93e34373b571835362e31fe00bf"
+      },
+      "move": {
+        "tx": "0x9c8672a4651320f4a92f537cd556b425c2a8c8bf1222b31618ece1db83cc7a26",
+        "block": "67030062",
+        "madeAtMs": 1796327881200,
+        "bps": 59,
+        "gapToOurPoolBps": 59
+      },
+      "warning": {
+        "tx": "0xc15a09324e9a5c377d1f8ab80879b3eb77f0e6111030dc129cc1c1f804905037",
+        "block": "69475455",
+        "index": 1,
+        "setAt": 1796327883,
+        "originBlock": "67030062",
+        "loopSeconds": 1.8,
+        "loopWallMs": 3601
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 293,
+        "tx": "0xff63c8077a1908bf3fc4dbf2486bcd8108e11cb6527439d8f749e60e7c5320d5",
+        "block": "69475454",
+        "at": 1796327882,
+        "feePaid": 3000,
+        "held": "148870381194227468",
+        "holdId": "72",
+        "gasUsed": "201551",
+        "index": 1,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "148870381194227468",
+        "settleTx": "0x7fb41ce528a8d79ef7e31429a199a062609dc93e34373b571835362e31fe00bf",
+        "profitBeforeLateFee": "221162729983613321",
+        "profit": "72292348789385853"
+      },
+      "lasna": {
+        "tx": "0x6a361d84749d2cf968e919fdbf530f139d0a2f5b3f798b7bd92448b2b38c311c",
+        "block": "9878792"
+      },
+      "control": {
+        "tx": "0x5ac6e941a760c6cf6a9271716669fb784f60229e00e813c43993ed82e81b981d",
+        "gasUsed": "116771",
+        "profit": "293806400329641936"
+      }
+    },
+    {
+      "i": 3,
+      "user": {
+        "tx": "0x945d9ca4b6ddca69ca3f6261942a173c6a053151fe22b670d768e0df889485fd",
+        "at": 1796327912,
+        "held": "50645085729388",
+        "holdId": "74",
+        "refund": "50645085729388",
+        "lateFee": "0",
+        "settleTx": "0x39c005a3ff19e94e51bf9e1c6eaf12c842221b52026641b5df21d0ac9141f1df"
+      },
+      "move": {
+        "tx": "0x9c1a50d5e6843c01a1c1d26b378726a961adb44c07303f7888031f3c7b7f074e",
+        "block": "67030222",
+        "madeAtMs": 1796327913200,
+        "bps": 60,
+        "gapToOurPoolBps": 60
+      },
+      "warning": {
+        "tx": "0x039608a6a135fe902a3936d0134e235d8593d7441cab6cd82e0d6e12d8a4210f",
+        "block": "69475487",
+        "index": 1,
+        "setAt": 1796327915,
+        "originBlock": "67030222",
+        "loopSeconds": 1.8,
+        "loopWallMs": 3222
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 272,
+        "tx": "0x31b05831aa86d2e22dab752a5db445fb563af5c5f5df605da501986b433f416b",
+        "block": "69475486",
+        "at": 1796327914,
+        "feePaid": 3000,
+        "held": "51431974868773",
+        "holdId": "75",
+        "gasUsed": "201045",
+        "index": 1,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "51431974868773",
+        "settleTx": "0x39c005a3ff19e94e51bf9e1c6eaf12c842221b52026641b5df21d0ac9141f1df",
+        "profitBeforeLateFee": "228602304422891075",
+        "profit": "75888710294895373"
+      },
+      "lasna": {
+        "tx": "0xa98a6a4912f5e82d0e4b774f04b35eaf96d17570ee0335c0ad91d5e289bc85b2",
+        "block": "9878822"
+      },
+      "control": {
+        "tx": "0xe696f8a88289a2992b00530b329ab660bd8e7f29d7bb8f1fb551d28d7c96ab0a",
+        "gasUsed": "117000",
+        "profit": "301464891398838103"
+      }
+    },
+    {
+      "i": 4,
+      "user": {
+        "tx": "0xc1f8b56d4bf186b362b0ac7aff4abea95f62bb065dd405e04fd4c43f7964fddd",
+        "at": 1796327944,
+        "held": "147942966312268429",
+        "holdId": "77",
+        "refund": "147942966312268429",
+        "lateFee": "0",
+        "settleTx": "0x0e1093b043f8c52228e440585152815776ab53c06e6a7dd76e962a8cc3ea7e9c"
+      },
+      "move": {
+        "tx": "0x58562af1b1cda873ceab7c32e43136c72cb8b8cfacb51b85160fdd770e8ca566",
+        "block": "67030383",
+        "madeAtMs": 1796327945400,
+        "bps": 59,
+        "gapToOurPoolBps": 59
+      },
+      "warning": {
+        "tx": "0xc551a252b3b9d9fabf41261e5c1e54c01274540357603c9accda4d96f80a02a1",
+        "block": "69475519",
+        "index": 4,
+        "setAt": 1796327947,
+        "originBlock": "67030383",
+        "loopSeconds": 1.6,
+        "loopWallMs": 3317
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 288,
+        "tx": "0x6044f5dda8ba52c366f59029d791791b7215a34dc4c5868149cdc30a361128fd",
+        "block": "69475518",
+        "at": 1796327946,
+        "feePaid": 3000,
+        "held": "148870399256137021",
+        "holdId": "78",
+        "gasUsed": "201555",
+        "index": 2,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "148870399256137021",
+        "settleTx": "0x0e1093b043f8c52228e440585152815776ab53c06e6a7dd76e962a8cc3ea7e9c",
+        "profitBeforeLateFee": "221161430435059805",
+        "profit": "72291031178922784"
+      },
+      "lasna": {
+        "tx": "0x676005f8bbc09de4ebb8cafca54bc0a2d483518c921c0c6721fd171313b7c71a",
+        "block": "9878851"
+      },
+      "control": {
+        "tx": "0xb10c3d7a25ebece84675b8c22f0429154a89cf0e4b947725ffadf1cfb4e60f26",
+        "gasUsed": "116771",
+        "profit": "293806408402461785"
+      }
+    },
+    {
+      "i": 5,
+      "user": {
+        "tx": "0xa17accb8bb880d8268055931263443ad390288e2e961cd4869f83b2a67d56668",
+        "at": 1796327976,
+        "held": "50643262964241",
+        "holdId": "80",
+        "refund": "50643262964241",
+        "lateFee": "0",
+        "settleTx": "0xa4237451c5531cacd4da2d0af49a06096a21bb369d2353c6485dbc6203527c33"
+      },
+      "move": {
+        "tx": "0x75f996b9c3ca8348c6529cdff2dc0724269d3dea5bfcd2a4203a42177b3f745b",
+        "block": "67030542",
+        "madeAtMs": 1796327977200,
+        "bps": 60,
+        "gapToOurPoolBps": 60
+      },
+      "warning": {
+        "tx": "0x080783808439f3c241bd2e16d2ea0a27ece2d06f8db379ebba8c8d01fadb2c38",
+        "block": "69475551",
+        "index": 1,
+        "setAt": 1796327979,
+        "originBlock": "67030542",
+        "loopSeconds": 1.8,
+        "loopWallMs": 3184
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 272,
+        "tx": "0x4e4a2e1b5e3bf728afb228d4022f2a9ce037385cb3fef0106a4a9badb03b5fa5",
+        "block": "69475550",
+        "at": 1796327978,
+        "feePaid": 3000,
+        "held": "51431960230292",
+        "holdId": "81",
+        "gasUsed": "201894",
+        "index": 1,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "51431960230292",
+        "settleTx": "0xa4237451c5531cacd4da2d0af49a06096a21bb369d2353c6485dbc6203527c33",
+        "profitBeforeLateFee": "228611848223531690",
+        "profit": "75892799674871033"
+      },
+      "lasna": {
+        "tx": "0xf6c1c5a1deef5ccf1d3414becac1dfdd71922c4b47e59eb355d60ff3c36dedfc",
+        "block": "9878881"
+      },
+      "control": {
+        "tx": "0x2651465293ca956a757d8dbd820337312b5ccf91c1da98f4ce65b38cdf1b608a",
+        "gasUsed": "117000",
+        "profit": "301475746761456738"
+      }
+    },
+    {
+      "i": 6,
+      "user": {
+        "tx": "0xf72b606c284d433fc51c11b1b4d1e33d766ea3847ea4c1ed27d90652f0ac484b",
+        "at": 1796328007,
+        "held": "147948291130645938",
+        "holdId": "83",
+        "refund": "147948291130645938",
+        "lateFee": "0",
+        "settleTx": "0xd46b2e44e617d8e255427eadab1e3e9dc71601856c199a7ba0c84b759b191410"
+      },
+      "move": {
+        "tx": "0x0894783dc57f5cf97b3461abc25cf2a01680c9a5a8e282eaa42ac35c45ce4997",
+        "block": "67030698",
+        "madeAtMs": 1796328008400,
+        "bps": 59,
+        "gapToOurPoolBps": 59
+      },
+      "warning": {
+        "tx": "0x64314211e86a81fd56e01b626e10e3286e226d7e52050e9ec6354be403607d1f",
+        "block": "69475583",
+        "index": 1,
+        "setAt": 1796328011,
+        "originBlock": "67030698",
+        "loopSeconds": 2.6,
+        "loopWallMs": 4050
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 280,
+        "tx": "0xa37f567651022c883476380856d9fdbffe833383d1868150af79aa617b9bf5fd",
+        "block": "69475581",
+        "at": 1796328009,
+        "feePaid": 3000,
+        "held": "148870417222595367",
+        "holdId": "84",
+        "gasUsed": "201551",
+        "index": 2,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "148870417222595367",
+        "settleTx": "0xd46b2e44e617d8e255427eadab1e3e9dc71601856c199a7ba0c84b759b191410",
+        "profitBeforeLateFee": "221160130720515625",
+        "profit": "72289713497920258"
+      },
+      "lasna": {
+        "tx": "0xbebb6c6e7fd2755cba0b446f2d83d375e7a994ea4a2528ab2e7394d2bcdf0be6",
+        "block": "9878910"
+      },
+      "control": {
+        "tx": "0x91278b7d69d570ad03881a6e88d784e96fca0f9c7097b18371cb9be61f76c341",
+        "gasUsed": "115854",
+        "profit": "293806416332827270"
+      }
+    },
+    {
+      "i": 7,
+      "user": {
+        "tx": "0xf87b1663b05b08da306dc00a49ea9b4b6f5fb3ac5e11a23a6d565d777671faad",
+        "at": 1796328038,
+        "held": "50641440264689",
+        "holdId": "86",
+        "refund": "50641440264689",
+        "lateFee": "0",
+        "settleTx": "0xf1d88d6e5cbe647e7df8422794c119f873c69588e7045d510aa73b1daaec4799"
+      },
+      "move": {
+        "tx": "0xea92a2c4264ff6dea3d21994f69d524d9c1a4415013cd923182eed466c08478c",
+        "block": "67030853",
+        "madeAtMs": 1796328039400,
+        "bps": 60,
+        "gapToOurPoolBps": 60
+      },
+      "warning": {
+        "tx": "0xed91988b7e9ab7174f3033a826cdef11fb6e98adc8704ff813938ee5a4271423",
+        "block": "69475613",
+        "index": 3,
+        "setAt": 1796328041,
+        "originBlock": "67030853",
+        "loopSeconds": 1.6,
+        "loopWallMs": 2903
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 293,
+        "tx": "0x3cd9ccb5e01dc5540b0245d5b63230c478de71e3d389efa77335dfc48aa949cf",
+        "block": "69475612",
+        "at": 1796328040,
+        "feePaid": 3000,
+        "held": "51431945559290",
+        "holdId": "87",
+        "gasUsed": "201894",
+        "index": 1,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "51431945559290",
+        "settleTx": "0xf1d88d6e5cbe647e7df8422794c119f873c69588e7045d510aa73b1daaec4799",
+        "profitBeforeLateFee": "228621392244893956",
+        "profit": "75896889177336414"
+      },
+      "lasna": {
+        "tx": "0x3c5546b19303af9bd1a3b98dba34fcfbc7c954a66188a5c7291b1136cb619fb4",
+        "block": "9878938"
+      },
+      "control": {
+        "tx": "0xd939048b079406eb9836dc258f37c461cda76bad0b10048b9ab6515eaf45c9ad",
+        "gasUsed": "116083",
+        "profit": "301486602368405689"
+      }
+    },
+    {
+      "i": 8,
+      "user": {
+        "tx": "0x38f4be6a48d1e42e5223581f0abd731b268d9aa8d0e80a8ea685e186ef976478",
+        "at": 1796328071,
+        "held": "147953616140652542",
+        "holdId": "89",
+        "refund": "147953616140652542",
+        "lateFee": "0",
+        "settleTx": "0x64788934c7f1e3dc5128686d968a68d186b368d8c873b8f2befd31f6a0ae6ea6"
+      },
+      "move": {
+        "tx": "0xb3a1fe39620ac7217057f29f390140ee56ea640323a3701f484346fad56df069",
+        "block": "67031018",
+        "madeAtMs": 1796328072400,
+        "bps": 59,
+        "gapToOurPoolBps": 59
+      },
+      "warning": {
+        "tx": "0x8b4a9654d683ef9e2a94278b718a9030b1c1790d57ccb00273e6ffc67134d706",
+        "block": "69475647",
+        "index": 1,
+        "setAt": 1796328075,
+        "originBlock": "67031018",
+        "loopSeconds": 2.6,
+        "loopWallMs": 4013
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 274,
+        "tx": "0x2cdf4b9148748094444a8339cdee4c886b293eac5ab704f6598eb21c293e08f1",
+        "block": "69475645",
+        "at": 1796328073,
+        "feePaid": 3000,
+        "held": "148870435093597341",
+        "holdId": "90",
+        "gasUsed": "201587",
+        "index": 2,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "148870435093597341",
+        "settleTx": "0x64788934c7f1e3dc5128686d968a68d186b368d8c873b8f2befd31f6a0ae6ea6",
+        "profitBeforeLateFee": "221158830839962394",
+        "profit": "72288395746365053"
+      },
+      "lasna": {
+        "tx": "0xa4a354dc8b77b8a22308abbab2f448ba8da1c05a35f525f22b2b00bffd038aef",
+        "block": "9878969"
+      },
+      "control": {
+        "tx": "0xef56b77e71147867d40204fa630d530ab8726ec487eb45d962ecab6c977f74dd",
+        "gasUsed": "115854",
+        "profit": "293806424120722408"
+      }
+    },
+    {
+      "i": 9,
+      "user": {
+        "tx": "0xe839e944ceaa094236c2f2921a0d02c542c8d1d870f22728493ee0de52041974",
+        "at": 1796328103,
+        "held": "50639617630730",
+        "holdId": "92",
+        "refund": "50639617630730",
+        "lateFee": "0",
+        "settleTx": "0xb168e2dca87e5a3f5674b3ef95da3e43deeb66007704c0413bc62384fec577be"
+      },
+      "move": {
+        "tx": "0xde6685b95025f80915cc47a5093ad4417af670dd258102cfd3c96764f6aad306",
+        "block": "67031177",
+        "madeAtMs": 1796328104200,
+        "bps": 60,
+        "gapToOurPoolBps": 60
+      },
+      "warning": {
+        "tx": "0x3033762639509cd61d91a65542e9d528351dfec5171f3a30f4c7a8f75024f9f5",
+        "block": "69475678",
+        "index": 1,
+        "setAt": 1796328106,
+        "originBlock": "67031177",
+        "loopSeconds": 1.8,
+        "loopWallMs": 3201
+      },
+      "bot": {
+        "kind": "prepared",
+        "answeredInMs": 276,
+        "tx": "0x1a238f8fed118576ef4b2e2fc0849337dc115cc910845984b157402702958967",
+        "block": "69475677",
+        "at": 1796328105,
+        "feePaid": 3000,
+        "held": "51431930855768",
+        "holdId": "93",
+        "gasUsed": "201894",
+        "index": 1,
+        "tradedBeforeWarning": true,
+        "refund": "0",
+        "lateFee": "51431930855768",
+        "settleTx": "0xb168e2dca87e5a3f5674b3ef95da3e43deeb66007704c0413bc62384fec577be",
+        "profitBeforeLateFee": "228630936486981711",
+        "profit": "75900978802295858"
+      },
+      "lasna": {
+        "tx": "0xd9e5f2c70089fbfd1a5f09751c883990bba406caf8b29952096973064a0d7ecd",
+        "block": "9878998"
+      },
+      "control": {
+        "tx": "0xd7237edf0f6139f87950a3046773030d07e58139fe186e6fd660c62cfeb80a86",
+        "gasUsed": "116083",
+        "profit": "301497458219688002"
+      }
+    }
+  ]
+}

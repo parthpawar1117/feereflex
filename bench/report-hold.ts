@@ -50,7 +50,7 @@ for (const file of files) for (const r of file.runs) {
     same(`${name} Lasna decision`, parseEventLogs({ abi: reactiveAbi, logs: l.logs, eventName: "ReferencePushed" }).some((e) => e.args.originBlock === move.blockNumber), true);
   }
   const keeps = Number(r.bot.profit) / Number(r.control.profit);
-  total[kind].push({ before, charged: BigInt(r.bot.lateFee) > 0n, full: r.bot.lateFee === r.bot.held, keeps, beforeLateFee: Number(r.bot.profitBeforeLateFee) / Number(r.control.profit), userFull: r.user.refund === r.user.held, higherFee: r.bot.feePaid > 3000, loop: r.warning.loopSeconds, gas: Number(r.bot.gasUsed), plainGas: Number(r.control.gasUsed), file: file.f, r });
+  total[kind].push({ before, charged: BigInt(r.bot.lateFee) > 0n, full: r.bot.lateFee === r.bot.held, keeps, beforeLateFee: Number(r.bot.profitBeforeLateFee) / Number(r.control.profit), userFull: r.user.refund === r.user.held, userOpen: r.warning.setAt <= r.user.at + 6, userGapMs: r.move.madeAtMs - r.user.at * 1000, higherFee: r.bot.feePaid > 3000, loop: r.warning.loopSeconds, gas: Number(r.bot.gasUsed), plainGas: Number(r.control.gasUsed), file: file.f, r });
   rows.push(`| ${file.f.slice(16, 24).replaceAll("-", ":")} #${r.i} | ${kind} | ${before ? "before" : "after"} | ${(r.bot.feePaid / 1e4).toFixed(2)}% | ${BigInt(r.bot.lateFee) ? "all of it" : "nothing"} | ${(100 * keeps).toFixed(0)}% | ${r.user.refund === r.user.held ? "100%" : "**less**"} | ${short("base", r.move.tx)} | ${short("lasna", r.lasna?.tx)} | ${short("uni", r.warning.tx)} | ${short("uni", r.bot.tx)} | ${short("uni", r.bot.settleTx)} |`);
 }
 
@@ -73,12 +73,18 @@ const count = (xs: any[], f: (x: any) => boolean) => xs.filter(f).length;
 const beat = P.filter((x) => x.before);
 const ci = proportionInterval(count(beat, (x) => x.full), beat.length);
 const all = [...P, ...O];
+const open = all.filter((x) => x.userOpen);
+const unlucky = all.filter((x) => !x.userFull);
 writeFileSync(resolve(ROOT, "results/late-settlement/LIVE.md"), `# Live test: a bot that beats the warning
 
 Made by \`bench/report-hold.ts\`, which looked up every transaction again: **${checks} checks, ${problems.length} differences.**${problems.length ? "\n\n" + problems.map((p) => `- ${p}`).join("\n") : ""}
 
 **The bot traded before the warning in ${beat.length} of ${P.length} loops, and the hook took its whole held share in ${count(beat, (x) => x.full)} of those ${beat.length}.**
 The bot kept ${pct(med(P.map((x) => x.keeps)))} (median) of what the same move earned it on a plain pool. The ordinary trader got the whole share back in ${count(all, (x) => x.userFull)} of ${all.length} loops.
+
+**The harder case for the ordinary trader:** in ${open.length} loops their share was still held when the warning landed. They got all of it back in ${count(open, (x) => x.userFull)}
+of those ${open.length}.${unlucky.length ? ` In the other one they lost their 0.10%. They had traded ${unlucky.map((x) => (x.userGapMs / 1000).toFixed(1)).join(" and ")} s before the move by block time, in the same direction. The hook allows for 1 s
+of error in Unichain's clock, so within about a second it can't tell a fast bot from an unlucky trader.` : ""}
 
 Each loop moves the price on Base by 0.60%. An ordinary trader swaps on our pool before the move. The bot then trades our pool
 and a plain 0.30% pool with the same liquidity. After 6 s the held shares are settled. These are our own testnet pools, our
@@ -98,7 +104,7 @@ own bot and tokens without value. Real bots are in the [replay](README.md).
 - **Where the money went.** The hook settled ${sums.settled} held shares. ${sums.refunds} were refunded in full. The late fees of the others were paid to LPs in ${sums.payments} payments, inside Reactive's callbacks${wait0 + wait1 ? ", except for the last ones, which wait for the next warning" : ""}. The amounts add up exactly.
 - **Gas.** The bot's swap used ${med(all.map((x) => x.gas)).toLocaleString("en-US")} gas (median) on our pool and ${med(all.map((x) => x.plainGas)).toLocaleString("en-US")} on the plain pool.
 - **A large move is different.** The hold is 0.10%, so it can't recover much of a 2% move. Real moves between the two pools are mostly small, which is why 0.10% is enough in the replay.
-- **Every run is here.** Two early loops failed because of a bug in our test script before any price move (${failed} in total with errors). The first ${P.length + O.length - 16} working loops were trials. The main run is the last 16.
+- **Every run is here.** Two early loops failed because of a bug in our test script before any price move (${failed} in total with errors). The first 5 working loops were trials, and the next 16 were the main run. In those, the trader swapped 6 to 7 s before the move, so their hold had usually ended before the warning. The 10 loops from 19:56 UTC test the harder case, with the trader about 1 s before the move by block time.
 
 ## Every loop
 
@@ -132,7 +138,7 @@ const summary = { file: main.f, loops: main.runs.length, delivered, errors: main
 writeFileSync(resolve(ROOT, "results/latency/summary.json"), JSON.stringify(summary, null, 2) + "\n");
 console.log(summary, problems.slice(before, before + 5));
 console.log(`${checks} checks in total, ${problems.length} differences`);
-writeFileSync(resolve(ROOT, "results/latency/table.md"), `| Base swap → … (${ok.length} loops) | Median | 95th percentile | Fastest | Slowest |
+console.log(`| Base swap → … (${ok.length} loops) | Median | 95th percentile | Fastest | Slowest |
 |---|---|---|---|---|
 ${line("**our hook on Unichain knows the new price**", K)}
 ${line("the block with the callback is final on Unichain", S)}
