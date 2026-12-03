@@ -1,0 +1,201 @@
+{
+  "plan": "docs/EVALUATION-PLAN-2.md",
+  "window": {
+    "start": "2026-11-26T00:00:00.000Z",
+    "end": "2026-12-03T00:00:00.000Z"
+  },
+  "data": {
+    "baseSwaps": 134150,
+    "unichainSwaps": 2777,
+    "baseSha256": "b8b59b87c88a4d9a9a449c89838954f59a00c0d458c76ee51f77087d555b072a",
+    "unichainSha256": "86a020e0e98490bb960d2b30c14ee847cda9804cd1945772e34cb0d4670a12ca",
+    "baseClockErrorMs": 0,
+    "unichainClockErrorMs": 0,
+    "swapsWithUnexpectedFee": 0
+  },
+  "enoughData": true,
+  "headlineLossShareLaterThan2s": {
+    "estimate": 0.15417482863974313,
+    "lo": 0.08259172080201728,
+    "hi": 0.2520095529981939
+  },
+  "clockShift": {
+    "1000": {
+      "estimate": 0.29981902261678983,
+      "lo": 0.21052237917739985,
+      "hi": 0.39647714045887195
+    },
+    "-1000": {
+      "estimate": 0.4963983820278657,
+      "lo": 0.09931384771433058,
+      "hi": 0.8092421463629176
+    }
+  },
+  "delay": {
+    "losingTradesOpenedOnBase": 517,
+    "p25Ms": 400,
+    "medianMs": 600,
+    "p75Ms": 1000
+  },
+  "loss": {
+    "trades": 2762,
+    "volumeUsd": 13801.715585999977,
+    "totalUsd": 1.535783308157935,
+    "shareOfVolume": {
+      "estimate": 0.00011127481207595537,
+      "lo": 0.00008162529888933683,
+      "hi": 0.0001506711957381924
+    },
+    "largestUsd": 0.13156178085949577
+  },
+  "recovery": [
+    {
+      "latencyMs": 1000,
+      "referencesPerDay": 198.57142857142858,
+      "extraPaidByOthersUsd": 0.04229111291138047,
+      "byCause": {
+        "openedOnBase": {
+          "losingTrades": 517,
+          "lossUsd": 1.2986495838125478,
+          "recoveredUsd": 0.09827975327509608,
+          "shareRecovered": {
+            "estimate": 0.075678423571791,
+            "lo": 0.04410056953681024,
+            "hi": 0.12075834564827505
+          }
+        },
+        "openedOnUnichainSameBlock": {
+          "losingTrades": 2,
+          "lossUsd": 0.23713372434538726,
+          "recoveredUsd": 0,
+          "shareRecovered": {
+            "estimate": 0,
+            "lo": 0,
+            "hi": 0
+          }
+        },
+        "openedOnUnichainLaterBlock": {
+          "losingTrades": 0,
+          "lossUsd": 0,
+          "recoveredUsd": 0,
+          "shareRecovered": {
+            "estimate": 0,
+            "lo": 0,
+            "hi": 0
+          }
+        }
+      }
+    },
+    {
+      "latencyMs": 2000,
+      "referencesPerDay": 198.57142857142858,
+      "extraPaidByOthersUsd": 0.019294761770542956,
+      "byCause": {
+        "openedOnBase": {
+          "losingTrades": 517,
+          "lossUsd": 1.2986495838125478,
+          "recoveredUsd": 0.03547086569088724,
+          "shareRecovered": {
+            "estimate": 0.027313654224377152,
+            "lo": 0.013172185354345637,
+            "hi": 0.046098471507398334
+          }
+        },
+        "openedOnUnichainSameBlock": {
+          "losingTrades": 2,
+          "lossUsd": 0.23713372434538726,
+          "recoveredUsd": 0,
+          "shareRecovered": {
+            "estimate": 0,
+            "lo": 0,
+            "hi": 0
+          }
+        },
+        "openedOnUnichainLaterBlock": {
+          "losingTrades": 0,
+          "lossUsd": 0,
+          "recoveredUsd": 0,
+          "shareRecovered": {
+            "estimate": 0,
+            "lo": 0,
+            "hi": 0
+          }
+        }
+      }
+    },
+    {
+      "latencyMs": 4000,
+      "referencesPerDay": 198.57142857142858,
+      "extraPaidByOthersUsd": 0.002245418436955002,
+      "byCause": {
+        "openedOnBase": {
+          "losingTrades": 517,
+          "lossUsd": 1.2986495838125478,
+          "recoveredUsd": 0.015631202082199737,
+          "shareRecovered": {
+            "estimate": 0.012036504902508025,
+            "lo": 0.0038947193051014966,
+            "hi": 0.023005955051140302
+          }
+        },
+        "openedOnUnichainSameBlock": {
+          "losingTrades": 2,
+          "lossUsd": 0.23713372434538726,
+          "recoveredUsd": 0,
+          "shareRecovered": {
+            "estimate": 0,
+            "lo": 0,
+            "hi": 0
+          }
+        },
+        "openedOnUnichainLaterBlock": {
+          "losingTrades": 0,
+          "lossUsd": 0,
+          "recoveredUsd": 0,
+          "shareRecovered": {
+            "estimate": 0,
+            "lo": 0,
+            "hi": 0
+          }
+        }
+      }
+    },
+    {
+      "latencyMs": 7000,
+      "referencesPerDay": 198.57142857142858,
+      "extraPaidByOthersUsd": 0.0024112490178430216,
+      "byCause": {
+        "openedOnBase": {
+          "losingTrades": 517,
+          "lossUsd": 1.2986495838125478,
+          "recoveredUsd": 0.010519130082199736,
+          "shareRecovered": {
+            "estimate": 0.008100052711153919,
+            "lo": 0.0016766514591802521,
+            "hi": 0.01762907200264627
+          }
+        },
+        "openedOnUnichainSameBlock": {
+          "losingTrades": 2,
+          "lossUsd": 0.23713372434538726,
+          "recoveredUsd": 0,
+          "shareRecovered": {
+            "estimate": 0,
+            "lo": 0,
+            "hi": 0
+          }
+        },
+        "openedOnUnichainLaterBlock": {
+          "losingTrades": 0,
+          "lossUsd": 0,
+          "recoveredUsd": 0,
+          "shareRecovered": {
+            "estimate": 0,
+            "lo": 0,
+            "hi": 0
+          }
+        }
+      }
+    }
+  ]
+}
