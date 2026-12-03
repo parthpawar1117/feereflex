@@ -121,3 +121,45 @@ test("the deployed settings reproduce the fee of a live loop", () => {
   assert.equal(r.stale, true);
   near(r.extraFee, 3010 * 0.0072, 0.25);
 });
+
+// ---- late settlement: part of each swap is held back until the Base price arrives
+const HOLD = { bps: 10n, windowMs: 10_000 };
+const leads1pc = [lead(0, 3000), lead(10_000, 3030)];
+const heldAt = (t: number, hold = HOLD, leads = leads1pc, latency = 2000) =>
+  replay(leads, [trade(1000, 3000, 0.001, 3), trade(t, 3029, 1, 3010)], PRIMARY, latency, 0, hold).trades.at(-1)!;
+
+test("a bot that beats the warning is charged from its hold when the warning lands", () => {
+  const x = heldAt(11_000); // 1 s after the move; the warning lands at 12 s
+  assert.equal(x.extraFee, 0); // nothing extra at the time of the swap
+  near(x.lateFee, 3010 * 0.001, 0.001); // the rule asks for about 57 bps, the hold is 10
+  assert.equal(x.savingWithHold, x.lateFee);
+});
+
+test("the late charge is never more than the skipped fee", () => {
+  near(heldAt(11_000, { ...HOLD, bps: 500n }).lateFee, 3010 * 0.0057, 0.25);
+});
+
+test("a trade made before Base moved gets its whole hold back", () => {
+  assert.equal(heldAt(9000).lateFee, 0); // the warning about the move at 10 s lands at 12 s
+});
+
+test("a trade away from the new price gets its whole hold back", () => {
+  const x = replay(leads1pc, [trade(1000, 3000, 0.001, 3), trade(11_000, 2995, -1, -2998)], PRIMARY, 2000, 0, HOLD).trades.at(-1)!;
+  assert.equal(x.lateFee, 0);
+});
+
+test("a warning that lands after the hold has ended charges nothing", () => {
+  assert.equal(heldAt(11_000, HOLD, leads1pc, 12_000).lateFee, 0);
+});
+
+test("a trade that already paid the higher fee isn't charged twice", () => {
+  const x = heldAt(13_000);
+  assert.ok(x.extraFee > 0);
+  assert.equal(x.lateFee, 0);
+});
+
+test("without a hold, nothing is settled late", () => {
+  const x = replay(leads1pc, [trade(1000, 3000, 0.001, 3), trade(11_000, 3029, 1, 3010)], PRIMARY, 2000, 0).trades.at(-1)!;
+  assert.equal(x.lateFee, 0);
+  assert.equal(x.savingWithHold, x.saving);
+});
