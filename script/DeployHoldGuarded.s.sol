@@ -39,7 +39,7 @@ contract DeployHoldGuarded is Script {
 
     /// Base Sepolia makes a block every 200 ms, and block n was made at 1782921868800 + 200 n ms.
     /// `node bench/status-hold.ts` checks this against the chain.
-    /// Unichain blocks appear 1.1 s (mainnet) to 1.5 s (Sepolia) later after their own timestamp than Base blocks do
+    /// Unichain blocks appear 1.1 to 1.3 s (mainnet) or 1.5 s (Sepolia) later after their own timestamp than Base blocks do
     /// (measured with bench/clock-lag.ts on 2026-12-04). We allow for 1 s of it.
     function leadClock() internal pure returns (FeeReflexHoldHook.LeadClock memory) {
         return FeeReflexHoldHook.LeadClock({anchorBlock: 0, anchorMs: 1_782_921_868_800, blockMs: 200, swapLagMs: 1000});
