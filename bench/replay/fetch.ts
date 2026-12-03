@@ -5,7 +5,7 @@
 //   node replay/fetch.ts unichain
 //
 // Each chunk of blocks is saved to its own file in data/, so a run that stops can be started again
-// and continues where it left off. pack.ts joins the chunks.
+// and continues where it left off. analyze.ts reads the chunks.
 import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
