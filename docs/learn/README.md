@@ -4,6 +4,9 @@ These lessons explain every concept FeeReflex uses, in the order you need them. 
 **"Where in our code"** and **"Check yourself"** questions. If you can answer those, you understand
 the project well enough to explain it in an interview or a demo video.
 
+The lessons explain the first version, and the current one is built on it. Read [the new part](../ARCHITECTURE.md#the-current-version-charging-a-swap-after-it-happened)
+after lesson 4: it adds the 0.10% that stays in the pool for 6 seconds.
+
 | # | Lesson | You'll understand |
 |---|---|---|
 | 1 | [The problem: LVR](01-lvr.md) | Why passive LPs lose money to arbitrageurs, and what we're trying to fix |
