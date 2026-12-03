@@ -1,0 +1,315 @@
+{
+  "note": "Design week, already seen. Not evidence that the design works.",
+  "pools": {
+    "unichain": [
+      {
+        "holdBps": 0,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.01760867439885127,
+          "lo": 0.008139972833741484,
+          "hi": 0.029326167140700278
+        },
+        "recoveredAll": {
+          "estimate": 0.2889305663307569,
+          "lo": 0.0837649416018521,
+          "hi": 0.477175154047364
+        },
+        "paidByOthersUsd": 33.08851032702413,
+        "paidByOthersBpsOfVolume": 0.023103025101298517,
+        "othersFullyRefunded": 1
+      },
+      {
+        "holdBps": 2,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.4268396719866675,
+          "lo": 0.3880154111744999,
+          "hi": 0.4721233132976965
+        },
+        "recoveredAll": {
+          "estimate": 0.39184986520048964,
+          "lo": 0.2090104405206994,
+          "hi": 0.5893112247798725
+        },
+        "paidByOthersUsd": 58.40032052701562,
+        "paidByOthersBpsOfVolume": 0.04077621076696159,
+        "othersFullyRefunded": 0.9972987574284171
+      },
+      {
+        "holdBps": 5,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.6683961829797237,
+          "lo": 0.625036911409552,
+          "hi": 0.715844309790588
+        },
+        "recoveredAll": {
+          "estimate": 0.47454622687487047,
+          "lo": 0.2966384479766692,
+          "hi": 0.6873479163299798
+        },
+        "paidByOthersUsd": 60.193551259776115,
+        "paidByOthersBpsOfVolume": 0.042028278455169044,
+        "othersFullyRefunded": 0.9972987574284171
+      },
+      {
+        "holdBps": 10,
+        "latencyMs": 1000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.7704062470482138,
+          "lo": 0.7407503631783201,
+          "hi": 0.7997125473532283
+        },
+        "recoveredAll": {
+          "estimate": 0.5826945828270069,
+          "lo": 0.3948303533607433,
+          "hi": 0.8042654652591319
+        },
+        "paidByOthersUsd": 40.92297751284343,
+        "paidByOthersBpsOfVolume": 0.02857319859235037,
+        "othersFullyRefunded": 0.9974372826884983
+      },
+      {
+        "holdBps": 10,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.7716551834509361,
+          "lo": 0.742032113900837,
+          "hi": 0.7999410963232646
+        },
+        "recoveredAll": {
+          "estimate": 0.5508962231823831,
+          "lo": 0.3794527466444685,
+          "hi": 0.7598368899703178
+        },
+        "paidByOthersUsd": 60.193551259776115,
+        "paidByOthersBpsOfVolume": 0.042028278455169044,
+        "othersFullyRefunded": 0.9972987574284171
+      },
+      {
+        "holdBps": 10,
+        "latencyMs": 4000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.7731577621235384,
+          "lo": 0.7424122345259442,
+          "hi": 0.8020854674446205
+        },
+        "recoveredAll": {
+          "estimate": 0.5546619379020533,
+          "lo": 0.38260635636568513,
+          "hi": 0.7656066568151759
+        },
+        "paidByOthersUsd": 110.48302045329451,
+        "paidByOthersBpsOfVolume": 0.07714133908032308,
+        "othersFullyRefunded": 0.997284904902409
+      },
+      {
+        "holdBps": 20,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.8147319520842203,
+          "lo": 0.7949269569796679,
+          "hi": 0.8332667153725103
+        },
+        "recoveredAll": {
+          "estimate": 0.6540802460957766,
+          "lo": 0.49630451836456135,
+          "hi": 0.8268530494023921
+        },
+        "paidByOthersUsd": 60.193551259776115,
+        "paidByOthersBpsOfVolume": 0.042028278455169044,
+        "othersFullyRefunded": 0.9972987574284171
+      },
+      {
+        "holdBps": 50,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.815159742865157,
+          "lo": 0.7953904726489845,
+          "hi": 0.8335319257694228
+        },
+        "recoveredAll": {
+          "estimate": 0.8100168708036657,
+          "lo": 0.7336952426405058,
+          "hi": 0.881236543306111
+        },
+        "paidByOthersUsd": 60.193551259776115,
+        "paidByOthersBpsOfVolume": 0.042028278455169044,
+        "othersFullyRefunded": 0.9972987574284171
+      },
+      {
+        "holdBps": 100,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.815159742865157,
+          "lo": 0.7953904726489845,
+          "hi": 0.8335319257694228
+        },
+        "recoveredAll": {
+          "estimate": 0.8928168866384933,
+          "lo": 0.8448490027389589,
+          "hi": 0.9346153094417698
+        },
+        "paidByOthersUsd": 60.193551259776115,
+        "paidByOthersBpsOfVolume": 0.042028278455169044,
+        "othersFullyRefunded": 0.9972987574284171
+      }
+    ],
+    "unichain-30bps": [
+      {
+        "holdBps": 0,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.027313654224377152,
+          "lo": 0.013172185354345637,
+          "hi": 0.046098471507398334
+        },
+        "recoveredAll": {
+          "estimate": 0.023096269833425952,
+          "lo": 0.010573668585214026,
+          "hi": 0.041850816879004035
+        },
+        "paidByOthersUsd": 0.019294761770542956,
+        "paidByOthersBpsOfVolume": 0.013979973468019404,
+        "othersFullyRefunded": 1
+      },
+      {
+        "holdBps": 2,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.3351230969610686,
+          "lo": 0.29781363141971295,
+          "hi": 0.375976218414645
+        },
+        "recoveredAll": {
+          "estimate": 0.2949386304978734,
+          "lo": 0.2304666735368816,
+          "hi": 0.36721598169095454
+        },
+        "paidByOthersUsd": 0.20609683658870215,
+        "paidByOthersBpsOfVolume": 0.14932696975567314,
+        "othersFullyRefunded": 0.9344627730717788
+      },
+      {
+        "holdBps": 5,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.5470902266599771,
+          "lo": 0.5020564915753633,
+          "hi": 0.5896010673817278
+        },
+        "recoveredAll": {
+          "estimate": 0.49151750724724713,
+          "lo": 0.40180083262029737,
+          "hi": 0.5813180831572948
+        },
+        "paidByOthersUsd": 0.26519840432846525,
+        "paidByOthersBpsOfVolume": 0.19214886923005,
+        "othersFullyRefunded": 0.9344627730717788
+      },
+      {
+        "holdBps": 10,
+        "latencyMs": 1000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.6759825262556145,
+          "lo": 0.6301371455725387,
+          "hi": 0.7171001301133764
+        },
+        "recoveredAll": {
+          "estimate": 0.6294092386128847,
+          "lo": 0.5498660836606499,
+          "hi": 0.7080615670348538
+        },
+        "paidByOthersUsd": 0.2714868124533209,
+        "paidByOthersBpsOfVolume": 0.19670512028860276,
+        "othersFullyRefunded": 0.9429335711101203
+      },
+      {
+        "holdBps": 10,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.6750398367170589,
+          "lo": 0.6294647785531258,
+          "hi": 0.7160764005294642
+        },
+        "recoveredAll": {
+          "estimate": 0.6286121057293543,
+          "lo": 0.5493632432124256,
+          "hi": 0.7071050662259968
+        },
+        "paidByOthersUsd": 0.2714868124533209,
+        "paidByOthersBpsOfVolume": 0.19670512028860276,
+        "othersFullyRefunded": 0.9344627730717788
+      },
+      {
+        "holdBps": 10,
+        "latencyMs": 4000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.6745458527447878,
+          "lo": 0.6290449340386645,
+          "hi": 0.7156691557938939
+        },
+        "recoveredAll": {
+          "estimate": 0.6281943957069883,
+          "lo": 0.5489963698440006,
+          "hi": 0.7068436789013165
+        },
+        "paidByOthersUsd": 0.2714868124533209,
+        "paidByOthersBpsOfVolume": 0.19670512028860276,
+        "othersFullyRefunded": 0.9313419527418636
+      },
+      {
+        "holdBps": 20,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.7160615149591821,
+          "lo": 0.6644314364406246,
+          "hi": 0.7608919941486088
+        },
+        "recoveredAll": {
+          "estimate": 0.7121221805841035,
+          "lo": 0.6683178924708453,
+          "hi": 0.7537476429110784
+        },
+        "paidByOthersUsd": 0.2714868124533209,
+        "paidByOthersBpsOfVolume": 0.19670512028860276,
+        "othersFullyRefunded": 0.9344627730717788
+      },
+      {
+        "holdBps": 50,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.7172161619990339,
+          "lo": 0.6652643154638538,
+          "hi": 0.7616495963992709
+        },
+        "recoveredAll": {
+          "estimate": 0.7354496469695211,
+          "lo": 0.6784862764777446,
+          "hi": 0.7773638714359041
+        },
+        "paidByOthersUsd": 0.2714868124533209,
+        "paidByOthersBpsOfVolume": 0.19670512028860276,
+        "othersFullyRefunded": 0.9344627730717788
+      },
+      {
+        "holdBps": 100,
+        "latencyMs": 2000,
+        "recoveredOpenedOnBase": {
+          "estimate": 0.7172161619990339,
+          "lo": 0.6652643154638538,
+          "hi": 0.7616495963992709
+        },
+        "recoveredAll": {
+          "estimate": 0.7354496469695211,
+          "lo": 0.6784862764777446,
+          "hi": 0.7773638714359041
+        },
+        "paidByOthersUsd": 0.2714868124533209,
+        "paidByOthersBpsOfVolume": 0.19670512028860276,
+        "othersFullyRefunded": 0.9344627730717788
+      }
+    ]
+  }
+}
