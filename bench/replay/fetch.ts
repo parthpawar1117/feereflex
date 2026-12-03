@@ -3,6 +3,7 @@
 //
 //   node replay/fetch.ts base        (from bench/)
 //   node replay/fetch.ts unichain
+//   node replay/fetch.ts unichain-30bps
 //
 // Each chunk of blocks is saved to its own file in data/, so a run that stops can be started again
 // and continues where it left off. analyze.ts reads the chunks.
@@ -33,11 +34,22 @@ const CHAINS = {
       "0x3258f413c7a88cda2fa8709a589d221a80f6574f63df5a5b6774485d8acc39d9",
     ],
   },
+  // Second study: docs/EVALUATION-PLAN-2.md
+  "unichain-30bps": {
+    rpc: "https://mainnet.unichain.org",
+    blockMs: 1000,
+    chunk: 1000,
+    address: "0x1F98400000000000000000000000000000000004",
+    topics: [
+      "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f",
+      "0x25939956ef14a098d95051d86c75890cfd623a9eeba055e46d8dd9135980b37c",
+    ],
+  },
 } as const;
 
 const name = process.argv[2] as keyof typeof CHAINS;
 const chain = CHAINS[name];
-if (!chain) throw new Error("usage: node replay/fetch.ts base|unichain");
+if (!chain) throw new Error("usage: node replay/fetch.ts base|unichain|unichain-30bps");
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
