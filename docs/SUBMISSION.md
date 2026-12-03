@@ -14,7 +14,7 @@ instead of draining them. Keeperless and cross-chain on Reactive Omni, measured 
 
 ## Links
 
-- Repository: https://github.com/parthpawarsnap11-create/feereflex *(make public before submitting)*
+- Repository: https://github.com/parthpawar1117/feereflex *(make public before submitting)*
 - Demo video: *(add after recording, < 3 min; script in docs/DEMO-SCRIPT.md)*
 
 ## Form Q1: Deployed contract addresses, and which network (Reactive mainnet or Lasna)?

@@ -103,7 +103,7 @@ Gas (live, p50): `react()` 106,088 on Lasna · callback tx 80,863 on Unichain ·
 ## Run it
 
 ```bash
-git clone --recursive https://github.com/parthpawarsnap11-create/feereflex && cd feereflex
+git clone --recursive https://github.com/parthpawar1117/feereflex && cd feereflex
 forge test -vv --no-dynamic-test-linking          # 52 tests, 98% line coverage on src/
 ```
 
