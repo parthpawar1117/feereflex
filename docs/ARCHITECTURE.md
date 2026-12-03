@@ -1,5 +1,44 @@
 # Architecture
 
+## The current version: charging a swap after it happened
+
+`FeeReflexHoldReactive` and `FeeReflexHoldHook` keep everything described under "The first version" below and add four things.
+
+| Step | What happens | Code |
+|---|---|---|
+| **Hold** | After each swap, 0.10% of the side the trader didn't fix stays in the hook for 6 s, as a claim inside the PoolManager. The hook saves the pool's price from before the swap and the fee that was paid | [`afterSwap`](../src/FeeReflexHoldHook.sol#L318) |
+| **Remember** | Each callback saves the Base price, when Base made it, and when it landed. It costs one storage slot | [`setReference`](../src/FeeReflexHoldHook.sol#L221) |
+| **Settle** | After 6 s, the newest price that Base made no later than the swap decides, if it landed within the 6 s. The hook calculates the fee that price would have set. If it is higher than the fee paid, the difference is taken from the 0.10%. The rest is refunded | [`_lateFee`](../src/FeeReflexHoldHook.sol#L442) |
+| **Pay LPs** | Late fees go to the LPs inside the next Reactive callback, and never in a transaction a bot controls | [`_payLPs`](../src/FeeReflexHoldHook.sol#L462) |
+
+**Who settles?** The next swap settles up to 2 old holds, each callback settles up to 2, and anyone can call `settle`. Holds are
+settled in order.
+
+**When did Base make the price?** Reactive's log record has no timestamp. Base Sepolia makes a block exactly every 200 ms, so the
+hook calculates the time from the block number. Unichain's blocks appear more than a second after the time they carry, so the hook
+allows for 1 s.
+
+**Logs in the wrong order.** A bot's trade on Unichain can reach Lasna before the Base move that caused it. The gap then looks
+closed. The reactive contract keeps our pool's price from before the last 6 to 12 s of trades and uses the larger gap
+([`_rememberPrice`](../src/FeeReflexHoldReactive.sol#L172)).
+
+| Failure | Result |
+|---|---|
+| Reactive stops, or the price lands after 6 s | every hold is refunded |
+| Settling fails inside a callback | the price is still saved, and anyone can settle later |
+| A token refuses to pay a trader | the trader gets a claim in the PoolManager, and the others aren't blocked |
+| The owner's key is stolen | the thief can take the ETH that pays for callbacks. Settings and held shares can't be touched |
+
+| Contract | Chain | Address |
+|---|---|---|
+| `FeeReflexHoldReactive` | Lasna | `0x88aA0E9F2DDd698B0361f1d98d250285aB8167Aa` |
+| `FeeReflexHoldHook` | Unichain Sepolia | `0xFFB7f19b5cC66fF8DcE89451C285C6Efe4F220C4` |
+
+# The first version
+
+The rest of this page describes `FeeReflexReactive` and `FeeReflexHook`. They only raise the fee when the warning arrives. They are
+still deployed.
+
 ## One sentence
 
 A reactive contract on Lasna turns a price move on Base Sepolia into a reference price inside a

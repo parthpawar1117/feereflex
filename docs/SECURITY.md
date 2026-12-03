@@ -3,6 +3,25 @@
 What can go wrong with FeeReflex, who could cause it, and what limits the damage. Written as a
 reviewer would read the code; every mitigation points at the line or test that enforces it.
 
+## The current version (`FeeReflexHold*`)
+
+The first version's risks below still apply, except where this table says something else. This is a self-review, not an audit.
+
+| Risk | What limits it | Test or evidence |
+|---|---|---|
+| A bot adds liquidity, collects its own late fee and leaves, in one transaction | LPs are paid only inside Reactive's callback, which a bot can't call. A bot can still be an LP when the callback lands, but then it takes an LP's risk | `_payLPs`, guard check |
+| A stolen owner key changes the rules | All settings are immutable. The owner can connect the reactive contract once and withdraw the ETH that pays for callbacks (then holds are refunded) | no setter in the code |
+| Settling breaks a warning | The price is saved first, and settling runs in a `try` | guard check |
+| A blocked token recipient stops everybody behind them | They get a claim instead of tokens | guard check |
+| An honest trader is charged | At most 0.10%. It can happen when they trade in the same direction within about 1 s before the move | 1 of 31 live, 0.5% in the replay |
+| A manipulated lead pool | The late fee is at most 0.10%, and gaps above 10% are ignored. The fee at once is still at most 5% for 60 s | same rule as the first version |
+| A bot splits its trade, or sends many small swaps to delay settling | Each swap settles up to 2 old holds and adds 1, so the queue shrinks | `SETTLE_PER_SWAP` |
+| Refunds go to the wrong address | The trader can name it in `hookData`. Otherwise the hook asks the router for `msgSender()`, and then uses the caller. **A router that has no `msgSender()` and forwards no `hookData` would receive the refund itself** | `_trader` |
+| Swap spam drains the reactive contract's REACT (F1) | Not fixed. Holds are refunded and the pool is a normal 0.30% pool | `bench/status-hold.ts` shows the balance |
+| A wrong clock | Base's block times are calculated. If Base changes its 200 ms blocks, the hook has to be redeployed | `bench/clock-lag.ts` |
+
+# The first version
+
 ## Trust assumptions
 
 | Component | We trust it to | If it fails |

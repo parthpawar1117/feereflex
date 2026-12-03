@@ -1,5 +1,15 @@
 # Tasks that need you
 
+**What is left (4 December 2026).** The second version is deployed, verified and tested live. Sections 1 to 4 below are the history
+of the first version.
+
+- [ ] Record the demo video (under 3 minutes) with [DEMO-SCRIPT.md](DEMO-SCRIPT.md).
+- [ ] Paste the video link into `README.md` and `docs/SUBMISSION.md`.
+- [ ] Submit on DoraHacks with [SUBMISSION.md](SUBMISSION.md) and **Every Second Counts** as the track. The deadline is Sunday
+      6 December 2026, 01:30 IST.
+
+# History
+
 Everything else in the repo is built and rehearsed on forks of the real chains. These steps need
 your wallet, your funds or your decision, so they're yours. Do them in order; each one says how to
 check it worked.
@@ -99,13 +109,8 @@ Steps 2–4 are DONE (2026-11-15): deployed on all three testnets, verified on S
 corrected live benchmark complete and audited (docs/RESULTS.md). No further funding is available;
 the reactive contract keeps ~0.27 lREACT, enough for one optional on-camera loop.
 
-## 5. Decisions only you can make
+## 5. Decisions for the first version
 
 - [x] Publish the demo site: https://feereflex.vercel.app (Vercel).
 - [x] Merge `feat/real-market-replay` into `main`.
 - [x] Answer form Q4 in docs/SUBMISSION.md (first time with Reactive / first smart contract?).
-- [ ] Record the demo video (< 3 min) with docs/DEMO-SCRIPT.md; decide whether to spend ≈ 0.05 lREACT
-      on one live loop on camera (optional).
-- [ ] Paste the video link into README.md and docs/SUBMISSION.md.
-- [ ] Submit on DoraHacks using docs/SUBMISSION.md (Q1–Q5 + description), with **Every Second Counts** as the track.
-      The deadline is Sunday 6 December 2026, 01:30 IST.

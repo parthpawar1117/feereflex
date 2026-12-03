@@ -1,5 +1,15 @@
 # Results
 
+**The current version's results are in three places:**
+- [Full-loop latency](../results/latency/README.md): 60 live loops, median 2.1 s, 95th percentile 3.0 s.
+- [Live test against a bot that trades first](../results/late-settlement/LIVE.md): 31 loops, with every transaction.
+- [Replay of real trades](../results/late-settlement/README.md): 69% of the Base-opened loss recovered in the 0.05% pool.
+
+**The rest of this page is about the first version**, which only raises the fee when the warning arrives. Its numbers haven't
+changed, and §7 is the reason we changed the design.
+
+# Results of the first version
+
 Every number below says which run it comes from. Runs are never mixed silently. **Testnet claims use
 only the corrected live benchmark (§1). Claims about real markets use only the mainnet replays (§7).** Raw data, per-loop tx hashes and summaries live
 in `results/`.

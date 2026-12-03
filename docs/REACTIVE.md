@@ -2,7 +2,7 @@
 
 ## Why the reactive contract can't be removed
 
-`FeeReflexReactive` makes the decision. It is not a relay that forwards every event.
+`FeeReflexHoldReactive` makes the decision. It is not a relay that forwards every event.
 
 | Job | Why it has to happen on Reactive | Code |
 |---|---|---|
@@ -10,10 +10,15 @@
 | Decide if a price move is worth a callback | Base makes five blocks a second, and each callback costs money | `_maybePush`, trigger gap |
 | Correct a reference that has drifted | The price may move back before the 60 s lifetime ends | `_maybePush`, `REASON_DRIFT` |
 | Refresh a reference while a gap stays open | Otherwise the pool loses protection after 60 s | `_maybePush`, `REASON_REFRESH` |
+| Send the price although the gap already looks closed | A bot's Unichain trade can arrive before the Base move that caused it | `_rememberPrice` |
 | Send the update with no server or bot | A bot would be one more key to trust and one more process to keep alive | `requestCallbackV_1_0` |
 
 The hook does the other half: it checks the sender, then sets the fee of each swap from the live pool
-price. Without Reactive it has no reference, and the pool is an ordinary 0.30% pool.
+price. It also keeps 0.10% of each swap for 6 s and charges swaps that used an
+older price. Without Reactive no price arrives, every hold is refunded, and the pool is an ordinary 0.30% pool.
+
+**It also needs the speed.** In our replay of real trades the design recovers about 70% of the loss from Base moves for loops up
+to 6 s, and 8% at 8 s. Our slowest measured loop took 3.9 s ([latency](../results/latency/README.md)).
 
 ## Feature requests
 
@@ -37,7 +42,8 @@ can't tell how old an event is, so it can't drop one that arrives late. Our late
 fetch the origin block separately.
 
 **Request.** Add the origin block's timestamp, in milliseconds where the chain provides it. Base blocks
-are 200 ms apart, so several share the same second.
+are 200 ms apart, so several share the same second. Our current hook needs this time to decide if a trader could have known a
+price. It calculates it from the block number, which only works while Base keeps its exact 200 ms blocks.
 
 ### 3. One ID that links origin, reaction and callback
 
