@@ -84,6 +84,7 @@ contract FeeReflexHoldHook is IHooks, IUnlockCallback {
         uint48 anchorBlock;
         uint48 anchorMs;
         uint16 blockMs;
+        uint16 swapLagMs; // how far this chain's block timestamps run behind the lead chain's
     }
 
     struct Reference {
@@ -153,6 +154,7 @@ contract FeeReflexHoldHook is IHooks, IUnlockCallback {
     uint48 public immutable leadAnchorBlock;
     uint48 public immutable leadAnchorMs;
     uint16 public immutable leadBlockMs;
+    uint16 public immutable swapLagMs;
 
     constructor(
         IPoolManager poolManager_,
@@ -167,7 +169,7 @@ contract FeeReflexHoldHook is IHooks, IUnlockCallback {
         if (
             c.baseFee > c.maxFee || c.maxFee > 100_000 || c.captureBps > 10_000 || c.refTtl == 0
                 || c.maxTrustedGapBps <= c.minGapBps || c.holdPips == 0 || c.holdPips > 10_000 || c.holdSeconds == 0
-                || c.holdSeconds > 60 || clock.blockMs == 0
+                || c.holdSeconds > 60 || clock.blockMs == 0 || clock.swapLagMs > 2000
         ) revert BadConfig();
         poolManager = poolManager_;
         callbackProxy = callbackProxy_;
@@ -183,6 +185,7 @@ contract FeeReflexHoldHook is IHooks, IUnlockCallback {
         leadAnchorBlock = clock.anchorBlock;
         leadAnchorMs = clock.anchorMs;
         leadBlockMs = clock.blockMs;
+        swapLagMs = clock.swapLagMs;
         Hooks.validateHookPermissions(
             IHooks(address(this)),
             Hooks.Permissions({
@@ -439,11 +442,12 @@ contract FeeReflexHoldHook is IHooks, IUnlockCallback {
     function _lateFee(PoolId id, Hold memory h, uint256 landed) internal view returns (uint256) {
         uint256 end = uint256(h.firstWarning) + MAX_WARNINGS_READ;
         if (end > landed) end = landed;
+        uint256 madeBy = uint256(h.swappedAt) * 1000 + swapLagMs;
         uint160 ref;
         for (uint256 i = h.firstWarning; i < end; i++) {
             Warning memory w = warnings[id][i];
             // Landed too late, or made after the swap: the trader could not have used this price.
-            if (w.landedAt > uint256(h.swappedAt) + holdSeconds || w.madeAtMs > uint256(h.swappedAt) * 1000) break;
+            if (w.landedAt > uint256(h.swappedAt) + holdSeconds || w.madeAtMs > madeBy) break;
             ref = w.sqrtPriceX96;
         }
         if (ref == 0) return 0;

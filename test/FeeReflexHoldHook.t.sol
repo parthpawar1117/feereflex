@@ -59,8 +59,10 @@ contract FeeReflexHoldHookTest is Test, Deployers {
         });
     }
 
-    function leadClock() internal pure returns (FeeReflexHoldHook.LeadClock memory) {
-        return FeeReflexHoldHook.LeadClock({anchorBlock: 0, anchorMs: 0, blockMs: 200});
+    uint16 swapLagMs; // 0 unless a test sets it
+
+    function leadClock() internal view returns (FeeReflexHoldHook.LeadClock memory) {
+        return FeeReflexHoldHook.LeadClock({anchorBlock: 0, anchorMs: 0, blockMs: 200, swapLagMs: swapLagMs});
     }
 
     function setUp() public {
@@ -191,6 +193,37 @@ contract FeeReflexHoldHookTest is Test, Deployers {
         warn(sqrtOf(1.02e18), T * 1000, T + 2);
         settleAt(T + 7);
         assertEq(refunded(), 0);
+    }
+
+    /// Unichain blocks appear more than a second after their own timestamp. A bot that answers a Base move quickly
+    /// lands in a block that says it is older than the move.
+    function test_lateClock_stillCatchesAFastBot() public {
+        swapLagMs = 1000;
+        deploy(defaultConfig());
+        buyAt(T);
+        warn(sqrtOf(1.02e18), T * 1000 + 1000, T + 2);
+        settleAt(T + 7);
+        assertEq(refunded(), 0);
+    }
+
+    function test_lateClock_hasALimit() public {
+        swapLagMs = 1000;
+        deploy(defaultConfig());
+        uint256 held = buyAt(T);
+        warn(sqrtOf(1.02e18), T * 1000 + 1200, T + 2); // one lead block later
+        settleAt(T + 7);
+        assertEq(refunded(), held);
+    }
+
+    function test_rejectsABadClock() public {
+        FeeReflexHoldHook.LeadClock memory c = leadClock();
+        c.blockMs = 0;
+        vm.expectRevert(FeeReflexHoldHook.BadConfig.selector);
+        new FeeReflexHoldHook(manager, PROXY, address(this), defaultConfig(), c);
+        c = leadClock();
+        c.swapLagMs = 2001;
+        vm.expectRevert(FeeReflexHoldHook.BadConfig.selector);
+        new FeeReflexHoldHook(manager, PROXY, address(this), defaultConfig(), c);
     }
 
     function test_tradeAwayFromThePrice_isRefunded() public {

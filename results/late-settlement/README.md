@@ -25,6 +25,12 @@ downloading any trade from that week. We ran the analysis once.
 | With the hold, Unichain clock +1 s | 69.2% (67.5% to 70.6%) | 57.6% (53.0% to 60.8%) |
 | Share of the Base-opened loss later than 2 s | 4.5% (2.5% to 7.0%) | 31.1% (14.8% to 41.6%) |
 
+**The number to expect in practice is closer to 69%.** After the planned run we measured how far each chain's clock is off
+([bench/clock-lag.ts](../../bench/clock-lag.ts)). Unichain blocks appear about 1.1 s later after their own timestamp than
+Base blocks do, so a trade happens about a second later than its timestamp says. The plan's check that moves the Unichain
+clock by +1 s is close to that: **69.2%** (67.5% to 70.6%) in the 0.05% pool and 57.6% in the 0.30% pool. Both are above
+50%. It also means that bots take about 1.4 s rather than 0.4 s. The new hook allows for 1 s of this lag.
+
 **What it costs others.** Trades that took nothing from LPs paid $81.84 extra in the 0.05% pool, which is 0.06 bps of the
 volume. 99.5% of them got the whole share back. In the 0.30% pool it was $0.39 (0.13 bps), and 95.1% got it all back.
 

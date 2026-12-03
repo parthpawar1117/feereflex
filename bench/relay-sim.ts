@@ -108,7 +108,7 @@ async function callbackLoop() {
         abi: hookAbi,
         functionName: "setReference",
         args: [RC, D.guarded.guardedPool.id, c.ref, c.originBlock, c.reactTs], // first arg = what the proxy injects
-        gas: 300_000n,
+        gas: BigInt(a["callback-gas"] ?? 300_000),
       });
       const r = await receipt(pub.uni, hash, 50);
       stats.callbacks++;
