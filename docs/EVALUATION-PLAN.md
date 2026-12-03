@@ -108,4 +108,5 @@ Those loops were recorded earlier, so that analysis is after the fact and will b
 
 ## Change log
 
-None yet.
+- **2026-12-03, before any result was computed:** added one measure, the extra fees paid by trades
+  that took nothing from LPs. It shows the cost to ordinary traders, which the original list left out.
