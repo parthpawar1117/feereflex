@@ -11,6 +11,8 @@ arrives before a 2 s loop can act."
 Uniswap v3 on Base (134,150 swaps) and the replayed pool is Uniswap v4 on Unichain (74,812 swaps). Both
 counts include a one-hour warm-up.
 
+We then tested one more pool, also with a plan committed first, and it was [negative too](../mainnet-replay-30bps/README.md).
+
 ## Planned results
 
 | Measure | Result | 95% interval |
