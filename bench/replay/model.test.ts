@@ -1,0 +1,109 @@
+// Run from bench/:  node --test replay/model.test.ts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { bootstrapShare, decodeV3, decodeV4, gapBps, PRIMARY, replay, toxicFee, type Lead, type Guarded } from "./model.ts";
+
+/** sqrtPriceX96 of a WETH/USDC pool (18 and 6 decimals) at a USD price. */
+const sq = (usd: number): bigint => BigInt(Math.round(Math.sqrt(usd / 1e12) * 2 ** 48)) << 48n;
+const lead = (t: number, usd: number): Lead => ({ t, block: t / 200, sqrtP: sq(usd) });
+/** A trade that buys `eth` (negative sells) for `usd` in total and leaves the pool at `after`. */
+const trade = (t: number, after: number, eth: number, usd: number): Guarded => ({
+  t, sqrtP: sq(after), a0: BigInt(Math.round(eth * 1e9)) * 10n ** 9n, a1: BigInt(Math.round(-usd * 1e6)),
+});
+const near = (a: number, b: number, tol: number) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
+
+test("toxicFee reproduces fees the deployed hook charged on-chain", () => {
+  // Loops 0, 1 and 2 of results/SUMMARY-live-corrected-final.md (base 0.30%, capture 60%, cap 5%).
+  assert.equal(toxicFee(148n, 3000n, 6000n, 50_000n), 10_080n);
+  assert.equal(toxicFee(166n, 3000n, 6000n, 50_000n), 11_160n);
+  assert.equal(toxicFee(173n, 3000n, 6000n, 50_000n), 11_580n);
+});
+
+test("toxicFee never goes below the base fee or above the cap", () => {
+  assert.equal(toxicFee(30n, 3000n, 6000n, 50_000n), 3000n);
+  assert.equal(toxicFee(5000n, 3000n, 6000n, 50_000n), 50_000n);
+});
+
+test("gapBps rounds down like the Solidity library", () => {
+  const one = 1n << 96n;
+  assert.equal(gapBps(one, one), 0n);
+  assert.equal(gapBps(one * 2n, one), 30_000n); // price ratio 4
+  assert.equal(gapBps(one, one * 2n), 7500n); // price ratio 1/4
+  assert.equal(gapBps(0n, one), 0n);
+});
+
+const word = (v: bigint) => BigInt.asUintN(256, v).toString(16).padStart(64, "0");
+test("decoders read signed amounts and prices", () => {
+  const d = "0x" + [-5n, 7n, 99n, 1n, -3n, 500n].map(word).join("");
+  assert.deepEqual(decodeV4(d), { a0: -5n, a1: 7n, sqrtP: 99n, fee: 500n });
+  assert.equal(decodeV3("0x" + [5n, -7n, 99n, 1n, -3n].map(word).join("")), 99n);
+});
+
+test("measures the delay and the loss of a stale-price trade", () => {
+  // Base jumps 1% at t=10 s. At t=13 s someone buys 1 ETH at an average of $3,010 on Unichain.
+  const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(13_000, 3029, 1, 3010)], PRIMARY, 2000, 0);
+  const s = r.trades.filter((x) => x.stale);
+  assert.equal(s.length, 1);
+  assert.equal(s[0].delay, 3000);
+  assert.equal(s[0].cause, "lead");
+  near(s[0].loss, 20, 0.01);
+});
+
+test("a trade away from the Base price is not stale-price trading", () => {
+  const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(13_000, 2995, -1, -2998)], PRIMARY, 2000, 0);
+  assert.equal(r.trades.filter((x) => x.stale).length, 0);
+  assert.equal(r.trades[1].extraFee, 0);
+});
+
+test("a gap opened by a Unichain trade is labelled as such", () => {
+  const r = replay([lead(0, 3000)], [trade(1000, 3000, 0.001, 3), trade(5000, 2970, -10, -29_800), trade(9000, 2999, 1, 2985)], PRIMARY, 2000, 0);
+  const s = r.trades.filter((x) => x.stale);
+  assert.equal(s.length, 1);
+  assert.equal(s[0].cause, "guarded");
+  assert.equal(s[0].delay, 4000);
+});
+
+test("an unprofitable trade counts as zero loss, not as a gain", () => {
+  const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(13_000, 3029, 1, 3040)], PRIMARY, 2000, 0);
+  assert.equal(r.trades[1].stale, true);
+  assert.equal(r.trades[1].loss, 0);
+  assert.equal(r.trades[1].saving, 0);
+});
+
+test("FeeReflex charges a trade after the reference lands and not before", () => {
+  const leads = [lead(0, 3000), lead(10_000, 3030)];
+  const at = (t: number) => replay(leads, [trade(1000, 3000, 0.001, 3), trade(t, 3029, 1, 3010)], PRIMARY, 2000, 0).trades[1];
+  assert.equal(at(11_000).saving, 0); // 1 s after the move: the callback hasn't landed
+  // 3 s after: gap just under or at 100 bps, so the extra fee is about 60% of 95 bps on $3,010
+  near(at(13_000).saving, 3010 * 0.0057, 0.25);
+});
+
+test("the saving is limited to the trader's profit", () => {
+  const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(13_000, 3029, 1, 3028)], PRIMARY, 2000, 0);
+  near(r.trades[1].loss, 2, 0.01);
+  assert.equal(r.trades[1].saving, r.trades[1].loss);
+});
+
+test("a reference expires after its lifetime", () => {
+  const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(80_000, 3029, 1, 3010)], PRIMARY, 2000, 0);
+  assert.equal(r.trades[1].extraFee, 0);
+});
+
+test("a burst of Base swaps at one price sends one reference", () => {
+  const burst = Array.from({ length: 20 }, (_, i) => lead(10_000 + i * 200, 3030));
+  const r = replay([lead(0, 3000), ...burst], [trade(1000, 3000, 0.001, 3)], PRIMARY, 2000, 5000);
+  assert.equal(r.pushes, 1);
+});
+
+test("events before the window set prices but are not reported", () => {
+  const r = replay([lead(0, 3000)], [trade(1000, 3000, 0.001, 3), trade(6000, 3000, 0.001, 3)], PRIMARY, 2000, 5000);
+  assert.equal(r.trades.length, 1);
+});
+
+test("the bootstrap is repeatable and brackets the estimate", () => {
+  const hours = Array.from({ length: 168 }, (_, i) => ({ num: i % 3, den: 4 }));
+  const a = bootstrapShare(hours, 2000, 20261203);
+  assert.deepEqual(a, bootstrapShare(hours, 2000, 20261203));
+  near(a.estimate, 0.25, 1e-9);
+  assert.ok(a.lo < 0.25 && a.hi > 0.25 && a.lo > 0.2 && a.hi < 0.3);
+});
