@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeeReflex: a pool that raises its fee when its price goes stale</title>
+<meta name="description" content="Replay 14 real cross-chain loops on Reactive Omni and see what each fraction of a second is worth to liquidity providers.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="name">FeeReflex</p>
+    <h1>A pool that raises its own fee when its price goes stale</h1>
+    <p class="lead">When ETH moves on Base, a pool on Unichain still offers the old price for a moment. Bots buy at that old price, and the people who funded the pool pay for it. FeeReflex uses Reactive Omni to warn the Unichain pool, which then charges those bots more.</p>
+    <p><a href="https://github.com/parthpawar1117/feereflex">Code and docs on GitHub</a></p>
+  </header>
+
+  <section aria-labelledby="replay-h">
+    <h2 id="replay-h">Replay a real loop</h2>
+    <p>These are 14 recorded testnet runs. In each one we moved the price on Base by about 2%. Our own bot then traded two Unichain pools that are identical except that one has FeeReflex. No wallet is needed.</p>
+    <div class="controls">
+      <label for="loop">Loop</label>
+      <select id="loop"></select>
+      <button id="play" type="button">Play</button>
+    </div>
+    <div class="card">
+      <svg id="track" viewBox="0 0 760 172" role="img" aria-labelledby="track-desc"></svg>
+      <p id="track-desc" class="sr"></p>
+      <p id="status" aria-live="polite"></p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <details>
+      <summary>Check this loop on-chain</summary>
+      <ol id="txs"></ol>
+    </details>
+  </section>
+
+  <section aria-labelledby="speed-h">
+    <h2 id="speed-h">What is each fraction of a second worth?</h2>
+    <p>Our testnet bot waits for us. Real bots don't. So we replayed a week of real ETH/USDC trades on Base and Unichain mainnet and asked how much of the loss FeeReflex would have recovered at different speeds.</p>
+    <div class="card">
+      <h3>Share of the loss from Base price moves that FeeReflex recovers</h3>
+      <p class="sub">Uniswap v4 ETH/USDC 0.05% pool on Unichain, 26 November to 2 December 2026. The band is the 95% interval.</p>
+      <div class="plot"><svg id="curve" viewBox="0 0 760 320" role="img" aria-label="Line chart. The same values are in the table below."></svg><div id="tip" role="status" hidden></div></div>
+      <details><summary>Show as a table</summary><table id="curve-table"></table></details>
+    </div>
+    <p><strong>Our 2-second loop is too slow for this pool.</strong> With no delay, the fee rule recovers most of the loss. At 2 seconds, almost nothing is left to recover. We chose this breakdown after seeing the main result, so treat it as exploratory.</p>
+
+    <h3>The two tests we planned in advance</h3>
+    <p>We committed the method and the wording of each possible claim before computing any result. The question was how much of the loss arrives later than 2 seconds. Above half would mean the loop is fast enough. Both pools came out below half.</p>
+    <div class="scroll"><table id="studies"></table></div>
+    <p>The second result is less certain: if Unichain's clock is off by one second, its interval includes half.</p>
+  </section>
+
+  <section aria-labelledby="limits-h">
+    <h2 id="limits-h">What works and what doesn't</h2>
+    <ul>
+      <li><strong>Works:</strong> all 14 loops arrived with no server or bot relaying them, in a median of 2 seconds by chain time.</li>
+      <li><strong>Works:</strong> when our bot traded after the warning and allowed for the higher fee, it took about 75% less from the pool.</li>
+      <li><strong>Doesn't work yet:</strong> bots on the real pools we tested are usually faster than the loop, and then they pay the normal fee.</li>
+      <li><strong>Not proven:</strong> whether slower markets exist where 2 seconds is enough. We tested two pools for one week.</li>
+      <li>The contracts run on testnets and haven't been audited.</li>
+    </ul>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
