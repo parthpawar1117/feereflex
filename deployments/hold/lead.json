@@ -1,0 +1,17 @@
+{
+  "chainId": 84532,
+  "deployer": "0xd2c49fa68E900d6A289C71A318Db0C0F4990deeB",
+  "leadPool": {
+    "currency0": "0x2Ff12921594e8927A412D10528958539fEb6796d",
+    "currency1": "0x78285dE19DcE7a670886cc90ba09530848624D59",
+    "fee": 3000,
+    "hooks": "0x0000000000000000000000000000000000000000",
+    "poolId": "0xb6dabc6044bd5958446a7528d6788f45fa2640ca9f204ab69f04bb0bfef82daa",
+    "tickSpacing": 60
+  },
+  "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+  "swapTest": "0x8B5bcC363ddE2614281aD875bad385E0A785D3B9",
+  "tETH": "0x78285dE19DcE7a670886cc90ba09530848624D59",
+  "tUSD": "0x2Ff12921594e8927A412D10528958539fEb6796d",
+  "token0Symbol": "tUSD"
+}
