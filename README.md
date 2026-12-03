@@ -11,6 +11,8 @@ We built it, measured it, and then tested it against a week of real trades. The 
 seconds, and on the two real pools we tested that is too slow.** We publish both results, with a chart of what
 each fraction of a second is worth.
 
+**[Try the live demo](https://feereflex.vercel.app)**: replay 14 real loops, with no wallet or install.
+
 Reactive Omni Buildathon, track **Every Second Counts**. Base Sepolia → Reactive Lasna → Unichain Sepolia.
 Everything we deployed is on testnets. The mainnet part is a study of past trades.
 
@@ -21,7 +23,7 @@ Everything we deployed is on testnets. The mainnet part is a study of past trade
 | **Execution** | [One full loop](#one-full-loop-on-chain) with five transactions. All 14 benchmark loops are in [this table](results/SUMMARY-live-corrected-final.md) |
 | **Integration** | The reactive contract decides when a warning is worth sending: [`_maybePush`](src/FeeReflexReactive.sol#L170). [Why it can't be removed](docs/REACTIVE.md) |
 | **Usefulness** | [Who loses money](#who-its-for), and [an honest answer on real markets](#is-2-seconds-fast-enough) |
-| **Craft** | 52 contract tests, 20 analysis tests, [verified source](#deployed-contracts), [threat model](docs/SECURITY.md), and a demo page: open `site/index.html`, no install or wallet |
+| **Craft** | 52 contract tests, 20 analysis tests, [verified source](#deployed-contracts), [threat model](docs/SECURITY.md), and a [live demo](https://feereflex.vercel.app) |
 | **Measured latency** | Median **2 s** by chain time, 3.66 s by wall clock, over 14 loops. [Method](docs/RESULTS.md#latency-base-swap--hook-holds-the-new-reference-on-unichain) |
 
 ## Who it's for
@@ -224,7 +226,7 @@ benchmark and analysis are ours. They depend on Uniswap v4, Reactive's `reactive
 | `src/`, `test/`, `script/` | contracts, tests against a real v4 PoolManager, deploy scripts |
 | `bench/` | live benchmark, on-chain checks, and the mainnet replay in `bench/replay/` |
 | `results/` | raw data with every transaction hash, summaries and audits |
-| `site/` | demo page |
+| `site/` | source of the [live demo](https://feereflex.vercel.app); also opens by double-clicking `index.html` |
 | `docs/` | [Results](docs/RESULTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Reactive](docs/REACTIVE.md) · [Security](docs/SECURITY.md) · [Judge Q&A](docs/JUDGE-QA.md) · [Lessons](docs/learn/README.md) |
 
 ## License

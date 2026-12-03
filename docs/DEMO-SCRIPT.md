@@ -10,7 +10,7 @@ Everything shown is recorded evidence, so nothing can fail on camera and it cost
 
 - [ ] 1080p, browser zoom 125%, notifications off, microphone checked.
 - [ ] Tabs open in this order:
-  1. The demo site, with loop 2 selected. Locally: double-click `site/index.html`
+  1. The [demo site](https://feereflex.vercel.app), with loop 2 selected
   2. Base: [price move](https://sepolia.basescan.org/tx/0x2c669b8ac947ba1f5ac15ce3c6593c2a81bea67b17e8b4d43c1708a90459103c)
   3. Lasna: [our contract reacts](https://lasna.reactscan.net/tx/0xefbe9b28bd37ebe1034fd60184226d74ed63a905c0089049af84c31b0fb1684b)
   4. Unichain: [callback](https://sepolia.uniscan.xyz/tx/0x97db1145d967222447ed46368241dc031152f49c626dc9017782c6efe8dc9a9c)

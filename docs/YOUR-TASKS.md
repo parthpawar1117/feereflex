@@ -101,8 +101,8 @@ the reactive contract keeps ~0.27 lREACT, enough for one optional on-camera loop
 
 ## 5. Decisions only you can make
 
-- [ ] Look at the demo site (`site/index.html`) and approve publishing it on GitHub Pages.
-- [ ] Approve merging `feat/real-market-replay` into `main`. Judges land on `main`.
+- [x] Publish the demo site: https://feereflex.vercel.app (Vercel).
+- [x] Merge `feat/real-market-replay` into `main`.
 - [x] Answer form Q4 in docs/SUBMISSION.md (first time with Reactive / first smart contract?).
 - [ ] Record the demo video (< 3 min) with docs/DEMO-SCRIPT.md; decide whether to spend ≈ 0.05 lREACT
       on one live loop on camera (optional).

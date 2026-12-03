@@ -15,7 +15,7 @@ against a week of real trades to see what each fraction of a second is worth to 
 ## Links
 
 - Repository: https://github.com/parthpawar1117/feereflex
-- Demo site: *(add after publishing)*
+- Demo site: https://feereflex.vercel.app
 - Demo video: *(add after recording, < 3 min; script in docs/DEMO-SCRIPT.md)*
 
 ## Form Q1: Deployed contract addresses, and which network (Reactive mainnet or Lasna)?
