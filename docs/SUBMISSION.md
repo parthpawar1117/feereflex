@@ -60,7 +60,7 @@ and 15.4% of the loss from Base price moves arrived later than that (details in 
 
 ## Form Q4: Was this your first time building with Reactive? Your first smart contract?
 
-*(your answer)*
+Yes to both. This was my first time building with Reactive and my first smart contract.
 
 ## Form Q5: What was the hardest part of building with Reactive?
 
