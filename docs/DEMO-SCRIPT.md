@@ -1,49 +1,51 @@
-# Demo video: script and recording checklist (target 2:50, hard limit 3:00)
+# Demo video: script and recording checklist (target 2:45, hard limit 3:00)
 
-Judges score **Execution** first (*"we want to see the reactive transactions and the callbacks they
-trigger on-chain"*), then Integration, Usefulness, Craft. The video follows that order. **Every number
-on screen comes from docs/RESULTS.md.** Never say one that isn't there.
+The video shows the demo site, one real loop on the explorers, and the code. Judges score Execution, Integration,
+Usefulness and Craft equally, so each one gets its own scene. **Don't say a number that isn't in this file or in
+[RESULTS.md](RESULTS.md).**
 
-**Funding reality:** the reactive contract has ~0.27 lREACT and there is no more funding. The video
-therefore shows **recorded on-chain evidence**: every transaction is live on the explorers forever.
-An optional live loop is described at the end; it costs ≈ 0.05 lREACT and needs your explicit OK.
+Everything shown is recorded evidence, so nothing can fail on camera and it costs no testnet funds.
 
 ## Before recording
 
-- [ ] Browser zoom 125%, notifications off, 1080p, mic checked.
-- [ ] Tabs open, in this order:
-  1. GitHub README (top: the measured-results table)
-  2. Basescan: `0x2c669b8ac947ba1f5ac15ce3c6593c2a81bea67b17e8b4d43c1708a90459103c` (loop 2 origin)
-  3. Reactscan (Lasna): `0xefbe9b28bd37ebe1034fd60184226d74ed63a905c0089049af84c31b0fb1684b` (react)
-  4. Uniscan: `0x97db1145d967222447ed46368241dc031152f49c626dc9017782c6efe8dc9a9c` (callback, show the **From** = Reactive's deliverer)
-  5. Uniscan: `0xd9f6160a4e5c87289734e9a0c39f998269381dc73945f000f3c68975abd60ecb` (guarded arb, fee 11580 = 1.158%) next to `0xce7da208df6aff36829e127301ee8211a0baac0aad9462aa79c54cd8312a47ad` (control arb, 3000 = 0.30%)
-  6. docs/RESULTS.md on GitHub, scrolled to the LP-savings table
-  7. `src/FeeReflexReactive.sol` at `_maybePush`; `src/FeeReflexHook.sol` at `quoteFee`
-- [ ] Terminal, font ≥ 18 pt, in `bench/`, ready to run the read-only checks:
-  `node verify-results.ts ../results/live-2026-11-15T14-03-05-394Z.json` (takes ~1 min: start it before the scene)
-- [ ] Rehearse once with a timer.
+- [ ] 1080p, browser zoom 125%, notifications off, microphone checked.
+- [ ] Tabs open in this order:
+  1. The demo site, with loop 2 selected. Locally: double-click `site/index.html`
+  2. Base: [price move](https://sepolia.basescan.org/tx/0x2c669b8ac947ba1f5ac15ce3c6593c2a81bea67b17e8b4d43c1708a90459103c)
+  3. Lasna: [our contract reacts](https://lasna.reactscan.net/tx/0xefbe9b28bd37ebe1034fd60184226d74ed63a905c0089049af84c31b0fb1684b)
+  4. Unichain: [callback](https://sepolia.uniscan.xyz/tx/0x97db1145d967222447ed46368241dc031152f49c626dc9017782c6efe8dc9a9c)
+  5. `src/FeeReflexReactive.sol` at `_maybePush`
+  6. The README at "What is each fraction of a second worth?"
+- [ ] Read the script aloud once with a timer. Put it in your own words where you can.
 
 ## Script
 
 | Time | Screen | Say |
 |---|---|---|
-| 0:00–0:20 | README title + results table | "When a price moves on one chain, every other pool is stale for a few seconds and arbitrageurs take the difference out of LPs. FeeReflex makes them hand most of it back." |
-| 0:20–0:40 | README diagram | "A reactive contract on Lasna watches a Uniswap v4 pool on Base. When the price moves, it calls back into a v4 hook on Unichain. The hook makes trades toward the true price pay more; normal trades pay the normal fee." |
-| 0:40–1:20 | Tabs 2 → 3 → 4 | "Here's one live loop. A 2% swap on Base Sepolia. Within about a second, Reactive runs our contract on Lasna, which decides this move is worth acting on. One second after the Base block, about two seconds wall-clock, the callback lands on Unichain, sent by Reactive's own deliverer, not by me." (Loop 2 is one of the fastest; the median is 2 s, which the next scene states. Don't say "same second": Lasna's timestamp reads 1 s *earlier* than Base's because the chains' clocks differ.) |
-| 1:20–1:40 | Tab 5, both arbs | "Then an arbitrageur hits both pools: our guarded pool and an identical plain one. Same trade direction: 1.16% fee on ours, 0.30% on the plain pool." |
-| 1:40–2:05 | Tab 6 | "Over 14 live loops: 14 of 14 callbacks delivered, median 2 seconds. When the arbitrageur traded after the update, LPs lost about 75% less than on the plain pool, in line with the 76% our model predicts. Arbitrageurs we sent within two seconds all arrived after the update and lost money." |
-| 2:05–2:25 | Terminal: `verify-results` output | "Every number is checkable. This script re-fetches all 70 transactions from the three chains, and a separate audit rebuilt the savings from 100 raw swap events, matching to the wei." |
-| 2:25–2:45 | Tab 7 | "The reactive contract does the deciding: it mirrors both pools, filters Base's five blocks a second, refreshes, and corrects when the price moves back. The hook enforces per swap with the live price." |
-| 2:45–2:55 | README "Why it needs Omni" | "Speed is the whole point. When we simulated a seven-second react step on forks of these chains, none of the arbitrageurs in our sweep paid the higher fee. With Omni's one-second blocks, the live loop takes two." (Say "simulated": that comparison is a fork rehearsal, not a live measurement.) |
+| 0:00–0:25 | Site, top of the page | "When the price of ETH moves on Base, the same pool on Unichain still offers the old price for a moment. Bots buy at that old price, and the people who funded the pool pay for it. FeeReflex uses Reactive Omni to warn the Unichain pool, so it charges those bots more." |
+| 0:25–0:55 | Site: press **Play** on loop 2, let it finish | "This is a real testnet run. The price moves on Base. One second later the warning arrives on Unichain. Then our bot trades two pools that are the same, except one has FeeReflex. It takes 15.5 tokens from the plain pool and 3.8 from ours." |
+| 0:55–1:20 | Tabs 2, 3, 4 | "Here is that loop on-chain. The swap on Base. Our reactive contract on Lasna, which asks for the callback. And the callback on Unichain, sent by Reactive, not by me. Across 14 loops, all 14 arrived, with a median of 2 seconds." |
+| 1:20–1:45 | Tab 5, `_maybePush` | "The reactive contract makes the decision. It keeps the price of both pools, ignores moves that are too small, doesn't send the same warning twice, and corrects it if the price moves back. The hook can't do this, because it can't see Base." |
+| 1:45–2:25 | Site, speed chart | "But is 2 seconds fast enough? We replayed a week of real trades on two Unichain pools, and we wrote down the test before we ran it. The answer is no. On the busier pool, half of the losing trades arrived within 0.4 seconds. With no delay, our fee would recover 81% of that loss. At 2 seconds, it recovers about 2%." |
+| 2:25–2:45 | Site, "What works and what doesn't" | "So the mechanism works, and now we know the speed it needs. As Reactive gets faster, this chart shows what each fraction of a second is worth to the people who fund these pools. The code, the data and every transaction are in the repo." |
 
-## Optional: one live loop on camera (only with your explicit approval)
+## Careful with these
 
-Costs ≈ 0.05 lREACT (no clean-up rounds at a 0 s delay), affordable once with ~0.27 left:
-`node run.ts --label demo --delays 0 --repeat 1 --ref-timeout-ms 60000`
-Do it once off camera first only if you approve two loops (≈ 0.1 lREACT). The pools currently sit
-173 bps from the lead price (incomplete loop 14), so the arbitrage in that loop will be larger than
-usual; that is expected and fine.
+- Loop 2 is one of the fastest loops. Say "one second" for this loop and "median 2 seconds" for all of them.
+- Say "our bot" for the testnet trades. Say "real trades" only for the mainnet replay.
+- The 81% and 2% are for losses opened by Base moves in the 0.05% pool. They are exploratory.
+- Nothing of ours is deployed on mainnet.
 
 ## After recording
-- [ ] Watch once at 1×: every number matches docs/RESULTS.md.
-- [ ] Upload unlisted (YouTube/Loom); paste the link into README and docs/SUBMISSION.md.
+
+- [ ] Watch it once at normal speed: under 3:00, every number matches, text is readable.
+- [ ] Upload it to YouTube as unlisted or public, and open the link in a private window to check that it plays.
+- [ ] Add the link to `README.md` and `docs/SUBMISSION.md`.
+
+## Optional: one live loop on camera
+
+It costs about 0.05 lREACT, and the reactive contract has about 0.27 left. In `bench/`:
+`node run.ts --label demo --delays 0 --repeat 1 --ref-timeout-ms 60000`
+
+The pools are currently 173 bps away from the lead price because of the incomplete loop 14, so the trade will be larger
+than usual.
