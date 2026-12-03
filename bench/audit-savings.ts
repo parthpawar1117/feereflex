@@ -29,7 +29,9 @@ const C = D.guarded.controlPool.id;
 const wallet = (await pub.base.getTransactionReceipt({ hash: runs[0].origin.tx })).from.toLowerCase();
 
 const firstArbBlock = (r: any) => BigInt(Math.min(Number(r.arb.guarded.block), Number(r.arb.control.block)));
-const head = await pub.uni.getBlockNumber();
+// The last loop has no next loop to end its window. Its clean-up took seconds, so 1000 blocks (about
+// 17 minutes) is plenty. Reading up to the chain head needs more requests every day until the RPC refuses.
+const LAST_WINDOW_BLOCKS = 999n;
 const lines: string[] = [];
 const txList: string[] = [];
 let foreign = 0;
@@ -39,12 +41,11 @@ let mismatches = 0;
 for (let i = 0; i < runs.length; i++) {
   const r = runs[i];
   const from = firstArbBlock(r);
-  const to = i + 1 < runs.length ? firstArbBlock(runs[i + 1]) - 1n : head;
+  const to = i + 1 < runs.length ? firstArbBlock(runs[i + 1]) - 1n : from + LAST_WINDOW_BLOCKS;
   const ref = BigInt(r.refSqrtPriceX96);
   const out: Record<string, { profit: bigint; n: number; fees: number[] }> = {};
   for (const [name, id] of [["guarded", G], ["control", C]] as const) {
-    // Unichain's public RPC caps eth_getLogs at 1000 blocks: query in chunks (the last loop's
-    // window runs to the chain head, which keeps growing after the run).
+    // Unichain's public RPC caps eth_getLogs at 1000 blocks: query in chunks.
     const logs: any[] = [];
     for (let b = from; b <= to; b += 1000n) {
       const end = b + 999n < to ? b + 999n : to;
