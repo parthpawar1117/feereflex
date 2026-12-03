@@ -27,7 +27,7 @@ own bot and tokens without value. Real bots are in the [replay](README.md).
 - **Where the money went.** The hook settled 94 held shares. 68 were refunded in full. The late fees of the others were paid to LPs in 24 payments, inside Reactive's callbacks, except for the last ones, which wait for the next warning. The amounts add up exactly.
 - **Gas.** The bot's swap used 214,078 gas (median) on our pool and 116,739 on the plain pool.
 - **A large move is different.** The hold is 0.10%, so it can't recover much of a 2% move. Real moves between the two pools are mostly small, which is why 0.10% is enough in the replay.
-- **Every run is here.** Two early loops failed because of a bug in our test script before any price move (2 in total with errors). The first 5 working loops were trials, and the next 16 were the main run. In those, the trader swapped 6 to 7 s before the move, so their hold had usually ended before the warning. The 10 loops from 19:56 UTC test the harder case, with the trader about 1 s before the move by block time.
+- **Every run is here.** Two early loops failed because of a bug in our test script before any price move (2 in total with errors). The first 5 working loops were trials, and the next 16 were the main run. In those, the trader swapped 6 to 7 s before the move, so their hold had usually ended before the warning. The 10 loops from 19:56 UTC test the harder case, with the trader about 1 s before the move by block time. The first of those 10 started with the pools about 0.47% apart, left over from the latency test. That is why its bot paid 0.34% at once and kept 62%.
 
 ## Every loop
 
