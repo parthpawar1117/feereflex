@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FeeReflex: a pool that raises its fee when its price goes stale</title>
-<meta name="description" content="Replay 14 real cross-chain loops on Reactive Omni and see what each fraction of a second is worth to liquidity providers.">
+<title>FeeReflex: the pool that charges bots after they trade</title>
+<meta name="description" content="Bots beat every price warning. FeeReflex keeps 0.10% of each swap for 6 seconds, so a warning that arrives after the bot can still charge it. Replay real loops on Reactive Omni.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,58 +12,64 @@
 <main>
   <header>
     <p class="name">FeeReflex</p>
-    <h1>A pool that raises its own fee when its price goes stale</h1>
-    <p class="lead">When ETH moves on Base, a pool on Unichain still offers the old price for a moment. Bots buy at that old price, and the people who funded the pool pay for it. FeeReflex uses Reactive Omni to warn the Unichain pool, which then charges those bots more.</p>
-    <p>FeeReflex runs on testnets: Base Sepolia, Reactive Lasna and Unichain Sepolia. The mainnet part of this page is a study of past trades.</p>
-    <p><a href="https://github.com/parthpawar1117/feereflex">Code and docs on GitHub</a></p>
+    <h1>Bots trade before the warning arrives. This pool charges them anyway.</h1>
+    <p class="lead">When ETH moves on Base, a pool on Unichain still offers the old price for a moment. Bots buy at that old price, and the people who funded the pool pay for it. No cross-chain warning is faster than the best bots. So FeeReflex keeps 0.10% of every swap for 6 seconds. When Reactive Omni delivers the Base price, a bot that used the old one loses its share to the pool's funders. Almost everyone else gets it back.</p>
+    <dl class="facts" id="facts"></dl>
+    <p><a href="https://github.com/parthpawar1117/feereflex">Code, data and every transaction on GitHub</a></p>
   </header>
 
   <section aria-labelledby="replay-h">
-    <h2 id="replay-h">Replay a real loop</h2>
-    <p>These are 14 recorded testnet runs. In each one we moved the price on Base Sepolia by about 2%. Our own bot then traded two Unichain Sepolia pools that are identical except that one has FeeReflex. No wallet is needed.</p>
+    <h2 id="replay-h">Watch a bot win the race and still pay</h2>
+    <p>These are 10 recorded runs on Base Sepolia, Reactive Lasna and Unichain Sepolia. We moved the price on Base by 0.60%. Our own bot had signed its trades in advance and sent them the moment it saw the move. It traded our pool and a plain pool with the same liquidity. No wallet is needed.</p>
     <div class="controls">
-      <label for="loop">Loop</label>
+      <label for="loop">Run</label>
       <select id="loop"></select>
       <button id="play" type="button">Play</button>
     </div>
     <div class="card">
-      <svg id="track" viewBox="0 0 760 172" role="img" aria-labelledby="track-desc"></svg>
+      <svg id="track" viewBox="0 0 760 200" role="img" aria-labelledby="track-desc"></svg>
       <p id="track-desc" class="sr"></p>
       <p id="status" aria-live="polite"></p>
       <div class="bars" id="bars"></div>
     </div>
     <details>
-      <summary>Check this loop on-chain</summary>
+      <summary>Check this run on-chain</summary>
       <ol id="txs"></ol>
     </details>
   </section>
 
-  <section aria-labelledby="speed-h">
-    <h2 id="speed-h">What is each fraction of a second worth?</h2>
-    <p>Our testnet bot waits for us. Real bots don't. So we replayed a week of real ETH/USDC trades on Base and Unichain mainnet and asked how much of the loss FeeReflex would have recovered at different speeds.</p>
+  <section aria-labelledby="latency-h">
+    <h2 id="latency-h">How fast is the full loop?</h2>
+    <p id="latency-text"></p>
     <div class="card">
-      <h3>Share of the loss from Base price moves that FeeReflex recovers</h3>
-      <p class="sub">Uniswap v4 ETH/USDC 0.05% pool on Unichain, 26 November to 2 December 2026. The band is the 95% interval.</p>
-      <div class="plot"><svg id="curve" viewBox="0 0 760 320" role="img" aria-label="Line chart. The same values are in the table below."></svg><div id="tip" role="status" hidden></div></div>
-      <details><summary>Show as a table</summary><table id="curve-table"></table></details>
+      <h3>Time from the Base swap until our hook on Unichain knows the new price</h3>
+      <p class="sub">Each dot is one live loop, all timed on one clock. The design needs the price before the 6 s hold ends.</p>
+      <svg id="dots" viewBox="0 0 760 210" role="img" aria-labelledby="dots-desc"></svg>
+      <p id="dots-desc" class="sr"></p>
     </div>
-    <p><strong>Our 2-second loop is too slow for this pool.</strong> With no delay, the fee rule recovers most of the loss. At 2 seconds, almost nothing is left to recover. We chose this breakdown after seeing the main result, so treat it as exploratory.</p>
+  </section>
 
-    <h3>The two tests we planned in advance</h3>
-    <p>We committed the method and the wording of each possible claim before computing any result. The question was how much of the loss arrives later than 2 seconds. Above half would mean the loop is fast enough. Both pools came out below half.</p>
-    <div class="scroll"><table id="studies"></table></div>
-    <p>The second result is less certain: if Unichain's clock is off by one second, its interval includes half.</p>
+  <section aria-labelledby="speed-h">
+    <h2 id="speed-h">Why it needs Reactive Omni</h2>
+    <p>Our testnet bot is our own. Real bots are faster and smarter. So we replayed a week of real ETH/USDC trades on Base and Unichain mainnet, and asked how much of the loss from Base price moves our rule recovers when the loop is slower or faster.</p>
+    <div class="card">
+      <h3>Share of the loss from Base price moves that is recovered</h3>
+      <p class="sub">Uniswap v4 ETH/USDC 0.05% pool on Unichain, 19 to 25 November 2026. Unichain's clock is corrected by 1 s. The bands are 95% intervals.</p>
+      <p class="legend" id="legend"></p>
+      <div class="plot"><svg id="curve" viewBox="0 0 760 330" role="img" aria-label="Line chart. The same values are in the table below."></svg><div id="tip" role="status" hidden></div></div>
+      <details><summary>Show as a table</summary><div class="scroll"><table id="curve-table"></table></div></details>
+    </div>
+    <p><strong>After 6 seconds it falls off a cliff.</strong> The hold ends before the price arrives, and the bots get their money back. A slower network would have to hold every trader's money for longer. We made this chart after the planned test below, so treat it as extra analysis.</p>
+
+    <h3>The test we planned in advance</h3>
+    <p>We chose the 0.10% and the 6 seconds on one week. Then we committed the rules and the wording of each possible claim, and only then downloaded another week and ran the test once.</p>
+    <div class="scroll"><table id="pools"></table></div>
+    <p class="sub">The planned number is the first one. Afterwards we measured that Unichain's clock runs more than a second late, so expect the corrected one.</p>
   </section>
 
   <section aria-labelledby="limits-h">
     <h2 id="limits-h">What works and what doesn't</h2>
-    <ul>
-      <li><strong>Works:</strong> all 14 loops arrived with no server or bot relaying them, in a median of 2 seconds by chain time.</li>
-      <li><strong>Works:</strong> when our bot traded after the warning and allowed for the higher fee, it took about 75% less from the pool.</li>
-      <li><strong>Doesn't work yet:</strong> bots on the real pools we tested are usually faster than the loop, and then they pay the normal fee.</li>
-      <li><strong>Not proven:</strong> whether slower markets exist where 2 seconds is enough. We tested two pools for one week.</li>
-      <li>The contracts run on testnets and haven't been audited.</li>
-    </ul>
+    <ul id="limits"></ul>
   </section>
 </main>
 <script src="data.js"></script>

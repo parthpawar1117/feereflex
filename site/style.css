@@ -50,3 +50,8 @@ li { margin-bottom: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 560px) { svg text { font-size: 22px; } .card { padding: 14px; } }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 28px; margin: 28px 0; }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 2px solid var(--guarded); padding-top: 10px; }
+.facts dt { color: var(--muted); font-size: 0.94rem; }
+.facts dd { margin: 0; font-size: 2rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 0.94rem; }
