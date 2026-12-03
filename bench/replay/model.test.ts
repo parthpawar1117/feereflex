@@ -1,7 +1,7 @@
 // Run from bench/:  node --test replay/model.test.ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bootstrapShare, decodeV3, decodeV4, gapBps, PRIMARY, replay, toxicFee, type Lead, type Guarded } from "./model.ts";
+import { bootstrapShare, decodeV3, decodeV4, DEPLOYED, gapBps, PRIMARY, replay, toxicFee, type Lead, type Guarded } from "./model.ts";
 
 /** sqrtPriceX96 of a WETH/USDC pool (18 and 6 decimals) at a USD price. */
 const sq = (usd: number): bigint => BigInt(Math.round(Math.sqrt(usd / 1e12) * 2 ** 48)) << 48n;
@@ -106,4 +106,18 @@ test("the bootstrap is repeatable and brackets the estimate", () => {
   assert.deepEqual(a, bootstrapShare(hours, 2000, 20261203));
   near(a.estimate, 0.25, 1e-9);
   assert.ok(a.lo < 0.25 && a.hi > 0.25 && a.lo > 0.2 && a.hi < 0.3);
+});
+
+test("a gap only opens when it is larger than the fee of the pool being replayed", () => {
+  // Base moves 0.2%: arbitrage in a 0.05% pool, but not in a 0.30% pool.
+  const run = (s: typeof PRIMARY) => replay([lead(0, 3000), lead(10_000, 3006)], [trade(1000, 3000, 0.001, 3), trade(13_000, 3005, 1, 3002)], s, 2000, 0).trades.at(-1)!;
+  assert.equal(run(PRIMARY).stale, true);
+  assert.equal(run(DEPLOYED).stale, false);
+});
+
+test("the deployed settings reproduce the fee of a live loop", () => {
+  // A 1.5% move: 30 bps base, gap 150 bps (or 149 after rounding), so about 72 bps extra.
+  const r = replay([lead(0, 3000), lead(10_000, 3045)], [trade(1000, 3000, 0.001, 3), trade(13_000, 3030, 1, 3010)], DEPLOYED, 2000, 0).trades.at(-1)!;
+  assert.equal(r.stale, true);
+  near(r.extraFee, 3010 * 0.0072, 0.25);
 });
