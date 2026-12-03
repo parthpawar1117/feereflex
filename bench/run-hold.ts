@@ -69,12 +69,12 @@ const swapArgs = (pool: PoolInfo, zeroForOne: boolean, amount: bigint, limit: bi
   [pool.key, { zeroForOne, amountSpecified: amount, sqrtPriceLimitX96: limit }, { takeClaims: false, settleUsingBurn: false }, pool === G ? traderData : "0x"] as const;
 
 /** Sign a Unichain swap now, to send it later without any other request. */
-async function presign(pool: PoolInfo, zeroForOne: boolean, limit: bigint): Promise<Hex> {
+async function presign(pool: PoolInfo, zeroForOne: boolean, limit: bigint, amount = -(10n ** 30n)): Promise<Hex> {
   const fees = await again(() => pub.uni.estimateFeesPerGas());
   return account!.signTransaction({
     chainId: 1301, type: "eip1559", to: D.guarded.swapTest, gas: 900_000n, nonce: nonce.uni++,
     maxFeePerGas: fees.maxFeePerGas * 3n, maxPriorityFeePerGas: fees.maxPriorityFeePerGas,
-    data: encodeFunctionData({ abi: poolSwapTestAbi, functionName: "swap", args: swapArgs(pool, zeroForOne, -(10n ** 30n), limit) }),
+    data: encodeFunctionData({ abi: poolSwapTestAbi, functionName: "swap", args: swapArgs(pool, zeroForOne, amount, limit) }),
   });
 }
 
@@ -151,21 +151,10 @@ for (let i = 0; i < loops; i++) {
     const startBlock = await again(() => pub.uni.getBlockNumber({ cacheTime: 0 }));
     const lasnaStart = await again(() => pub.lasna.getBlockNumber({ cacheTime: 0 }));
 
-    // 1. An ordinary trader sells 0.05 tETH, then next time buys.
-    const userSells = i % 2 === 0;
-    const userZeroForOne = userSells === ethIs0;
-    const userSwap = (pool: PoolInfo) => swap("uni", pool, userZeroForOne, userSells ? -(5n * 10n ** 16n) : -(150n * 10n ** 18n), userZeroForOne ? LIMITS.down : LIMITS.up);
-    const [userHashG, userHashC] = [await userSwap(G), await userSwap(C)];
-    const userR = await mined("uni", userHashG);
-    await mined("uni", userHashC); // the same swap, so that the bot finds the same gap in both pools
-    const userHold = holdOf(userR);
-    const userAt = await time("uni", userR.blockNumber);
-    run.user = { tx: userR.transactionHash, at: userAt, held: userHold.amount, holdId: userHold.holdId };
-    await sleep(1500); // the Base move must come after this trade
-
-    // 2. The price moves on Base. Alternate, so it stays near the start.
+    // The price will move on Base. Alternate the direction, so it stays near the start.
     const before = await price("base", D.lead.pool.id);
     const target = movePriceBps(before, (i % 2 === 0 ? 1 : -1) * shockBps);
+    const toRef = (p: bigint) => (D.reactive!.leadInverted ? invertSqrt(p) : p);
     const planBot = async (ref: bigint) => {
       const [curG, curC] = await Promise.all([price("uni", G.id), price("uni", C.id)]);
       const quote = await again(() => pub.uni.readContract({ address: hook, abi: holdHookAbi, functionName: "quoteFee", args: [G.id, ref < curG] }));
@@ -174,15 +163,26 @@ for (let i = 0; i < loops; i++) {
       if (!g.profitable || !c.profitable) throw new Error("the move was too small for the bot");
       return { curG, g, c };
     };
-    const toRef = (p: bigint) => (D.reactive!.leadInverted ? invertSqrt(p) : p);
+
+    // 1. An ordinary trader sells 0.05 tETH, then next time buys. Everything is signed before the trader's swap is sent,
+    //    so the move follows about 2 s later and the trader's share is still held when the warning lands.
+    const userSells = i % 2 === 0;
+    const userZeroForOne = userSells === ethIs0;
+    const userTx = (pool: PoolInfo) => presign(pool, userZeroForOne, userZeroForOne ? LIMITS.down : LIMITS.up, userSells ? -(5n * 10n ** 16n) : -(150n * 10n ** 18n));
+    const userSigned = [await userTx(G), await userTx(C)];
     let plan = bot === "prepared" ? await planBot(toRef(target)) : null;
     const signed = plan && [await presign(G, plan.g.zeroForOne, plan.g.limit), await presign(C, plan.c.zeroForOne, plan.c.limit)];
+    const send = (txs: Hex[]) => Promise.all(txs.map((serializedTransaction) => pub.uni.sendRawTransaction({ serializedTransaction })));
+    const [userHashG, userHashC] = await send(userSigned);
+    const [userR] = [await mined("uni", userHashG), await mined("uni", userHashC)];
+
+    // 2. The price moves on Base.
     const shockR = await receipt(pub.base, await swap("base", D.lead.pool, target < before, -(10n ** 30n), target), 50);
     const sawMoveAtMs = Date.now();
 
     // 3. The bot trades both pools at once.
     let hashG: Hex, hashC: Hex;
-    if (signed) [hashG, hashC] = await Promise.all(signed.map((serializedTransaction) => pub.uni.sendRawTransaction({ serializedTransaction })));
+    if (signed) [hashG, hashC] = await send(signed);
     const sentAtMs = Date.now();
     if (shockR.status !== "success") throw new Error("the Base move reverted");
     const leadAfter = swapOf(shockR, D.lead.pool.id).sqrtP;
@@ -193,6 +193,8 @@ for (let i = 0; i < loops; i++) {
       hashC = await swap("uni", C, plan.c.zeroForOne, -(10n ** 30n), plan.c.limit);
     }
     const curG = plan.curG;
+    const userHold = holdOf(userR);
+    run.user = { tx: userR.transactionHash, at: await time("uni", userR.blockNumber), held: userHold.amount, holdId: userHold.holdId };
     const warningP = waitWarning(startBlock, shockR.blockNumber, 45_000);
     const [botG, botC] = [await mined("uni", hashG!), await mined("uni", hashC!)];
     const [sG, sC, hold, botAt, madeAtMs] = [swapOf(botG, G.id), swapOf(botC, C.id), holdOf(botG), await time("uni", botG.blockNumber),
