@@ -68,6 +68,9 @@ const meta = {
 const runs: any[] = [];
 console.log(`${n} loops -> ${out}`);
 
+const [gasMoney, react] = [await pub.base.getBalance({ address: account.address }), await pub.lasna.getBalance({ address: D.reactive.reactive })];
+if (gasMoney < BigInt(n) * 10n ** 13n || react < BigInt(n) * 3n * 10n ** 16n) throw new Error(`not enough for ${n} loops: ${gasMoney} wei on Base, ${react} wei in the reactive contract`);
+
 let nonce = await pub.base.getTransactionCount({ address: account.address, blockTag: "pending" });
 for (let i = 0; i < n; i++) {
   const run: any = { i };
