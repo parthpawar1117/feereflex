@@ -1,6 +1,6 @@
 # Evaluation plan 3: charging the bot after it trades
 
-Written and committed on 2026-12-04, **after** the first two studies and **before** downloading or looking at any trade from
+Written and committed on 2026-12-03, **after** the first two studies and **before** downloading or looking at any trade from
 the week it uses.
 
 ## Why
