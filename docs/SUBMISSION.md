@@ -1,7 +1,8 @@
 # DoraHacks submission: FeeReflex
 
-Copy-paste source for the Reactive Omni Buildathon form. Track: **Every Second Counts**. Testnet numbers come from
-[RESULTS.md](RESULTS.md), and real-market numbers from the two studies in `results/mainnet-replay*/`.
+Copy-paste source for the Reactive Omni Buildathon form. Track: **Every Second Counts**. Every number comes from
+[the latency test](../results/latency/README.md), [the live test](../results/late-settlement/LIVE.md) or
+[the replay](../results/late-settlement/README.md).
 
 ## Name
 
@@ -9,8 +10,8 @@ FeeReflex
 
 ## One-liner (vision)
 
-A Uniswap v4 pool that raises its own fee when its price goes stale. Built on Reactive Omni, measured live, then tested
-against a week of real trades to see what each fraction of a second is worth to LPs.
+Bots trade before any cross-chain warning arrives. FeeReflex is a Uniswap v4 pool that charges them anyway: it keeps 0.10%
+of each swap for 6 seconds, until Reactive Omni delivers the true price.
 
 ## Links
 
@@ -20,43 +21,51 @@ against a week of real trades to see what each fraction of a second is worth to 
 
 ## Form Q1: Deployed contract addresses, and which network (Reactive mainnet or Lasna)?
 
-**Reactive Lasna testnet** (5318007). Origin: Base Sepolia (84532). Destination: Unichain Sepolia
-(1301). All source verified on Sourcify (exact match: creation and runtime).
+**Reactive Lasna testnet** (5318007). Origin: Base Sepolia (84532). Destination: Unichain Sepolia (1301). All source
+verified on Sourcify (exact match).
 
-- FeeReflexReactive (reactive contract), Lasna: `0xb313C579ba754C1d04046Bd9c47eDdD88daa2eA4`
-- FeeReflexHook (Uniswap v4 hook, callback receiver), Unichain Sepolia: `0x5323057F37Af59216D7de5CA7c3e965c57f8A080`
-- Guarded pool (dynamic fee + hook), Unichain Sepolia, PoolId `0x1e718e93d536b597e4134dbb9eb6010d8904d4377be6f4287413109b0a273197`
-- Control pool (plain 0.30%, for A/B measurement), Unichain Sepolia, PoolId `0xec1871fc64f4af562778c9b10d30432f083779b63f27b9aef4071bf9d886e952`
-- Lead pool (plain 0.30%), Base Sepolia, PoolId `0x33d3ba4ccca57ab35dace2e36b2186d94853af958311ff9d6bc4fd8d6bed3d00`
+- FeeReflexHoldReactive (reactive contract), Lasna: `0x88aA0E9F2DDd698B0361f1d98d250285aB8167Aa`
+- FeeReflexHoldHook (Uniswap v4 hook, callback receiver), Unichain Sepolia: `0xFFB7f19b5cC66fF8DcE89451C285C6Efe4F220C4`
+- FeeReflex pool, Unichain Sepolia, PoolId `0x011f3555f2e76980767f34b5139377be46e92446613eb3e7d6ed9827c25eee32`
+- Plain 0.30% pool for comparison, Unichain Sepolia, PoolId `0xd7748d1dc6412bf2ae03aa036b57ae18495a85a62bac2b6f16458520dbefa749`
+- Lead pool, Base Sepolia, PoolId `0xb6dabc6044bd5958446a7528d6788f45fa2640ca9f204ab69f04bb0bfef82daa`
 - Official Uniswap v4 PoolManagers: Unichain Sepolia `0x00B036B58a818B1BC34d502D3fE730Db729e62AC`, Base Sepolia `0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408`
 
 ## Form Q2: Transaction hashes showing the full loop, from origin event to callback
 
-Loop 2 of the corrected benchmark (arbitrageur at 4 s):
-1. Origin, Base Sepolia, lead-pool swap: `0x2c669b8ac947ba1f5ac15ce3c6593c2a81bea67b17e8b4d43c1708a90459103c`
-2. Reactive, Lasna, `react()` requests the callback: `0xefbe9b28bd37ebe1034fd60184226d74ed63a905c0089049af84c31b0fb1684b`
-3. Callback, Unichain Sepolia, `setReference` via Reactive's proxy: `0x97db1145d967222447ed46368241dc031152f49c626dc9017782c6efe8dc9a9c`
-4. Effect, Unichain Sepolia, arbitrage on the guarded pool pays 1.158% (`0xd9f6160a4e5c87289734e9a0c39f998269381dc73945f000f3c68975abd60ecb`); the same trade on the control pool pays 0.30% (`0xce7da208df6aff36829e127301ee8211a0baac0aad9462aa79c54cd8312a47ad`)
+One loop in which the bot traded before the warning:
+1. Origin, Base Sepolia, the price moves: `0x58562af1b1cda873ceab7c32e43136c72cb8b8cfacb51b85160fdd770e8ca566`
+2. Reactive, Lasna, our contract asks for the callback: `0x676005f8bbc09de4ebb8cafca54bc0a2d483518c921c0c6721fd171313b7c71a`
+3. Callback, Unichain Sepolia, `setReference` through Reactive's proxy: `0xc551a252b3b9d9fabf41261e5c1e54c01274540357603c9accda4d96f80a02a1`
 
-All 14 loops with all five hashes each: `results/SUMMARY-live-corrected-final.md`. Re-verify with
-`bench/verify-results.ts` (read-only).
+What it changed, all on Unichain Sepolia:
+- The bot had already traded at the old price and paid 0.30%: `0x6044f5dda8ba52c366f59029d791791b7215a34dc4c5868149cdc30a361128fd`
+- After 6 s its 0.10% is taken, and an ordinary trader gets theirs back: `0x0e1093b043f8c52228e440585152815776ab53c06e6a7dd76e962a8cc3ea7e9c`
+- The next callback pays it to the LPs: `0x080783808439f3c241bd2e16d2ea0a27ece2d06f8db379ebba8c8d01fadb2c38`
+
+All 31 loops with every hash: `results/late-settlement/LIVE.md`. The 60 timed loops: `results/latency/`. `node
+bench/report-hold.ts` looks all of them up again without a key: 429 checks, 0 differences.
 
 ## Form Q3: For Every Second Counts: what full-loop latency did you measure, and how?
 
-From the Base swap to the hook storing the new reference on Unichain, over 14 live loops:
-**p50 2 s, p95 4 s by block timestamps** (origin block → callback block, 1 s resolution), and
-**p50 3.66 s, p95 4.62 s wall clock** (time between seeing the two receipts while polling public RPCs
-every 250 ms, so an upper bound). The Lasna `react()` lands within about 1 s of the origin block.
-14/14 delivered; 40/40 across every live shock we sent.
+**Median 2.1 s, 95th percentile 3.0 s, fastest 1.3 s, slowest 3.9 s**, from the Base swap until our hook on Unichain knows
+the new price. 60 of 60 live loops arrived (one has no time because our script missed the moment). The true median is
+between 1.9 and 2.4 s (96% interval).
 
-Method: `bench/run.ts` sends a 2% swap on the Base lead pool, polls for the hook's `ReferenceSet`
-event (which carries the origin block), and finds the Lasna transaction by the reactive contract's
-`ReferencePushed` event. Each leg is a separate, linkable transaction. With 14 loops, the 95% interval is 2 to 3 s for
-the median by chain time and 76.8% to 100% for delivery.
+| Base swap → … | Median | 95th percentile |
+|---|---|---|
+| Lasna shows our contract's decision | 985 ms | 1,755 ms |
+| our hook on Unichain knows the new price | 2,132 ms | 2,953 ms |
+| the block with the callback is final on Unichain | 3,359 ms | 4,324 ms |
+| by block times (origin block → callback block) | 1,800 ms | 2,600 ms |
 
-We also measured what that latency is worth. On our testnet pools, a bot that traded after the warning and allowed for
-the fee took about 75% less than from an identical plain pool. On two real Unichain pools, 2 s is too slow: only 2.2%
-and 15.4% of the loss from Base price moves arrived later than that (details in the description).
+**How:** `bench/latency.ts` uses one clock. It starts when our computer first sees the Base swap, then asks Unichain's pending
+block every 60 ms if the hook holds the new price. From then on, a new swap pays the new fee. Each answer includes a trip over
+the network (median 263 ms). We also report block times, as most projects do, but Unichain's blocks appear more than a second
+after the time they carry, so that number hides part of the wait.
+
+**Why it needs Reactive Omni:** we replayed a week of real trades with slower loops. Our design recovers about 70% of the loss
+from Base price moves for any loop up to 6 s, 33% at 7 s and 8% at 8 s. All 59 loops we timed are below 4 s.
 
 ## Form Q4: Was this your first time building with Reactive? Your first smart contract?
 
@@ -64,76 +73,60 @@ Yes to both. This was my first time building with Reactive and my first smart co
 
 ## Form Q5: What was the hardest part of building with Reactive?
 
-Thinking about state that arrives from two chains in an order you don't control. Three concrete
-cases:
-1. The reactive contract learns our own pool's price only from that pool's events, so right after
-   deployment it knew the lead price but not ours, and the first price move was silently ignored.
-   A rehearsal on forks of all three chains (with a local stand-in for Reactive) caught it; it now
-   pushes when the gap is unknown and lets the hook measure the gap.
-2. Callbacks are independent transactions that can land out of order, so the hook keys references
-   by the origin block and ignores older ones.
-3. Base makes 5 blocks/s; turning each swap into a paid callback would be wasteful, so the reactive
-   contract de-duplicates, refreshes and corrects drift itself.
-Also: the proxy injecting the reactive contract's address as the first argument is elegant, but the
-destination has to be designed around it from the start.
+Events from two chains arrive in an order you don't control, and the clocks of the chains don't agree. Three cases:
+1. A bot's trade on Unichain can reach our reactive contract before the Base move that caused it. The gap then looks closed, so
+   the contract would send nothing, although the hook still needs the price to charge the bot. The contract now remembers our
+   pool's price from before the last few seconds of trades.
+2. To charge a trade afterwards, the hook must know if a Base price existed when the trade happened. `LogRecord` has no
+   timestamp, so we calculate it from Base's fixed 200 ms blocks. Then we found that Unichain's blocks appear more than a
+   second after the time they carry, and had to allow for it.
+3. Callbacks are separate transactions that can land out of order, so the hook keeps only newer prices.
 
 ## Description (DoraHacks page)
 
-**A real example.** On 1 December 2026 at 22:37 UTC, the ETH price moved on Base. The same pair on Unichain still offered
-the old price. About 1.4 seconds later one trade took $9.84 from the people who funded that pool
-(Unichain mainnet, `0x8bd03e25718546f56bb06c0402035b76841de687b55b632250784d21442a5b96`). The pool charged it the usual
-0.05%. Researchers call this loss-versus-rebalancing (Milionis et al., 2022, arXiv 2208.06046). In many of the largest
-Uniswap pools it is bigger than the fees LPs earn (Fritsch and Canidio, 2024, arXiv 2404.05803).
+**A real example.** On 1 December 2026 at 22:37 UTC, the ETH price moved on Base. The same pair on Unichain still offered the
+old price. About 1.4 seconds later one trade took $9.84 from the people who funded that pool (Unichain mainnet,
+`0x8bd03e25718546f56bb06c0402035b76841de687b55b632250784d21442a5b96`). Researchers call this loss-versus-rebalancing (Milionis
+et al., 2022, arXiv 2208.06046). In many of the largest Uniswap pools it is bigger than the fees LPs earn (Fritsch and Canidio,
+2024, arXiv 2404.05803).
 
-**What FeeReflex does.** It warns the Unichain pool, which then charges those trades more. There is no server or bot of
-ours in between. No real users yet: we have live testnet loops and a replay of real trades.
+**The problem with warnings.** A cross-chain warning takes about 2 seconds. The median losing trade in the pool we studied came
+0.4 seconds after the Base move. Our first version only warned the pool, and in a replay of real trades it recovered about 2% of
+the loss. We published that and changed the design.
 
-**How it works.** A reactive contract on Lasna watches a Uniswap v4 lead pool on Base Sepolia and
-our pool on Unichain Sepolia. When the lead price moves, it calls back into a Uniswap v4 hook on
-Unichain. The hook prices every swap by direction: a trade moving our price toward the true price
-(an arbitrage) pays `base + 60% × (gap − base)`; a trade in the other direction pays the normal fee.
-Arbitrage still closes the gap down to the normal fee band, so prices stay accurate; the
-arbitrageur just hands LPs most of the gap. References expire after 60 s, so the pool fails safe.
+**What FeeReflex does now.** Each swap leaves 0.10% in the hook for 6 seconds. A reactive contract on Lasna watches the Base pool
+and sends its price to the hook. A swap that used an older price pays the fee it skipped out of that 0.10%, and the LPs get it.
+The rest is refunded. Swaps that come after the warning pay the higher fee at once. There is no server or bot of ours in between,
+and nobody can change the settings.
 
-**It works on testnet.** 14 of 14 warnings arrived, with a median of 2 s by chain time. When our bot traded after the
-warning and allowed for the fee, it took about 75% less than from an identical plain pool. All 70 recorded transactions
-were fetched again and match, and the savings were rebuilt from 100 raw swap events.
+**It works live.** Our bot signed its trades in advance and traded before the warning in 25 of 25 loops. The hook took its whole
+held share every time, and the bot kept 25% (median) of what it made on a plain pool. 30 of 31 ordinary traders got everything
+back. The other one had swapped less than a second before the move.
 
-**It is too slow for the real pools we tested.** We replayed every swap of one week (26 November to 2 December 2026) in
-two ETH/USDC pools on Unichain. We committed the method and the wording of each possible claim before computing results.
-- 0.05% pool, $14.3 million volume: the median losing trade came 0.4 s after the Base move. Only 2.2% of that loss (95%
-  interval 1.1% to 3.8%) arrived later than 2 s.
-- 0.30% pool, $13,802 volume: median 0.6 s, and 15.4% (8.3% to 25.2%) arrived later than 2 s.
+**It works on real trades, in a replay.** We committed the rules and the wording of each claim before downloading the week. In the
+0.05% ETH/USDC pool on Unichain ($12.74 million volume) it recovers 75.9% of the loss from Base moves (95% interval 72.5% to
+78.6%), and 69.2% (67.5% to 70.6%) after we corrected Unichain's clock. 99.5% of the trades that took nothing from LPs got
+everything back.
 
-**What each fraction of a second is worth.** In the 0.05% pool, the same fee rule would recover 81% of the loss from Base
-moves with no delay, 58% at 0.2 s, 39% at 0.4 s, 4% at 1 s and 2% at our 2 s. We chose this breakdown after seeing the
-main result. It shows the fee rule isn't the weak part, and it gives a speed to aim for.
+**Why Omni.** The price has to arrive before the 6 seconds are over. At 8 seconds the design recovers almost nothing. Our slowest
+loop took 3.9 s.
 
-**How it compares.** Lagless, Tremor, Parallax and Hikae also protect LPs in this track. Hikae can even charge a bot that
-trades before the update, which we can't. In their repositories we found no test on real market trades. That test is what
-we add.
+**Integration.** The reactive contract decides. It keeps both prices, sends only moves that matter, corrects a price that moved
+back, and handles a bot's trade that it sees before the Base move. The hook checks Reactive's proxy and the injected sender. LPs
+are paid only inside Reactive's callback, so a bot can't add liquidity and collect its own late fee in one transaction.
 
-**Why Omni.** The fee only matters if it lands first. Blocks of about 1 second make a 2 s loop possible. The old network's
-blocks took about 7 seconds.
+**How it compares.** Lagless, Tremor, Parallax and Hikae also protect LPs in this track. The idea of holding back part of a swap is
+Hikae's, which holds 1%. We sized ours on real trades, and it is ten times smaller. In their repositories we found no test on real
+trades.
 
-**Integration.** The reactive contract decides: it mirrors both prices (with token-order
-correction), de-duplicates Base's 5 blocks/s, refreshes before expiry, corrects drift when the lead
-price moves back, and pushes before its own pool's price is known. The hook only enforces, per swap,
-with the live price, after authenticating both the proxy and the injected sender.
+**Craft.** 130 contract tests against a real PoolManager. We broke 69 safety guards one at a time: the tests caught 64 at first, and all 69 after we added 5 tests. Also 29 analysis tests, verified source, a threat model,
+eight lessons in docs/learn, and a demo page that needs no wallet.
 
-**Craft.** 60 contract tests (fuzz, gas, and an economic test against a real PoolManager). We broke 36 safety guards one at
-a time: the tests caught 26 at first, and all 36 after we added 8 tests. Also 20 analysis tests, verified source, a one-command deploy, a threat model, eight lessons in docs/learn, and a demo page that needs no wallet.
+**For the Reactive team.** Four feature requests from problems we hit, in docs/REACTIVE.md.
 
-**For the Reactive team.** Four feature requests from problems we hit, in docs/REACTIVE.md: a minimum interval on
-subscriptions, the origin timestamp in `LogRecord`, one ID that links the whole loop, and an official local relay.
-
-**Honest limits.** Testnet only, not audited. A bot faster than the loop pays the base fee, and on the real pools we
-tested most are. We haven't found a market where 2 s is enough.
-Every swap on the guarded pool triggers a paid `react()` on Lasna (≈ 0.0106 lREACT each), so swap
-spam could drain the reactive contract's REACT; the pool then falls back to a normal 0.30% pool
-(finding F1, fix described for a redeploy).
-A first 24-loop benchmark is kept as superseded: its clean-up step hit stale RPC reads, which
-inflated savings; we found it, fixed it and re-ran. Details in docs/RESULTS.md and docs/SECURITY.md.
+**Honest limits.** Testnet only, not audited, no real users. A 0.10% hold can't recover much of a 2% move. Every trader gets
+0.10% of their swap about 6 seconds later. Warnings cost money, and the pool we studied is too small to pay for them yet. Real bots
+would adapt. Swap spam could drain the reactive contract's REACT; holds are then refunded and the pool is a normal 0.30% pool.
 
 ## Tags
 
