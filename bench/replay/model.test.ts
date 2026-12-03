@@ -52,7 +52,7 @@ test("measures the delay and the loss of a stale-price trade", () => {
 test("a trade away from the Base price is not stale-price trading", () => {
   const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(13_000, 2995, -1, -2998)], PRIMARY, 2000, 0);
   assert.equal(r.trades.filter((x) => x.stale).length, 0);
-  assert.equal(r.trades[1].extraFee, 0);
+  assert.equal(r.trades.at(-1)!.extraFee, 0);
 });
 
 test("a gap opened by a Unichain trade is labelled as such", () => {
@@ -65,14 +65,14 @@ test("a gap opened by a Unichain trade is labelled as such", () => {
 
 test("an unprofitable trade counts as zero loss, not as a gain", () => {
   const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(13_000, 3029, 1, 3040)], PRIMARY, 2000, 0);
-  assert.equal(r.trades[1].stale, true);
-  assert.equal(r.trades[1].loss, 0);
-  assert.equal(r.trades[1].saving, 0);
+  assert.equal(r.trades.at(-1)!.stale, true);
+  assert.equal(r.trades.at(-1)!.loss, 0);
+  assert.equal(r.trades.at(-1)!.saving, 0);
 });
 
 test("FeeReflex charges a trade after the reference lands and not before", () => {
   const leads = [lead(0, 3000), lead(10_000, 3030)];
-  const at = (t: number) => replay(leads, [trade(1000, 3000, 0.001, 3), trade(t, 3029, 1, 3010)], PRIMARY, 2000, 0).trades[1];
+  const at = (t: number) => replay(leads, [trade(1000, 3000, 0.001, 3), trade(t, 3029, 1, 3010)], PRIMARY, 2000, 0).trades.at(-1)!;
   assert.equal(at(11_000).saving, 0); // 1 s after the move: the callback hasn't landed
   // 3 s after: gap just under or at 100 bps, so the extra fee is about 60% of 95 bps on $3,010
   near(at(13_000).saving, 3010 * 0.0057, 0.25);
@@ -80,13 +80,13 @@ test("FeeReflex charges a trade after the reference lands and not before", () =>
 
 test("the saving is limited to the trader's profit", () => {
   const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(13_000, 3029, 1, 3028)], PRIMARY, 2000, 0);
-  near(r.trades[1].loss, 2, 0.01);
-  assert.equal(r.trades[1].saving, r.trades[1].loss);
+  near(r.trades.at(-1)!.loss, 2, 0.01);
+  assert.equal(r.trades.at(-1)!.saving, r.trades.at(-1)!.loss);
 });
 
 test("a reference expires after its lifetime", () => {
   const r = replay([lead(0, 3000), lead(10_000, 3030)], [trade(1000, 3000, 0.001, 3), trade(80_000, 3029, 1, 3010)], PRIMARY, 2000, 0);
-  assert.equal(r.trades[1].extraFee, 0);
+  assert.equal(r.trades.at(-1)!.extraFee, 0);
 });
 
 test("a burst of Base swaps at one price sends one reference", () => {
