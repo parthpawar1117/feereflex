@@ -8,12 +8,14 @@
 //   5. When the 6 s are over, the held shares are settled: the bot pays, the ordinary trader is refunded.
 //   6. Both pools are moved to the Base price, so the next loop starts from a closed gap.
 //
-//   node run-hold.ts --loops 12 --shock-bps 60        (from bench/; needs PRIVATE_KEY in .env)
+//   node run-hold.ts --loops 12 --shock-bps 60 --bot prepared        (from bench/; needs PRIVATE_KEY in .env)
+// --bot prepared: signs its trades in advance and sends them the moment it sees the Base move. Real bots do this.
+// --bot ordinary: works out its trades after it sees the move, which takes about a second longer.
 // Saves after every loop, and keeps loops that went wrong.
 import { execSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseEventLogs, type Hex } from "viem";
+import { encodeFunctionData, parseEventLogs, type Hex } from "viem";
 import { loadDotEnv, loadDeployments, makeClients, parseArgs, receipt, ROOT, rpcsFromEnv, sleep, STATE_VIEW, type PoolInfo } from "./lib/env.ts";
 import { holdHookAbi } from "./lib/hold-abi.ts";
 import { poolManagerAbi, poolSwapTestAbi, reactiveAbi, stateViewAbi } from "./lib/abi.ts";
@@ -28,6 +30,8 @@ const { pub, wallet, account } = makeClients(rpcsFromEnv(a), pk);
 if (!wallet || !account) throw new Error("wallet unavailable");
 const loops = Number(a.loops ?? 12);
 const shockBps = Number(a["shock-bps"] ?? 60);
+const bot = a.bot ?? "prepared";
+if (bot !== "prepared" && bot !== "ordinary") throw new Error("--bot prepared|ordinary");
 const G = D.guarded.guardedPool;
 const C = D.guarded.controlPool;
 const hook = D.guarded.hook;
@@ -39,6 +43,14 @@ const nonce = {
   uni: await pub.uni.getTransactionCount({ address: account.address, blockTag: "pending" }),
 };
 let seen = 0n; // newest Unichain block with one of our transactions, so a slow RPC node can't show older state
+
+/** Public nodes are load balanced, and some are a few blocks behind. Ask again until one can answer. */
+async function again<T>(read: () => Promise<T>): Promise<T> {
+  for (let i = 0; ; i++) {
+    try { return await read(); } catch (e) { if (i >= 60) throw e; }
+    await sleep(250);
+  }
+}
 
 async function price(chain: "base" | "uni", id: Hex): Promise<bigint> {
   for (let i = 0; ; i++) {
@@ -53,10 +65,23 @@ async function price(chain: "base" | "uni", id: Hex): Promise<bigint> {
   }
 }
 
+const swapArgs = (pool: PoolInfo, zeroForOne: boolean, amount: bigint, limit: bigint) =>
+  [pool.key, { zeroForOne, amountSpecified: amount, sqrtPriceLimitX96: limit }, { takeClaims: false, settleUsingBurn: false }, pool === G ? traderData : "0x"] as const;
+
+/** Sign a Unichain swap now, to send it later without any other request. */
+async function presign(pool: PoolInfo, zeroForOne: boolean, limit: bigint): Promise<Hex> {
+  const fees = await again(() => pub.uni.estimateFeesPerGas());
+  return account!.signTransaction({
+    chainId: 1301, type: "eip1559", to: D.guarded.swapTest, gas: 900_000n, nonce: nonce.uni++,
+    maxFeePerGas: fees.maxFeePerGas * 3n, maxPriorityFeePerGas: fees.maxPriorityFeePerGas,
+    data: encodeFunctionData({ abi: poolSwapTestAbi, functionName: "swap", args: swapArgs(pool, zeroForOne, -(10n ** 30n), limit) }),
+  });
+}
+
 const swap = (chain: "base" | "uni", pool: PoolInfo, zeroForOne: boolean, amount: bigint, limit: bigint) =>
   wallet[chain].writeContract({
     address: chain === "base" ? D.lead.swapTest : D.guarded.swapTest, abi: poolSwapTestAbi, functionName: "swap",
-    args: [pool.key, { zeroForOne, amountSpecified: amount, sqrtPriceLimitX96: limit }, { takeClaims: false, settleUsingBurn: false }, pool === G ? traderData : "0x"],
+    args: swapArgs(pool, zeroForOne, amount, limit),
     nonce: nonce[chain]++, gas: 900_000n, // fixed, so that timed transactions skip a round-trip
   });
 
@@ -77,11 +102,11 @@ const holdOf = (r: any) => {
   if (!e) throw new Error("no hold was opened");
   return { holdId: e.args.holdId, amount: e.args.amount, is0: e.args.currency.toLowerCase() === G.key.currency0.toLowerCase() };
 };
-const time = async (chain: "base" | "uni" | "lasna", blockNumber: bigint) => Number((await pub[chain].getBlock({ blockNumber })).timestamp);
+const time = async (chain: "base" | "uni" | "lasna", blockNumber: bigint) => Number((await again(() => pub[chain].getBlock({ blockNumber }))).timestamp);
 const LIMITS = { down: 4295128740n, up: 1461446703485210103287273052203988822378723970341n };
 
 async function untilUniTime(t: number) {
-  while (Number((await pub.uni.getBlock({ blockTag: "latest" })).timestamp) < t) await sleep(300);
+  while (Number((await again(() => pub.uni.getBlock({ blockTag: "latest" }))).timestamp) < t) await sleep(300);
 }
 
 async function waitWarning(fromBlock: bigint, originBlock: bigint, timeoutMs: number) {
@@ -90,7 +115,7 @@ async function waitWarning(fromBlock: bigint, originBlock: bigint, timeoutMs: nu
     try {
       const logs = await pub.uni.getContractEvents({ address: hook, abi: holdHookAbi, eventName: "ReferenceSet", args: { id: G.id }, fromBlock });
       const hit = logs.find((l) => l.args.originBlock! >= originBlock);
-      if (hit) return { tx: hit.transactionHash, block: hit.blockNumber, setAt: Number(hit.args.setAt), originBlock: hit.args.originBlock!.toString(), seenAtMs: Date.now() };
+      if (hit) return { tx: hit.transactionHash, block: hit.blockNumber, index: hit.transactionIndex, setAt: Number(hit.args.setAt), originBlock: hit.args.originBlock!.toString(), seenAtMs: Date.now() };
     } catch { /* the node was behind or busy: ask again */ }
     await sleep(150);
   }
@@ -112,7 +137,7 @@ async function settlement(holdId: bigint, fromBlock: bigint) {
 const out = resolve(ROOT, a.out ?? `results/late-settlement/live-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
 const meta = {
   startedAt: new Date().toISOString(), commit: execSync("git rev-parse --short HEAD", { cwd: ROOT }).toString().trim(),
-  params: { loops, shockBps }, contracts: { hook, reactive: D.reactive.reactive, leadPool: D.lead.pool.id, guardedPool: G.id, controlPool: C.id },
+  params: { loops, shockBps, bot }, contracts: { hook, reactive: D.reactive.reactive, leadPool: D.lead.pool.id, guardedPool: G.id, controlPool: C.id },
   note: "The bot trades as soon as it sees the Base move. Amounts are in wei. Profit is valued at the Base price, in token1 of the Unichain pools.",
 };
 const runs: any[] = [];
@@ -123,8 +148,8 @@ for (let i = 0; i < loops; i++) {
   const run: any = { i };
   runs.push(run);
   try {
-    const startBlock = await pub.uni.getBlockNumber({ cacheTime: 0 });
-    const lasnaStart = await pub.lasna.getBlockNumber({ cacheTime: 0 });
+    const startBlock = await again(() => pub.uni.getBlockNumber({ cacheTime: 0 }));
+    const lasnaStart = await again(() => pub.lasna.getBlockNumber({ cacheTime: 0 }));
 
     // 1. An ordinary trader sells 0.05 tETH, then next time buys.
     const userSells = i % 2 === 0;
@@ -141,35 +166,50 @@ for (let i = 0; i < loops; i++) {
     // 2. The price moves on Base. Alternate, so it stays near the start.
     const before = await price("base", D.lead.pool.id);
     const target = movePriceBps(before, (i % 2 === 0 ? 1 : -1) * shockBps);
-    const shockR = await mined("base", await swap("base", D.lead.pool, target < before, -(10n ** 30n), target));
+    const planBot = async (ref: bigint) => {
+      const [curG, curC] = await Promise.all([price("uni", G.id), price("uni", C.id)]);
+      const quote = await again(() => pub.uni.readContract({ address: hook, abi: holdHookAbi, functionName: "quoteFee", args: [G.id, ref < curG] }));
+      // It expects to lose the whole held share (0.10%) on our pool, so it stops earlier there.
+      const [g, c] = [arbPlan(ref, curG, Number(quote[0]) + 1000), arbPlan(ref, curC, 3000)];
+      if (!g.profitable || !c.profitable) throw new Error("the move was too small for the bot");
+      return { curG, g, c };
+    };
+    const toRef = (p: bigint) => (D.reactive!.leadInverted ? invertSqrt(p) : p);
+    let plan = bot === "prepared" ? await planBot(toRef(target)) : null;
+    const signed = plan && [await presign(G, plan.g.zeroForOne, plan.g.limit), await presign(C, plan.c.zeroForOne, plan.c.limit)];
+    const shockR = await receipt(pub.base, await swap("base", D.lead.pool, target < before, -(10n ** 30n), target), 50);
     const sawMoveAtMs = Date.now();
-    const leadAfter = swapOf(shockR, D.lead.pool.id).sqrtP;
-    const ref = D.reactive.leadInverted ? invertSqrt(leadAfter) : leadAfter;
 
-    // 3. The bot trades both pools at once. It expects to lose the whole held share (0.10%), so it stops earlier.
-    const [curG, curC] = await Promise.all([price("uni", G.id), price("uni", C.id)]);
-    const quote = await pub.uni.readContract({ address: hook, abi: holdHookAbi, functionName: "quoteFee", args: [G.id, ref < curG] });
-    const planG = arbPlan(ref, curG, Number(quote[0]) + 1000);
-    const planC = arbPlan(ref, curC, 3000);
-    if (!planG.profitable || !planC.profitable) throw new Error("the move was too small for the bot");
-    const hashG = await swap("uni", G, planG.zeroForOne, -(10n ** 30n), planG.limit);
-    const hashC = await swap("uni", C, planC.zeroForOne, -(10n ** 30n), planC.limit);
+    // 3. The bot trades both pools at once.
+    let hashG: Hex, hashC: Hex;
+    if (signed) [hashG, hashC] = await Promise.all(signed.map((serializedTransaction) => pub.uni.sendRawTransaction({ serializedTransaction })));
+    const sentAtMs = Date.now();
+    if (shockR.status !== "success") throw new Error("the Base move reverted");
+    const leadAfter = swapOf(shockR, D.lead.pool.id).sqrtP;
+    const ref = toRef(leadAfter);
+    if (!plan) {
+      plan = await planBot(ref);
+      hashG = await swap("uni", G, plan.g.zeroForOne, -(10n ** 30n), plan.g.limit);
+      hashC = await swap("uni", C, plan.c.zeroForOne, -(10n ** 30n), plan.c.limit);
+    }
+    const curG = plan.curG;
     const warningP = waitWarning(startBlock, shockR.blockNumber, 45_000);
-    const [botG, botC] = [await mined("uni", hashG), await mined("uni", hashC)];
+    const [botG, botC] = [await mined("uni", hashG!), await mined("uni", hashC!)];
     const [sG, sC, hold, botAt, madeAtMs] = [swapOf(botG, G.id), swapOf(botC, C.id), holdOf(botG), await time("uni", botG.blockNumber),
-      await pub.uni.readContract({ address: hook, abi: holdHookAbi, functionName: "leadTimeMs", args: [shockR.blockNumber] })];
+      await again(() => pub.uni.readContract({ address: hook, abi: holdHookAbi, functionName: "leadTimeMs", args: [shockR.blockNumber] }))];
     run.move = { tx: shockR.transactionHash, block: shockR.blockNumber, madeAtMs: Number(madeAtMs), bps: gapBps(leadAfter, before), gapToOurPoolBps: gapBps(ref, curG) };
 
     // 4. The warning.
     const warning = await warningP;
     run.warning = warning && {
-      tx: warning.tx, block: warning.block, setAt: warning.setAt, originBlock: warning.originBlock,
+      tx: warning.tx, block: warning.block, index: warning.index, setAt: warning.setAt, originBlock: warning.originBlock,
       loopSeconds: Math.round(warning.setAt * 10 - Number(madeAtMs) / 100) / 10, loopWallMs: warning.seenAtMs - sawMoveAtMs,
     };
-    const order = (x: any) => Number(x.blockNumber ?? x.block);
     run.bot = {
-      tx: botG.transactionHash, block: botG.blockNumber, at: botAt, feePaid: sG.fee, held: hold.amount, holdId: hold.holdId,
-      gasUsed: botG.gasUsed, tradedBeforeWarning: warning ? order(botG) < order(warning) : null,
+      kind: bot, answeredInMs: signed ? sentAtMs - sawMoveAtMs : null, tx: botG.transactionHash, block: botG.blockNumber, at: botAt, feePaid: sG.fee, held: hold.amount, holdId: hold.holdId,
+      gasUsed: botG.gasUsed, index: botG.transactionIndex,
+      // In the same block, the position decides.
+      tradedBeforeWarning: warning ? botG.blockNumber < warning.block || (botG.blockNumber === warning.block && botG.transactionIndex < warning.index) : null,
     };
     try {
       const pushed = await pub.lasna.getContractEvents({ address: D.reactive.reactive, abi: reactiveAbi, eventName: "ReferencePushed", fromBlock: lasnaStart });
