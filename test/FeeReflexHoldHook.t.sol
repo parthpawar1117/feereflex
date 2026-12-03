@@ -310,7 +310,9 @@ contract FeeReflexHoldHookTest is Test, Deployers {
         uint256 a = buyAt(T);
         swapAt(T, false, -1e18, abi.encode(address(0x8888)));
         address token = Currency.unwrap(currency0);
-        vm.mockCallRevert(token, abi.encodeWithSelector(MockERC20.transfer.selector, TRADER), "blocked");
+        vm.mockCallRevert(
+            token, abi.encodeWithSelector(bytes4(keccak256("transfer(address,uint256)")), TRADER), "blocked"
+        );
         assertEq(settleAt(T + 7), 2);
         assertEq(manager.balanceOf(TRADER, currency0.toId()), a); // kept for them as a claim in the PoolManager
         assertGt(currency0.balanceOf(address(0x8888)), 0);
@@ -421,7 +423,8 @@ contract FeeReflexHoldHookTest is Test, Deployers {
     function test_pool_mustUseDynamicFeesAndErc20s() public {
         vm.expectRevert();
         manager.initialize(PoolKey(currency0, currency1, 3000, 60, IHooks(FLAGS)), SQRT_PRICE_1_1);
-        PoolKey memory native = PoolKey(Currency.wrap(address(0)), currency1, LPFeeLibrary.DYNAMIC_FEE_FLAG, 60, IHooks(FLAGS));
+        PoolKey memory native =
+            PoolKey(Currency.wrap(address(0)), currency1, LPFeeLibrary.DYNAMIC_FEE_FLAG, 60, IHooks(FLAGS));
         vm.expectRevert(
             abi.encodeWithSelector(
                 CustomRevert.WrappedError.selector,
@@ -517,17 +520,17 @@ contract FeeReflexHoldHookTest is Test, Deployers {
         assertEq(FLAGS.balance, 0);
     }
 
-    receive() external payable {}
-
     // ------------------------------------------------------------------ gas
     /// The reactive contract gives each callback 500,000 gas. The worst case must fit: save the price, settle the
-    /// most holds a callback settles, and pay LPs in both tokens.
+    /// most holds a callback settles, and pay LPs.
     function test_gas_worstCallbackFitsTheLimit() public {
         chargeABot();
         swapAt(T + 8, true, -3e18, abi.encode(TRADER));
         warn(sqrtOf(0.98e18), (T + 8) * 1000, T + 9);
         settleAt(T + 15);
-        for (uint160 i; i < 4; i++) swapAt(T + 16, i % 2 == 0, -1e18, abi.encode(address(0x9000 + i)));
+        for (uint160 i; i < 4; i++) {
+            swapAt(T + 16, i % 2 == 0, -1e18, abi.encode(address(0x9000 + i)));
+        }
         vm.warp(T + 30);
         vm.prank(PROXY);
         uint256 g = gasleft();
