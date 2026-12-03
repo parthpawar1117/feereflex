@@ -28,3 +28,6 @@ deployments/dry-run/
 
 # Foundry internal lock files (not deployment records)
 *.recovery.lock
+
+# Raw downloads of the mainnet replay (fetch.ts recreates them)
+bench/replay/data/
