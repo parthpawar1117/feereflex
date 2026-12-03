@@ -17,9 +17,11 @@ export const PRIMARY: Settings = { ...COMMON, triggerGapBps: 5n, minGapBps: 2n, 
 /** Thresholds exactly as deployed for our 30 bps testnet pool. */
 export const SECONDARY: Settings = { ...COMMON, triggerGapBps: 30n, minGapBps: 10n, resendDeltaBps: 10n };
 
+/** The testnet deployment, unchanged, for a pool that also charges 30 bps (docs/EVALUATION-PLAN-2.md). */
+export const DEPLOYED: Settings = { ...SECONDARY, baseFee: 3000n };
+
 const ONE = 10n ** 18n;
 const MAX_RATIO = 100n * ONE;
-const POOL_FEE = 0.0005; // the real pool's fee, 5 bps
 
 /** Mirrors FeeMath.gapBps. */
 export function gapBps(a: bigint, b: bigint): bigint {
@@ -97,6 +99,7 @@ type Open = { t: number; cause: "lead" | "guarded" } | null;
  */
 export function replay(lead: Lead[], guarded: Guarded[], s: Settings, latencyMs: number, windowStart: number) {
   const reactive = new Reactive(s);
+  const poolFee = Number(s.baseFee) / 1e6; // the real pool charges the base fee
   const inFlight: { at: number; p: bigint }[] = []; // in order, because the latency is constant
   let next = 0;
   let ref: { p: bigint; setAt: number } | null = null;
@@ -114,8 +117,8 @@ export function replay(lead: Lead[], guarded: Guarded[], s: Settings, latencyMs:
   const updateGap = (t: number, cause: "lead" | "guarded") => {
     if (!reactive.lead || !reactive.guarded) return;
     const gap = (Number(reactive.lead) / Number(reactive.guarded)) ** 2 - 1;
-    up = gap > POOL_FEE ? (up ?? { t, cause }) : null;
-    down = gap < -POOL_FEE ? (down ?? { t, cause }) : null;
+    up = gap > poolFee ? (up ?? { t, cause }) : null;
+    down = gap < -poolFee ? (down ?? { t, cause }) : null;
   };
 
   let i = 0;
