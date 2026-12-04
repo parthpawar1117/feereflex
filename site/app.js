@@ -78,7 +78,7 @@ function showRace(now) {
     });
     for (const s of $("rail").querySelectorAll("span")) s.classList.toggle("on", Number(s.dataset.s) <= now);
   }
-  const [held, done] = $("rail").querySelectorAll("i");
+  const [held, done] = $("rail").children;
   const from = railAt(run, run.botS);
   done.style.transform = `scaleX(${clamp(railAt(run, now))})`;
   held.style.transform = `translateX(${100 * from}%) scaleX(${clamp(railAt(run, Math.min(now, run.endS)) - from)})`;
@@ -96,12 +96,14 @@ const LABELS = [
 ];
 function showLabels(t, visible) {
   for (const [el, when, at, side] of LABELS) {
-    const on = visible && scene && when(t);
-    el.style.opacity = on ? 1 : 0;
+    const on = Boolean(visible && scene && when(t));
+    if (on !== el.shown) el.style.opacity = on ? 1 : 0;
+    el.shown = on;
     if (!on) continue;
+    el.w ||= el.offsetWidth;
     const [x, y] = scene.project(at(t));
-    const left = side === "left" ? x - el.offsetWidth - 16 : x + 16;
-    el.style.transform = `translate(${clamp(left, 8, innerWidth - el.offsetWidth - 28)}px, ${y - 38}px)`;
+    const left = side === "left" ? x - el.w - 16 : x + 16;
+    el.style.transform = `translate(${clamp(left, 8, innerWidth - el.w - 28)}px, ${y - 38}px)`;
   }
 }
 
@@ -254,7 +256,26 @@ const lanesSeen = new IntersectionObserver(([e]) => {
 lanesSeen.observe(lanes);
 
 // ---------- every frame ----------
-const views = [...document.querySelectorAll("[data-view]")];
+// Positions are measured once and after every change of size, so scrolling never has to wait for the layout.
+const views = [...document.querySelectorAll("[data-view]")].map((el) => ({ el, name: el.dataset.view }));
+const storyBox = { el: story };
+function measure() {
+  for (const box of [...views, storyBox]) {
+    const r = box.el.getBoundingClientRect();
+    box.top = r.top + scrollY;
+    box.height = r.height;
+  }
+  for (const [el] of LABELS) el.w = 0;
+}
+measure();
+new ResizeObserver(measure).observe(document.body);
+addEventListener("resize", measure);
+document.fonts?.ready.then(measure);
+const through = (box, y) => clamp((y - box.top) / (box.height - innerHeight));
+const raceBox = views.find((v) => v.el === race);
+const cliffBox = views.find((v) => v.el === cliff);
+let raceAt = 0; // glides after the scroll position, so the steps of a mouse wheel don't show
+let litShown = -1;
 let last = performance.now();
 function frame(ms) {
   const dt = clamp((ms - last) / 1000, 0, 0.5);
@@ -266,23 +287,22 @@ function frame(ms) {
     scrollToProgress(race, playing);
     if (playing >= 1) stop();
   }
-  const middle = innerHeight * 0.55;
-  const view = views.find((v) => {
-    const r = v.getBoundingClientRect();
-    return r.top <= middle && r.bottom > middle;
-  })?.dataset.view ?? "hero";
+  const y = scrollY;
+  const middle = y + innerHeight * 0.55;
+  const view = views.find((v) => v.top <= middle && v.top + v.height > middle)?.name ?? "hero";
+  const goal = playing ?? through(raceBox, y);
+  raceAt = playing != null || still.matches || Math.abs(goal - raceAt) < 0.0002 ? goal : raceAt + (goal - raceAt) * (1 - Math.exp(-dt * 14));
   const inRace = view === "race";
   // Outside the race the ring replays the run on its own.
-  const now = inRace ? timeAt(run, progress(race)) : still.matches ? run.botS + 3.6 : ((ms / 1000) % 11.5) - 1.6;
+  const now = inRace ? timeAt(run, raceAt) : still.matches ? run.botS + 3.6 : ((ms / 1000) % 11.5) - 1.6;
   if (inRace) showRace(now);
   showLabels(now, inRace);
-  if (view === "cliff") showCliff(progress(cliff));
+  if (view === "cliff") showCliff(through(cliffBox, y));
   if (!still.matches) {
-    const r = story.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) {
-      const lit = clamp((innerHeight * 0.86 - r.top) / (r.height + innerHeight * 0.22)) * words.length;
-      words.forEach((w, i) => w.classList.toggle("lit", i < lit));
-    }
+    const top = storyBox.top - y;
+    const lit = Math.ceil(clamp((innerHeight * 0.86 - top) / (storyBox.height + innerHeight * 0.22)) * words.length);
+    if (lit !== litShown) words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+    litShown = lit;
   }
   if (raceStart != null) {
     const gone = ms - raceStart;

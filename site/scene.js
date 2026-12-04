@@ -106,9 +106,17 @@ window.Scene = (() => {
       c += uGlow * (vec3(.50, .60, .68)*beam*.42 + vec3(.02, .16, .30)*under*.75 + vec3(.62, .23, .06)*over*.30);
       c += halo * mix(vec3(.07, .12, .17), vec3(.34, .11, .03), uHeat);
       c *= 1. - .35 * dot(v*.75, v*.75);
-      c += (h(gl_FragCoord.xy + fract(uTime)*61.) - .5) * .035;
       gl_FragColor = vec4(c, 1.);
     }`);
+  // The glow is soft, so it is drawn at a quarter of the width and height and then stretched. The grain stays sharp and hides the steps.
+  const stretch = program("attribute vec2 a; varying vec2 v; void main(){ v = a*.5 + .5; gl_Position = vec4(a, 0., 1.); }", `
+    precision highp float;
+    varying vec2 v; uniform sampler2D uGlowMap; uniform float uTime;
+    float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    void main(){ gl_FragColor = vec4(texture2D(uGlowMap, v).rgb + (h(gl_FragCoord.xy + fract(uTime)*61.) - .5) * .035, 1.); }`);
+  const glow = { map: gl.createTexture(), target: gl.createFramebuffer(), w: 0, h: 0 };
+  gl.bindTexture(gl.TEXTURE_2D, glow.map);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 
   const dots = program(`
     precision highp float;
@@ -197,6 +205,7 @@ window.Scene = (() => {
       if (depth < .3) gl_Position = vec4(9.);
       gl_PointSize = clamp(size * uPx * ${DIST}.0 / depth, 1.2, 60.);
       vColor = col * uReveal * smoothstep(.3, 1.2, depth);
+      if (max(vColor.r, vColor.b) < .006) { gl_Position = vec4(9.); gl_PointSize = 1.; } // don't draw what nobody can see
     }`, `
     precision mediump float;
     varying vec3 vColor;
@@ -213,7 +222,9 @@ window.Scene = (() => {
       gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
     };
   };
-  const quad = buffer(back, "a", new Float32Array([-1, -1, 3, -1, -1, 3]), 2);
+  const triangle = new Float32Array([-1, -1, 3, -1, -1, 3]);
+  const quad = buffer(back, "a", triangle, 2);
+  const stretchQuad = buffer(stretch, "a", triangle, 2);
   const wordBuffer = buffer(dots, "aWord", word, 3);
   const attributes = [buffer(dots, "aRing", ring, 3), buffer(dots, "aCliff", cliff, 3), wordBuffer, buffer(dots, "aInfo", info, 4)];
   document.fonts?.load("800 40px Archivo").then(() => {
@@ -247,8 +258,8 @@ window.Scene = (() => {
   // The pointer pushes the points of the name away. Measured from the middle of the page, in CSS pixels.
   const push = { x: 0, y: 0, tx: 0, ty: 0, on: false, now: 0 };
   const pushAt = (e) => {
-    push.tx = e.clientX - canvas.clientWidth / 2;
-    push.ty = canvas.clientHeight / 2 - e.clientY;
+    push.tx = e.clientX - page.w / 2;
+    push.ty = page.h / 2 - e.clientY;
     if (!push.on && push.now < 0.05) [push.x, push.y] = [push.tx, push.ty];
     push.on = true;
   };
@@ -266,25 +277,37 @@ window.Scene = (() => {
 
   // At most 1.5 million pixels, so a weak graphics chip keeps up.
   let quality = Math.min(devicePixelRatio || 1, 1.6, Math.sqrt(1.5e6 / (innerWidth * innerHeight)));
+  const page = { w: 0, h: 0 }; // the size in CSS pixels, so no frame has to measure the layout
   const resize = () => {
     canvas.width = Math.round(canvas.clientWidth * quality);
     canvas.height = Math.round(canvas.clientHeight * quality);
+    page.w = canvas.clientWidth;
+    page.h = canvas.clientHeight;
+    glow.w = Math.ceil(canvas.width / 4);
+    glow.h = Math.ceil(canvas.height / 4);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, glow.w, glow.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, glow.target);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, glow.map, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   };
   addEventListener("resize", resize);
   resize();
 
-  let slow = 0;
+  let average = 1 / 60;
+  let settled = 0;
   let born = 0;
   function draw(ms, dt, still) {
     born ||= ms;
     // Lower the resolution on computers that can't keep up.
-    if (!still && dt > 0.03 && dt < 0.5) {
-      if (++slow > 45 && quality > 0.75) {
-        quality *= 0.75;
-        slow = 0;
+    if (!still && dt > 0 && dt < 0.2) {
+      average += (dt - average) * 0.012; // about 1.5 s, so a short hiccup changes nothing
+      if (++settled > 90 && average > 0.0195 && quality > 0.6) {
+        quality = Math.max(0.6, quality * 0.85);
+        average = 1 / 60;
+        settled = 0;
         resize();
       }
-    } else slow = Math.max(0, slow - 1);
+    }
     const goal = flat(VIEWS[want]());
     const k = still ? 1 : 1 - Math.exp(-dt * 2.6);
     cam = cam.map((v, i) => v + (goal[i] - v) * k);
@@ -299,9 +322,10 @@ window.Scene = (() => {
     }
     const time = still ? 12 : ms / 1000;
     const aspect = canvas.width / canvas.height;
-    gl.viewport(0, 0, canvas.width, canvas.height);
 
     gl.disable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, glow.target);
+    gl.viewport(0, 0, glow.w, glow.h);
     gl.useProgram(back.p);
     quad();
     gl.uniform1f(back.u("uTime"), time);
@@ -309,6 +333,12 @@ window.Scene = (() => {
     gl.uniform1f(back.u("uHeat"), cam[0] * Math.exp(-(((run.now - run.bot) * 1.6) ** 2)));
     gl.uniform2f(back.u("uAspect"), aspect, 1);
     gl.uniform2f(back.u("uSource"), cam[7], cam[8]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(stretch.p);
+    stretchQuad();
+    gl.uniform1f(stretch.u("uTime"), time);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.enable(gl.BLEND);
@@ -323,7 +353,7 @@ window.Scene = (() => {
     gl.uniform1f(dots.u("uTime"), time);
     gl.uniform1f(dots.u("uAspect"), aspect);
     const reach = Math.min(72, Math.max(20, innerWidth * 0.05));
-    gl.uniform2f(dots.u("uScreen"), canvas.clientWidth, canvas.clientHeight);
+    gl.uniform2f(dots.u("uScreen"), page.w, page.h);
     gl.uniform4f(dots.u("uPush"), push.x, push.y, still ? 0 : reach * push.now, reach * 1.35);
     gl.uniform1f(dots.u("uLoop"), loopNow);
     gl.uniform1f(dots.u("uDense"), wide() ? 1 : 0.5); // the points are closer together on a narrow screen
@@ -343,7 +373,7 @@ window.Scene = (() => {
     const depth = DIST - z2 * cam[6];
     const nx = (x1 * cam[6] * FOCAL) / (canvas.width / canvas.height) / depth + cam[7];
     const ny = (y2 * cam[6] * FOCAL) / depth + cam[8];
-    return [((nx + 1) / 2) * canvas.clientWidth, ((1 - ny) / 2) * canvas.clientHeight];
+    return [((nx + 1) / 2) * page.w, ((1 - ny) / 2) * page.h];
   }
 
   return { draw, project, wide, view: (v) => { want = v; }, run: (r) => { run = r; }, loopTime: (s) => { loop = cliffX(s); } };
