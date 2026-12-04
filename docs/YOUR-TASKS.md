@@ -3,8 +3,8 @@
 **What is left (4 December 2026).** The second version is deployed, verified and tested live. Sections 1 to 4 below are the history
 of the first version.
 
-- [ ] Record the demo video (under 3 minutes) with [DEMO-SCRIPT.md](DEMO-SCRIPT.md).
-- [ ] Paste the video link into `README.md` and `docs/SUBMISSION.md`.
+- [x] Record the demo video (under 3 minutes) with [DEMO-SCRIPT.md](DEMO-SCRIPT.md).
+- [x] Paste the video link into `README.md` and `docs/SUBMISSION.md`.
 - [ ] Submit on DoraHacks with [SUBMISSION.md](SUBMISSION.md) and **Every Second Counts** as the track. The deadline is Sunday
       6 December 2026, 01:30 IST.
 
