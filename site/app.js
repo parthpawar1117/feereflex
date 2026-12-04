@@ -206,7 +206,7 @@ $("works").innerHTML = list([
 $("fails").innerHTML = list([
   ["Large moves get through", "The hold is 0.10%, so a bot that uses a very large price move still keeps most of its profit."],
   ["Every trader waits", "They get 0.10% of each swap back about 6 seconds later, and a swap uses about 100,000 more gas."],
-  ["Warnings cost too much for a small pool", "In the busier pool we studied, the replay sends 3,764 warnings a day to protect $189 a week. That isn't worth it yet."],
+  ["Very small pools can't pay for it", "In the busier pool we studied, a week of warnings would cost about $24 and get back $143. A pool a sixth as deep only breaks even."],
   ["Real bots would adapt", "The replay keeps past trades as they were."],
 ]);
 
