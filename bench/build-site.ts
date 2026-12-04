@@ -9,6 +9,7 @@ const live = read("late-settlement/live-2026-12-03T19-56-46-532Z.json");
 const latency = read("latency/summary.json");
 const speed = read("late-settlement/speed.json").byLoopTime;
 const study = read("late-settlement/summary.json");
+const deployed = (f: string) => JSON.parse(readFileSync(join(root, "deployments/hold", f), "utf8"));
 const HOLD_S = 6;
 
 const loops = live.runs.map((r: any) => {
@@ -25,8 +26,9 @@ const early = all.filter((r: any) => r.bot.tradedBeforeWarning !== false || BigI
 
 const data = {
   holdS: HOLD_S, loops,
+  contracts: { reactive: deployed("reactive.json").reactive, hook: deployed("guarded.json").guardedPool.hooks },
   totals: { loops: all.length, early: early.length, charged: early.filter((r: any) => r.bot.lateFee === r.bot.held).length, refunded: all.filter((r: any) => r.user.refund === r.user.held).length },
-  latency: { samples: latency.samples, sent: latency.loops, delivered: latency.delivered, p50: latency.hookKnows.p50, p95: latency.hookKnows.p95, max: latency.hookKnows.max },
+  latency: { samples: latency.samples, sent: latency.loops, delivered: latency.delivered, p50: latency.hookKnows.p50, p95: latency.hookKnows.p95, min: latency.hookKnows.min, max: latency.hookKnows.max },
   speed: speed.filter((x: any) => x.loopSeconds <= 10),
   pools: Object.entries(study.pools).map(([pool, p]: any) => ({
     pool: `ETH/USDC ${pool}`, volumeUsd: p.volumeUsd, lossUsd: p.lossOpenedOnBaseUsd, without: p.recoveredOpenedOnBase.withoutHold2s,
