@@ -116,7 +116,8 @@ window.Scene = (() => {
     uniform vec4 uShape; // ring, cliff, word, open space
     uniform vec4 uRun;   // now, bot, warning, end (seconds after the Base move)
     uniform float uTime, uAspect, uPx, uScale, uLoop, uReveal, uDense;
-    uniform vec2 uShift, uRot;
+    uniform vec2 uShift, uRot, uScreen; // uScreen: page size in CSS pixels
+    uniform vec4 uPush;  // the pointer: x, y, how far it pushes, how wide
     varying vec3 vColor;
     const vec3 ICE = vec3(.70, .87, 1.), HOT = vec3(1., .34, .10);
     vec3 spot(float turn, float r){ return vec3(sin(turn*6.28318)*r, cos(turn*6.28318)*r, 0.); }
@@ -189,6 +190,10 @@ window.Scene = (() => {
       pos *= uScale;
       float depth = ${DIST}.0 - pos.z;
       gl_Position = vec4(pos.xy * ${FOCAL} / vec2(uAspect, 1.) / depth + uShift, 0., 1.);
+      vec2 away = gl_Position.xy*uScreen*.5 - uPush.xy;     // the name opens up around the pointer
+      float push = exp(-dot(away, away) / (2.*uPush.w*uPush.w)) * m.z * step(.01, uPush.z);
+      gl_Position.xy += normalize(away + .001) * push * uPush.z * (.75 + .5*s) / (uScreen*.5);
+      col = mix(col, HOT*.75*uDense, min(1., push*1.3) * min(1., uPush.z/20.));
       if (depth < .3) gl_Position = vec4(9.);
       gl_PointSize = clamp(size * uPx * ${DIST}.0 / depth, 1.2, 60.);
       vColor = col * uReveal * smoothstep(.3, 1.2, depth);
@@ -239,6 +244,21 @@ window.Scene = (() => {
     mouse.tx = e.clientX / innerWidth - 0.5;
     mouse.ty = e.clientY / innerHeight - 0.5;
   }, { passive: true });
+  // The pointer pushes the points of the name away. Measured from the middle of the page, in CSS pixels.
+  const push = { x: 0, y: 0, tx: 0, ty: 0, on: false, now: 0 };
+  const pushAt = (e) => {
+    push.tx = e.clientX - canvas.clientWidth / 2;
+    push.ty = canvas.clientHeight / 2 - e.clientY;
+    if (!push.on && push.now < 0.05) [push.x, push.y] = [push.tx, push.ty];
+    push.on = true;
+  };
+  const pushEnd = () => { push.on = false; };
+  addEventListener("pointermove", pushAt, { passive: true });
+  addEventListener("pointerdown", pushAt, { passive: true });
+  addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") pushEnd(); }, { passive: true });
+  addEventListener("pointercancel", pushEnd, { passive: true });
+  document.documentElement.addEventListener("pointerleave", pushEnd);
+  addEventListener("blur", pushEnd);
   const tilt = () => {
     const k = 1 - cam[2] * 0.6;
     return [cam[4] + mouse.y * 0.14 * k, cam[5] + mouse.x * 0.24 * k];
@@ -272,6 +292,10 @@ window.Scene = (() => {
     if (!still) {
       mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 3);
       mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 3);
+      const follow = 1 - Math.exp(-dt * 18);
+      push.x += (push.tx - push.x) * follow;
+      push.y += (push.ty - push.y) * follow;
+      push.now += ((push.on ? 1 : 0) - push.now) * (1 - Math.exp(-dt * 6));
     }
     const time = still ? 12 : ms / 1000;
     const aspect = canvas.width / canvas.height;
@@ -298,6 +322,9 @@ window.Scene = (() => {
     gl.uniform2f(dots.u("uShift"), cam[7], cam[8]);
     gl.uniform1f(dots.u("uTime"), time);
     gl.uniform1f(dots.u("uAspect"), aspect);
+    const reach = Math.min(72, Math.max(20, innerWidth * 0.05));
+    gl.uniform2f(dots.u("uScreen"), canvas.clientWidth, canvas.clientHeight);
+    gl.uniform4f(dots.u("uPush"), push.x, push.y, still ? 0 : reach * push.now, reach * 1.35);
     gl.uniform1f(dots.u("uLoop"), loopNow);
     gl.uniform1f(dots.u("uDense"), wide() ? 1 : 0.5); // the points are closer together on a narrow screen
     gl.uniform1f(dots.u("uPx"), (Math.min(canvas.height, canvas.width * 1.35) / 900) * 4);

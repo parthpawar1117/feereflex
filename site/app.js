@@ -241,6 +241,11 @@ for (const s of document.querySelectorAll("section:not(.hero, .story, .race, .cl
     seen.observe(el);
   }
 }
+// Touch screens have no hover, so the chain in the middle of the screen gets the colour.
+if (matchMedia("(hover: none)").matches) {
+  const middle = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)), { rootMargin: "-50% 0px -50% 0px" });
+  for (const li of $("chains").children) middle.observe(li);
+}
 const lanesSeen = new IntersectionObserver(([e]) => {
   if (!e.isIntersecting) return;
   lanesSeen.disconnect();

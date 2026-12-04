@@ -128,7 +128,13 @@ th { color: var(--muted); font-weight: 500; }
 
 #chains { margin-top: 56px; }
 #chains li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px 48px; align-items: baseline; padding: 30px 0; }
-#chains li + li { border-top: 1px solid var(--line); }
+#chains li { position: relative; isolation: isolate; margin: 0 calc(var(--pad) * -0.5); padding-inline: calc(var(--pad) * 0.5); border-top: 1px solid var(--line); }
+/* A block of colour wipes in from the left under the pointer. On touch screens the row in the middle gets it. */
+#chains li::before { content: ""; position: absolute; inset: -1px 0 0; z-index: -1; background: var(--ice); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+#chains :is(h3, p, a) { transition: color 0.3s, text-decoration-color 0.3s; }
+#chains li:is(:hover, :focus-within, .on)::before { transform: scaleX(1); }
+#chains li:is(:hover, :focus-within, .on) :is(h3, p, a) { color: var(--page); text-decoration-color: currentColor; }
+#chains li :focus-visible { outline-color: var(--page); }
 #chains h3 { font-size: clamp(1.9rem, 4.6vw, 4.3rem); line-height: 1; font-weight: 620; font-stretch: 116%; letter-spacing: -0.035em; }
 #chains p { max-width: 46ch; color: var(--soft); margin-bottom: 10px; }
 
