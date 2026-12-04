@@ -8,7 +8,7 @@
 
 **You can't outrun that bot. So we stopped trying.** FeeReflex is a Uniswap v4 pool that lets the bot win the race and
 charges it afterwards. It keeps 0.10% of every swap for 6 seconds. When Reactive Omni delivers the real price, a swap that
-used the old one pays the LPs out of that 0.10%. Everyone else gets it back.
+used the old one pays the LPs out of that 0.10%. The rest is refunded.
 
 ### [▶ Watch the video (2:33)](https://youtu.be/bIvXW9tzHtY) &nbsp;·&nbsp; [Open the live demo](https://feereflex.vercel.app) &nbsp;·&nbsp; [Check it yourself](#check-it-yourself) &nbsp;·&nbsp; [Contracts](#deployed-contracts)
 
