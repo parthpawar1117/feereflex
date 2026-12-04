@@ -3,76 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FeeReflex: the pool that charges bots after they trade</title>
+<title>FeeReflex: bots win the race. They still pay.</title>
 <meta name="description" content="Bots beat every price warning. FeeReflex keeps 0.10% of each swap for 6 seconds, so a warning that arrives after the bot can still charge it. Replay real loops on Reactive Omni.">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#05060a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FeeReflex: bots win the race. They still pay.">
+<meta property="og:description" content="A Uniswap pool that charges bots after they trade, built on Reactive Omni. 60 live loops, median 2.1 seconds.">
+<meta property="og:image" content="https://feereflex.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23b9dcff' stroke-width='4'/%3E%3Cpath d='M16 6a10 10 0 0 1 10 10' fill='none' stroke='%23ff6a33' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header>
-    <p class="name">FeeReflex</p>
-    <h1>Bots trade before the warning arrives. This pool charges them anyway.</h1>
-    <p class="lead">When ETH moves on Base, a pool on Unichain still offers the old price for a moment. Bots buy at that old price, and the people who funded the pool pay for it. No cross-chain warning is faster than the best bots. So FeeReflex keeps 0.10% of every swap for 6 seconds. When Reactive Omni delivers the Base price, a bot that used the old one loses its share to the pool's funders. Almost everyone else gets it back.</p>
-    <dl class="facts" id="facts"></dl>
-    <p><a href="https://github.com/parthpawar1117/feereflex">Code, data and every transaction on GitHub</a></p>
-  </header>
+<a class="skip" href="#race">Skip to the race</a>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-  <section aria-labelledby="replay-h">
-    <h2 id="replay-h">Watch a bot win the race and still pay</h2>
-    <p>These are 10 recorded runs on Base Sepolia, Reactive Lasna and Unichain Sepolia. We moved the price on Base by 0.60%. Our own bot had signed its trades in advance and sent them the moment it saw the move. It traded our pool and a plain pool with the same liquidity. No wallet is needed.</p>
-    <div class="controls">
-      <label for="loop">Run</label>
-      <select id="loop"></select>
-      <button id="play" type="button">Play</button>
-    </div>
-    <div class="card">
-      <svg id="track" viewBox="0 0 760 200" role="img" aria-labelledby="track-desc"></svg>
-      <p id="track-desc" class="sr"></p>
-      <p id="status" aria-live="polite"></p>
-      <div class="bars" id="bars"></div>
-    </div>
-    <details>
-      <summary>Check this run on-chain</summary>
-      <ol id="txs"></ol>
-    </details>
+<header class="nav">
+  <a class="mark" href="#top">FeeReflex</a>
+  <nav aria-label="Page">
+    <a href="#race">The race</a>
+    <a href="#speed">Speed</a>
+    <a href="#cliff">Why Omni</a>
+    <a href="#limits">Limits</a>
+  </nav>
+  <a class="code" href="https://github.com/parthpawar1117/feereflex">GitHub</a>
+</header>
+
+<main id="top">
+  <section class="hero" data-view="hero">
+    <h1>Bots win the race. <span>They still pay.</span></h1>
+    <p>FeeReflex is a Uniswap pool that keeps 0.10% of every swap for 6 seconds, until Reactive Omni delivers the real price.</p>
+    <div class="actions"><a class="button" href="#race">Watch a real race</a></div>
   </section>
 
-  <section aria-labelledby="latency-h">
-    <h2 id="latency-h">How fast is the full loop?</h2>
-    <p id="latency-text"></p>
-    <div class="card">
-      <h3>Time from the Base swap until our hook on Unichain knows the new price</h3>
-      <p class="sub">Each dot is one live loop, all timed on one clock. The design needs the price before the 6 s hold ends.</p>
-      <svg id="dots" viewBox="0 0 760 210" role="img" aria-labelledby="dots-desc"></svg>
-      <p id="dots-desc" class="sr"></p>
+  <section class="story" data-view="quiet" aria-label="A real example">
+    <p id="story">On 1 December 2026 the ETH price moved on Base. A pool on Unichain still offered the old one. <b>1.4 seconds later,</b> one trade took <b>$9.84</b> from the people who funded that pool. It paid the usual 0.05% fee. No cross-chain warning is faster than the best bots. So we stopped trying to win the race.</p>
+    <a class="more" href="https://uniscan.xyz/tx/0x8bd03e25718546f56bb06c0402035b76841de687b55b632250784d21442a5b96">See that trade on Uniscan</a>
+  </section>
+
+  <section class="race" id="race" data-view="race" aria-labelledby="race-h">
+    <div class="stage">
+      <div class="label" id="at-base" aria-hidden="true">Price moves on Base</div>
+      <div class="label" id="at-omni" aria-hidden="true">Reactive Omni</div>
+      <div class="label" id="at-pool" aria-hidden="true">Our pool on Unichain</div>
+      <div class="label hot" id="at-share" aria-hidden="true">The bot's 0.10%</div>
+      <div class="stage-text">
+        <h2 id="race-h">Watch a bot win and still pay</h2>
+        <p class="clock" id="clock" aria-hidden="true"></p>
+        <div class="event" id="event"><h3></h3><p></p></div>
+        <div class="takes" id="takes"></div>
+      </div>
+      <div class="deck">
+        <div class="rail" id="rail" aria-hidden="true"></div>
+        <div class="controls">
+          <button class="button" id="play" type="button">Play</button>
+          <label for="loop">Recorded run</label>
+          <select id="loop"></select>
+        </div>
+      </div>
+      <p class="sr" id="race-desc"></p>
     </div>
   </section>
 
-  <section aria-labelledby="speed-h">
-    <h2 id="speed-h">Why it needs Reactive Omni</h2>
-    <p>Our testnet bot is our own. Real bots are faster and smarter. So we replayed a week of real ETH/USDC trades on Base and Unichain mainnet, and asked how much of the loss from Base price moves our rule recovers when the loop is slower or faster.</p>
-    <div class="card">
-      <h3>Share of the loss from Base price moves that is recovered</h3>
-      <p class="sub">Uniswap v4 ETH/USDC 0.05% pool on Unichain, 19 to 25 November 2026. Unichain's clock is corrected by 1 s. The bands are 95% intervals.</p>
-      <p class="legend" id="legend"></p>
-      <div class="plot"><svg id="curve" viewBox="0 0 760 330" role="img" aria-label="Line chart. The same values are in the table below."></svg><div id="tip" role="status" hidden></div></div>
-      <details><summary>Show as a table</summary><div class="scroll"><table id="curve-table"></table></div></details>
-    </div>
-    <p><strong>After 6 seconds it falls off a cliff.</strong> The hold ends before the price arrives, and the bots get their money back. A slower network would have to hold every trader's money for longer. We made this chart after the planned test below, so treat it as extra analysis.</p>
-
-    <h3>The test we planned in advance</h3>
-    <p>We chose the 0.10% and the 6 seconds on one week. Then we committed the rules and the wording of each possible claim, and only then downloaded another week and ran the test once.</p>
-    <div class="scroll"><table id="pools"></table></div>
-    <p class="sub">The planned number is the first one. Afterwards we measured that Unichain's clock runs more than a second late, so expect the corrected one.</p>
+  <section class="receipts" data-view="quiet" aria-labelledby="receipts-h">
+    <h2 id="receipts-h">Every step has a receipt</h2>
+    <p class="lead">This run happened on three public testnets. We moved the price on Base by 0.60%. Our own bot had signed its trades in advance and sent them the moment it saw the move. It also traded a plain pool with the same liquidity, to compare.</p>
+    <ol id="txs"></ol>
   </section>
 
-  <section aria-labelledby="limits-h">
+  <section class="speed" id="speed" data-view="quiet" aria-labelledby="speed-h">
+    <h2 id="speed-h"><span id="median"></span> from Base to our hook</h2>
+    <p class="lead" id="latency-text"></p>
+    <div class="lanes-wrap">
+      <div class="lanes" id="lanes" role="img"></div>
+      <p class="arrived"><b id="arrived"></b> <button class="text-button" id="again" type="button">Race them again</button></p>
+    </div>
+    <p class="note">Each line is one live loop, running at its real speed. We time every step on one clock and watch Unichain's pending block. Block timestamps move in steps of 1 s and make the loop look faster than it is. One loop arrived but has no time, because our script missed the moment.</p>
+  </section>
+
+  <section class="cliff" id="cliff" data-view="cliff" aria-labelledby="cliff-h">
+    <div class="stage">
+      <div class="stage-text">
+        <h2 id="cliff-h">What if the loop were slower?</h2>
+        <p class="huge" id="cliff-value" aria-hidden="true"></p>
+        <p id="cliff-text"></p>
+        <div class="ticks" id="ticks" role="group" aria-label="Time for the full loop"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="after" data-view="quiet" aria-labelledby="after-h">
+    <div>
+    <h2 id="after-h">That is why it needs Reactive Omni</h2>
+    <p class="lead">We replayed a week of real ETH/USDC trades from Base and Unichain mainnet, and changed only the speed of the loop. After 6 seconds the hold ends before the price arrives, and the bots get their money back. A slower network would have to hold every trader's money for longer.</p>
+    <p class="note">Uniswap v4 ETH/USDC 0.05% pool on Unichain, 19 to 25 November 2026, with Unichain's clock corrected by 1 s. We made this after the planned test below, so treat it as extra analysis.</p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Recovered share for each loop time"><table id="curve-table"></table></div>
+  </section>
+
+  <section class="plan" data-view="quiet" aria-labelledby="plan-h">
+    <h2 id="plan-h">We wrote the rules before we saw the data</h2>
+    <p class="lead">We chose the 0.10% and the 6 seconds on one week of real trades. Then we committed the rules and the wording of each possible claim, downloaded another week, and ran the test once.</p>
+    <div class="pools" id="pools"></div>
+    <p class="note">Expect the corrected number. After the planned run we measured that Unichain's blocks appear more than a second after the time they carry. <a href="https://github.com/parthpawar1117/feereflex/blob/main/results/late-settlement/README.md">Full results</a></p>
+  </section>
+
+  <section class="chains" data-view="quiet" aria-labelledby="chains-h">
+    <h2 id="chains-h">Three chains and no server of ours</h2>
+    <ul id="chains"></ul>
+  </section>
+
+  <section class="limits" id="limits" data-view="quiet" aria-labelledby="limits-h">
     <h2 id="limits-h">What works and what doesn't</h2>
-    <ul id="limits"></ul>
+    <div><ul id="works"></ul><ul id="fails"></ul></div>
   </section>
+
+  <footer data-view="word">
+    <p class="word" aria-hidden="true">FeeReflex</p>
+    <div class="foot">
+      <p>Built for the Reactive Omni Buildathon, track Every Second Counts. Testnet only and not audited. Holding back part of a swap is an idea from <a href="https://github.com/danelerr/hikae">Hikae</a>, another entry in this track, which holds 1%.</p>
+      <ul>
+        <li><a href="https://github.com/parthpawar1117/feereflex#readme">README</a></li>
+        <li><a href="https://github.com/parthpawar1117/feereflex/blob/main/results/late-settlement/LIVE.md">All 31 live test loops</a></li>
+        <li><a href="https://github.com/parthpawar1117/feereflex/blob/main/results/latency/README.md">How we measured</a></li>
+        <li><a href="https://github.com/parthpawar1117/feereflex/blob/main/docs/SECURITY.md">Threat model</a></li>
+      </ul>
+    </div>
+  </footer>
 </main>
 <script src="data.js"></script>
+<script src="scene.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
