@@ -10,8 +10,7 @@ FeeReflex
 
 ## One-liner (vision)
 
-Bots trade before any cross-chain warning arrives. FeeReflex is a Uniswap v4 pool that charges them anyway: it keeps 0.10%
-of each swap for 6 seconds, until Reactive Omni delivers the true price.
+You can't outrun a trading bot across chains. FeeReflex lets it win, then makes it pay: a Uniswap v4 pool that holds 0.10% of each swap for 6 seconds, until Reactive Omni brings the real price.
 
 ## Links
 
@@ -46,7 +45,9 @@ What it changed, all on Unichain Sepolia:
 - The next callback pays it to the LPs: https://sepolia.uniscan.xyz/tx/0x080783808439f3c241bd2e16d2ea0a27ece2d06f8db379ebba8c8d01fadb2c38
 
 All 31 loops with every hash: https://github.com/parthpawar1117/feereflex/blob/main/results/late-settlement/LIVE.md
+
 The 60 timed loops: https://github.com/parthpawar1117/feereflex/blob/main/results/latency/README.md
+
 `node bench/report-hold.ts` looks all of them up again without a key: 429 checks, 0 differences.
 
 ## Form Q3: For Every Second Counts: what full-loop latency did you measure, and how?
@@ -90,53 +91,57 @@ Events from two chains arrive in an order you don't control, and the clocks of t
 **Live demo, no wallet needed:** https://feereflex.vercel.app
 **Code and every transaction:** https://github.com/parthpawar1117/feereflex
 
-**A real example.** On 1 December 2026 at 22:37 UTC, the ETH price moved on Base. The same pair on Unichain still offered the
-old price. About 1.4 seconds later one trade took $9.84 from the people who funded that pool (Unichain mainnet,
-https://uniscan.xyz/tx/0x8bd03e25718546f56bb06c0402035b76841de687b55b632250784d21442a5b96). Researchers call this loss-versus-rebalancing (Milionis
-et al., 2022, arXiv 2208.06046). In many of the largest Uniswap pools it is bigger than the fees LPs earn (Fritsch and Canidio,
-2024, arXiv 2404.05803).
+## Bots win the race. They still pay.
 
-**The problem with warnings.** A cross-chain warning takes about 2 seconds. The median losing trade in the pool we studied came
-0.4 seconds after the Base move. Our first version only warned the pool, and in a replay of real trades it recovered about 2% of
-the loss. We published that and changed the design.
+On 1 December 2026 at 22:37 UTC, the ETH price moved on Base. The same pair on Unichain still offered the old price. About 1.4 seconds later, one trade took $9.84 from the people who funded that pool. It paid the usual 0.05% fee: https://uniscan.xyz/tx/0x8bd03e25718546f56bb06c0402035b76841de687b55b632250784d21442a5b96
 
-**What FeeReflex does now.** Each swap leaves 0.10% in the hook for 6 seconds. A reactive contract on Lasna watches the Base pool
-and sends its price to the hook. A swap that used an older price pays the fee it skipped out of that 0.10%, and the LPs get it.
-The rest is refunded. Swaps that come after the warning pay the higher fee at once. There is no server or bot of ours in between,
-and nobody can change the settings.
+**You can't outrun that bot. So we stopped trying.** FeeReflex lets the bot win the race and charges it afterwards.
 
-**What we have and don't have.** No real users, and nothing of ours on mainnet. We have 60 timed loops and 31 full tests on three
-public testnets with our own pools and our own bot, and a replay of a week of real mainnet trades.
+## Why a faster warning can't fix this
 
-**It works live.** Our bot signed its trades in advance and traded before the warning in 25 of 25 loops. The hook took its whole
-held share every time, and the bot kept 25% (median) of what it made on a plain pool. 30 of 31 ordinary traders got everything
-back. The other one had swapped less than a second before the move.
+In the real pool we studied, the median losing trade came 0.4 seconds after the Base move. A cross-chain warning takes about 2 seconds. We know, because our first version was only a warning: in a replay of real trades it recovered about 2% of the loss. We published that failure and changed the design.
 
-**It works on real trades, in a replay.** We committed the rules and the wording of each claim before downloading the week. In the
-0.05% ETH/USDC pool on Unichain ($12.74 million volume) it recovers 75.9% of the loss from Base moves (95% interval 72.5% to
-78.6%), and 69.2% (67.5% to 70.6%) after we corrected Unichain's clock. 99.5% of the trades that took nothing from LPs got
-everything back.
+## How FeeReflex works
 
-**It can pay for itself.** We estimate that a week of warnings for that pool costs about $24 and gets back $143 of the $189 lost. A
-pool with about a sixth of its liquidity breaks even. The gas comes from our testnet loops and the prices from the mainnets.
+1. Every swap leaves 0.10% in the hook for 6 seconds.
+2. A reactive contract on Lasna watches the Base pool and sends the price that matters to our hook on Unichain.
+3. A swap that used an older price pays the fee it skipped out of that 0.10%, and the LPs get it. The rest is refunded.
 
-**Why Omni.** The price has to arrive before the 6 seconds are over. At 8 seconds the design recovers almost nothing. Our slowest
-loop took 3.9 s.
+There is no server, bot or price key of ours in between, and nobody can change the settings.
+
+## The proof
+
+- **Speed:** 60 of 60 live loops arrived. Median 2.1 s, slowest 3.9 s of the 59 we could time, all inside the 6 s hold.
+- **Live:** our own bot beat the warning in 25 of 25 loops and lost its whole held share in all 25. It kept 25% (median) of what it made on a plain pool. 30 of 31 ordinary traders got everything back. The other one had swapped less than a second before the move.
+- **Real trades:** we committed the rules, then downloaded a week with 90,990 real swaps from Unichain's 0.05% ETH/USDC pool, then ran the test once. It recovers 75.9% of the loss from Base moves as planned (95% interval 72.5% to 78.6%), and 69.2% (67.5% to 70.6%) after we corrected Unichain's clock.
+- **Cost:** we estimate that a week of warnings for that pool costs about $24 and gets back $143 of the $189 lost. A pool with about a sixth of its liquidity breaks even. Gas comes from our testnet loops and prices from the mainnets.
+
+## Why it needs Reactive Omni
+
+In our replay we kept the design and the trades and changed only the loop time: at 2 seconds the design recovers 69% of the loss, at 8 seconds 8%. The price has to arrive before the hold ends. Omni is what makes a 6-second hold long enough.
+
+## The two hardest questions
+
+**"Isn't the hold Hikae's idea?"** Yes, Hikae had it first, and holds 1%. The open question was how little you can hold and still make bots pay. Our answer is 0.10%: on a $10,000 swap, $10 waits for 6 seconds instead of $100. We chose that size on one week of real trades and tested it on another, where 99.5% of the trades that took nothing from LPs got everything back. The price of a smaller hold is that it recovers less from very large moves.
+
+**"Didn't you only catch your own bot?"** Live, yes, and we built it to beat us: it signs its trades in advance and sends them the moment it sees the Base swap. The replay is the other half. It uses the trades real bots made on Unichain mainnet that week. It can't show how they would adapt.
+
+## Under the hood
 
 **Integration.** The reactive contract decides. It keeps both prices, sends only moves that matter, corrects a price that moved
 back, and handles a bot's trade that it sees before the Base move. The hook checks Reactive's proxy and the injected sender. LPs
 are paid only inside Reactive's callback, so a bot can't add liquidity and collect its own late fee in one transaction.
 
-**How it compares.** Lagless, Tremor, Parallax and Hikae also protect LPs in this track. The idea of holding back part of a swap is
-Hikae's, which holds 1%. We sized ours on real trades, and it is ten times smaller. In their repositories we found no test on real
-trades.
+**Who it's for.** People who fund a pool and don't watch it, when the price of their pair is set somewhere else first. Researchers call their loss loss-versus-rebalancing (Milionis et al., 2022, arXiv 2208.06046). In many of the largest Uniswap pools it is bigger than the fees they earn (Fritsch and Canidio, 2024, arXiv 2404.05803).
+
+**How it compares.** Lagless, Tremor, Parallax and Hikae also protect LPs in this track. In the first three, a bot that trades before the warning pays only the base fee, as their own READMEs say. In none of the four repositories did we find a test on real trades.
 
 **Craft.** 130 contract tests against a real PoolManager. We broke 69 safety guards one at a time: the tests caught 64 at first, and all 69 after we added 5 tests. Also 34 analysis tests, verified source, a threat model,
 eight lessons in docs/learn, and a demo page that needs no wallet.
 
 **For the Reactive team.** Four feature requests from problems we hit, here: https://github.com/parthpawar1117/feereflex/blob/main/docs/REACTIVE.md
 
-**Honest limits.** Testnet only, not audited, no real users. A 0.10% hold can't recover much of a 2% move. Every trader waits about
+**Honest limits.** Testnet only, not audited, no real users, nothing of ours on mainnet. A 0.10% hold can't recover much of a 2% move. Every trader waits about
 6 seconds for 0.10% of their swap and uses about 97,000 more gas. Very small pools can't pay for the warnings. Real bots
 would adapt. Swap spam could drain the reactive contract's REACT; holds are then refunded and the pool is a normal 0.30% pool.
 

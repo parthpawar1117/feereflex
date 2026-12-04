@@ -6,14 +6,36 @@
 > price. About 1.4 seconds later [one trade](https://uniscan.xyz/tx/0x8bd03e25718546f56bb06c0402035b76841de687b55b632250784d21442a5b96)
 > took $9.84 from the people who funded that pool. The pool charged it the usual 0.05%.
 
-**FeeReflex is a Uniswap v4 pool that charges bots like this after they trade.** It keeps 0.10% of every swap for 6
-seconds, until Reactive Omni delivers the real price.
+**You can't outrun that bot. So we stopped trying.** FeeReflex is a Uniswap v4 pool that lets the bot win the race and
+charges it afterwards. It keeps 0.10% of every swap for 6 seconds. When Reactive Omni delivers the real price, a swap that
+used the old one pays the LPs out of that 0.10%. Everyone else gets it back.
 
 ### [▶ Watch the video (2:33)](https://youtu.be/bIvXW9tzHtY) &nbsp;·&nbsp; [Open the live demo](https://feereflex.vercel.app) &nbsp;·&nbsp; [Check it yourself](#check-it-yourself) &nbsp;·&nbsp; [Contracts](#deployed-contracts)
 
 Reactive Omni Buildathon, track **Every Second Counts**. Base Sepolia → Reactive Lasna → Unichain Sepolia.
 
 ![2.1 s median full loop, 60 of 60 arrived. 25 of 25 early trades by our own fast bot charged. 69% of the loss recovered in a replay, 4% without the hold. 30 of 31 ordinary traders got everything back.](docs/images/numbers.svg)
+
+## Why this is different
+
+- **A faster warning can't fix this.** In the real pool we studied, the median losing trade came 0.4 s after the Base move. Our
+  loop takes 2.1 s. Our first version only warned the pool, and recovered about 2%. FeeReflex doesn't need to be first. It needs
+  to arrive within 6 seconds, and all 59 loops we timed did.
+- **Reactive Omni is what makes it work.** With a 2 s loop the design recovers **69%** of the loss. With an 8 s loop it recovers
+  **8%**. In the replay: same design, same trades, only the loop time changes.
+- **We tested it on real trades, with the rules fixed first.** We committed the plan, then downloaded a week with 90,990 real
+  swaps, then ran the test once.
+
+### The two hardest questions
+
+**"Isn't the hold Hikae's idea?"** Yes, [Hikae](https://github.com/danelerr/hikae) had it first, and holds 1%. The open question was how
+little you can hold and still make bots pay. Our answer is **0.10%**: on a $10,000 swap, that is $10 waiting for 6 seconds instead
+of $100. We chose that size on one week of real trades and tested it on another, where 99.5% of the trades that took nothing from
+LPs got everything back. The smaller hold has a price: it recovers less from very large moves.
+
+**"Didn't you only catch your own bot?"** Live, yes, and we built it to beat us. It signs its trades in advance and sends them the
+moment it sees the Base swap. It beat our warning in 25 of 25 loops, and lost its whole held share in all 25. The replay is the
+other half: it uses the trades that real bots made on Unichain mainnet that week. It can't show how they would adapt.
 
 ## Watch a bot win and still pay
 
@@ -121,7 +143,7 @@ We measured the clock error after the planned run. The cost to other traders in 
 
 ## How it compares
 
-At least four other entries in this track protect LPs in a similar way. This is from their READMEs on 3 December 2026.
+At least four other entries in this track protect LPs in a similar way. This is from their READMEs on 5 December 2026.
 
 | | Bot that trades first | Share held | Test on real trades | Full loop, as they report it | Better than us at |
 |---|---|---|---|---|---|
