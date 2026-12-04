@@ -1,4 +1,4 @@
-<a href="https://feereflex.vercel.app"><img src="docs/images/site-hero.jpg" alt="The FeeReflex site: Bots win the race. They still pay." width="100%"></a>
+<a href="https://youtu.be/bIvXW9tzHtY"><img src="docs/images/video.jpg" alt="Watch the 2:33 demo video. FeeReflex: Bots win the race. They still pay." width="100%"></a>
 
 # FeeReflex
 
@@ -9,7 +9,7 @@
 **FeeReflex is a Uniswap v4 pool that charges bots like this after they trade.** It keeps 0.10% of every swap for 6
 seconds, until Reactive Omni delivers the real price.
 
-### [▶ Open the live demo](https://feereflex.vercel.app) &nbsp;·&nbsp; [Check it yourself](#check-it-yourself) &nbsp;·&nbsp; [All 31 live loops](results/late-settlement/LIVE.md) &nbsp;·&nbsp; [Contracts](#deployed-contracts)
+### [▶ Watch the video (2:33)](https://youtu.be/bIvXW9tzHtY) &nbsp;·&nbsp; [Open the live demo](https://feereflex.vercel.app) &nbsp;·&nbsp; [Check it yourself](#check-it-yourself) &nbsp;·&nbsp; [Contracts](#deployed-contracts)
 
 Reactive Omni Buildathon, track **Every Second Counts**. Base Sepolia → Reactive Lasna → Unichain Sepolia.
 
@@ -180,6 +180,25 @@ People who put money in a pool and don't watch it, when the price of their pair 
 | **Often more than the fees** | in many of the largest Uniswap pools, LPs lose more to this than they earn ([Fritsch and Canidio, 2024](https://arxiv.org/abs/2404.05803)). Researchers call it loss-versus-rebalancing, or LVR ([Milionis et al., 2022](https://arxiv.org/abs/2208.06046)) |
 | **On Uniswap's list** | its [November 2025 plan](https://blog.uniswap.org/unification) includes "LVR-reducing hooks to capture more value for LPs and the protocol" |
 
+### Three people it changes something for
+
+| | Today | With FeeReflex |
+|---|---|---|
+| **Someone who put ETH and USDC in a pool and went to work.** The price moves on Base at 22:37 | A bot takes the difference 1.4 s later and pays the usual fee. They can't react in time | The bot's 0.10% is still in the hook when the Base price arrives. It goes to the LPs |
+| **Someone who swaps $200 in the same pool** | They pay the pool fee | They pay the pool fee, and 20 cents more come back after about 6 s. 30 of 31 live traders got all of it back |
+| **A team that opens a pool on a smaller chain** | A warning service must beat the bots. Ours had to beat 0.4 s and recovered about 2% | The price may arrive up to 6 s late. No server or price key to run, and no settings to manage |
+
+### Does it pay for its own warnings?
+
+**By our estimate, yes, if the pool isn't very small.** This is one week of the 0.05% pool in our replay:
+
+| Recovered for LPs | Cost of 26,350 warnings | Break-even |
+|---|---|---|
+| **$143** of $189 | **about $24** | a pool with about a sixth of its liquidity |
+
+The gas comes from our testnet loops and the prices from the mainnets. Traders also pay about $25 a week in extra gas.
+[What we measured and what we assumed](results/late-settlement/README.md#what-the-warnings-cost).
+
 **No real users yet.** We built it for this buildathon. The evidence is live testnet loops with our own pools and our own
 bot, and a replay of real mainnet trades.
 
@@ -260,6 +279,13 @@ Run 4 of the demo. The bot traded 0.6 s after the Base move and the warning arri
 
 ## Check it yourself
 
+| You have | Look at |
+|---|---|
+| 2 minutes | [The video](https://youtu.be/bIvXW9tzHtY), with one real loop from start to end |
+| 5 minutes | [The live demo](https://feereflex.vercel.app), no wallet needed, and the seven transactions [above](#one-full-loop-on-chain) |
+| 10 minutes | The commands below: they run the tests and look up every live transaction again |
+| A doubt | [Judge Q&A](docs/JUDGE-QA.md), [threat model](docs/SECURITY.md) and [what doesn't work yet](#what-doesnt-work-yet) |
+
 You need [Foundry](https://getfoundry.sh) and Node 23.6 or newer. Nothing here needs a wallet or a key.
 
 ```bash
@@ -286,9 +312,8 @@ To deploy your own copy, put a throwaway testnet key in `.env` (template: `.env.
 - **Every trader waits.** 0.10% of each swap comes back after about 6 s, and only when the next swap, the next warning or
   anyone's `settle` call triggers it. Our pool's swap used about 97,000 more gas than the plain one.
 - **Real bots would adapt.** The replay keeps past trades as they were.
-- **Very small pools can't pay for the warnings.** In the busy pool, 3,764 warnings a day would cost about $24 a week and
-  get back $143 of the $189 lost. A pool with about a sixth of its liquidity only breaks even. This is an estimate: gas from
-  our testnet loops, mainnet prices ([how we calculated it](results/late-settlement/README.md#what-the-warnings-cost)).
+- **Very small pools can't pay for the warnings.** The break-even is about a sixth of the liquidity of the busy pool we
+  studied, and it's [an estimate](#does-it-pay-for-its-own-warnings), not a mainnet test.
 - **Swap spam can drain the reactive contract.** Then holds are refunded and the pool becomes an ordinary 0.30% pool
   ([finding F1](docs/SECURITY.md)).
 - **A thin lead pool can be manipulated.** Real use needs a deep lead pool, or several.
