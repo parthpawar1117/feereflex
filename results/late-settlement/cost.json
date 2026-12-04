@@ -1,0 +1,60 @@
+{
+  "note": "Extra analysis on the test week of plan 3, 0.05% pool, as planned. Gas from our testnet loops, prices from the mainnets. Reactive's markup on mainnet is assumed to be the one we paid on testnet.",
+  "measuredAt": "2026-12-04T20:19:37.175Z",
+  "loops": 31,
+  "reactions": 15,
+  "week": {
+    "lossUsd": 188.9252951408768,
+    "recovered": {
+      "estimate": 0.7586997495440875,
+      "lo": 0.7246304830158172,
+      "hi": 0.7860401858103938
+    },
+    "recoveredUsd": 143.33757410592605,
+    "warningsPerDay": 3764.285714285714
+  },
+  "input": {
+    "baseSwaps": 235840,
+    "poolSwaps": 90990,
+    "warnings": 26350,
+    "quietGas": 91015,
+    "warningGas": 108958,
+    "reactGwei": 100,
+    "reactUsd": 0.0019922688286982087,
+    "callbackGas": 173708,
+    "callbackGwei": 0.001664009630952382,
+    "callbackMarkup": 1.2644843407141433,
+    "l1FeeWei": 33186641120.24405,
+    "ethUsd": 1684.2319391857925
+  },
+  "traders": {
+    "extraGasPerSwap": 97335,
+    "extraUsdInWeek": 24.821066191055284
+  },
+  "cases": {
+    "thatWeek": {
+      "reactionsUsd": 6.498278020754474,
+      "callbacksUsd": 17.693583019053108,
+      "totalUsd": 24.19186103980758,
+      "usdPerWarning": 0.000918097193161578,
+      "lossNeededUsd": 31.88594836672186,
+      "breakEvenPoolSize": 0.16877543233660328
+    },
+    "reactAt90DayHigh": {
+      "reactionsUsd": 15.51929801720853,
+      "callbacksUsd": 17.693583019053108,
+      "totalUsd": 33.212881036261635,
+      "usdPerWarning": 0.0012604508932167603,
+      "lossNeededUsd": 43.7760537765034,
+      "breakEvenPoolSize": 0.23171091909032457
+    },
+    "allCostsFiveTimes": {
+      "reactionsUsd": 32.49139010377237,
+      "callbacksUsd": 88.46791509526555,
+      "totalUsd": 120.95930519903791,
+      "usdPerWarning": 0.00459048596580789,
+      "lossNeededUsd": 159.4297418336093,
+      "breakEvenPoolSize": 0.8438771616830165
+    }
+  }
+}
