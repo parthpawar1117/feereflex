@@ -65,8 +65,10 @@ No price arrives, so every hold is refunded in full. The pool is then an ordinar
 People who put money in a pool whose price is set somewhere else first, and don't watch it.
 
 **Is it worth the cost today?**
-Not in the pool we studied. The replay sends 3,764 warnings a day to protect $189 a week. A bigger pool would pay for the same
-warnings more easily. We haven't tested one.
+By our estimate, yes for the busy pool we studied. A week of warnings would cost about $24 and get back $143 of the $189 lost.
+A pool with about a sixth of its liquidity only breaks even. If every price were five times higher, the break-even would be 84% of
+the pool we studied. Traders also pay about $25 a week in extra gas. Gas comes from our testnet loops and prices from the mainnets,
+and we have not run it on mainnet ([the calculation](../results/late-settlement/README.md#what-the-warnings-cost)).
 
 **What about a big price move?**
 The hold is 0.10%, so a bot that beats the warning on a 2% move keeps most of its profit. Between these two pools most moves are

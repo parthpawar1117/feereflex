@@ -119,13 +119,14 @@ are paid only inside Reactive's callback, so a bot can't add liquidity and colle
 Hikae's, which holds 1%. We sized ours on real trades, and it is ten times smaller. In their repositories we found no test on real
 trades.
 
-**Craft.** 130 contract tests against a real PoolManager. We broke 69 safety guards one at a time: the tests caught 64 at first, and all 69 after we added 5 tests. Also 29 analysis tests, verified source, a threat model,
+**Craft.** 130 contract tests against a real PoolManager. We broke 69 safety guards one at a time: the tests caught 64 at first, and all 69 after we added 5 tests. Also 34 analysis tests, verified source, a threat model,
 eight lessons in docs/learn, and a demo page that needs no wallet.
 
 **For the Reactive team.** Four feature requests from problems we hit, in docs/REACTIVE.md.
 
 **Honest limits.** Testnet only, not audited, no real users. A 0.10% hold can't recover much of a 2% move. Every trader gets
-0.10% of their swap about 6 seconds later. Warnings cost money, and the pool we studied is too small to pay for them yet. Real bots
+0.10% of their swap about 6 seconds later. Very small pools can't pay for
+the warnings: we estimate $24 a week to get back $143 in the busy pool we studied, and break-even at about a sixth of its liquidity. Real bots
 would adapt. Swap spam could drain the reactive contract's REACT; holds are then refunded and the pool is a normal 0.30% pool.
 
 ## Tags

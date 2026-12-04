@@ -267,7 +267,7 @@ git clone --recursive https://github.com/parthpawar1117/feereflex && cd feerefle
 forge test --no-dynamic-test-linking                      # 130 contract tests
 
 cd bench && npm ci
-node --test replay/model.test.ts lib/stats.test.ts        # 29 analysis tests
+node --test replay/model.test.ts lib/stats.test.ts lib/cost.test.ts        # 34 analysis tests
 node report-hold.ts                                       # look up every live transaction again, about 5 minutes
 node status-hold.ts                                       # is it still running?
 node build-charts.ts                                      # draw the graphs above again from results/
@@ -286,8 +286,9 @@ To deploy your own copy, put a throwaway testnet key in `.env` (template: `.env.
 - **Every trader waits.** 0.10% of each swap comes back after about 6 s, and only when the next swap, the next warning or
   anyone's `settle` call triggers it. Our pool's swap used about 97,000 more gas than the plain one.
 - **Real bots would adapt.** The replay keeps past trades as they were.
-- **Warnings cost money.** The replay sends 3,764 a day in the busy pool to protect $189 a week. That isn't worth it yet
-  for a pool of this size.
+- **Very small pools can't pay for the warnings.** In the busy pool, 3,764 warnings a day would cost about $24 a week and
+  get back $143 of the $189 lost. A pool with about a sixth of its liquidity only breaks even. This is an estimate: gas from
+  our testnet loops, mainnet prices ([how we calculated it](results/late-settlement/README.md#what-the-warnings-cost)).
 - **Swap spam can drain the reactive contract.** Then holds are refunded and the pool becomes an ordinary 0.30% pool
   ([finding F1](docs/SECURITY.md)).
 - **A thin lead pool can be manipulated.** Real use needs a deep lead pool, or several.

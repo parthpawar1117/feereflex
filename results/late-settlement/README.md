@@ -46,7 +46,7 @@ design choice, not evidence.
 
 - **Trades are held fixed.** Real bots would adapt, and some traders may avoid a pool that holds back part of their swap
   for 6 seconds, even if it comes back.
-- **It isn't cheap yet.** The scaled settings send 3,764 warnings a day in the 0.05% pool, for $189 of loss in a week.
+- **Very small pools can't pay for it.** See [what the warnings cost](#what-the-warnings-cost).
 - The two weeks are next to each other, and it is the same pair. The replay treats Base as the true price.
 - This is a replay of the rule. It doesn't show that the contracts work.
 
@@ -60,3 +60,26 @@ node replay/analyze-hold.ts --week=2026-11-19
 ```
 
 [summary.json](summary.json) has every number and a SHA-256 of each downloaded data set.
+
+## What the warnings cost
+
+An extra analysis, not part of the plan. From `bench/`: `node replay/cost.ts --week=2026-11-19`. Output: [`cost.json`](cost.json).
+
+| The 0.05% pool, 19 to 25 November 2026 | A week |
+|---|---|
+| Loss opened by Base price moves | $189 |
+| Recovered with the 6 s hold, as planned | $143 |
+| Reactions on Reactive (326,830 swaps and 26,350 confirmations) | $6.50 |
+| Callbacks on Unichain (26,350) | $17.69 |
+| **Cost of the warnings** | **$24.19** |
+| **Break-even liquidity, compared with this pool** | **17%** |
+
+With REACT at its 90-day high the break-even is 23%. With every price five times higher it is 84%.
+
+- **Measured:** the gas of 15 reactions and 31 callbacks in our testnet loops (the highest of each), and what our hook really paid
+  for those callbacks. Unichain's gas price is from every hour of that week, the REACT price is that week's average.
+- **Assumed:** Reactive's markup on mainnet is the one we paid on testnet (1.26 times the gas), and Unichain's usual tip is 0.001 gwei.
+- **Assumed:** with the same prices and trades in proportion, the loss grows with liquidity and the number of warnings doesn't.
+- **Not included:** about 97,000 extra gas per swap, which traders pay. That is about $25 a week in total.
+- We used the planned run. With Unichain's clock corrected, the recovered share is lower (69%) but the loss is larger ($485), so
+  break-even would come at a smaller pool.
