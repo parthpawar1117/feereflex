@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="880" height="350" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>What the bot keeps</title>
+<desc>Plain pool: median 100%; Our pool, hold still open: median 76%; Our pool, fast bot: median 25%; Our pool, slower bot: median 15%</desc>
+<rect width="880" height="350" fill="#0d1117"/>
+<text x="28" y="40" font-size="22" fill="#f0f4fa" text-anchor="start" font-weight="700">The bot wins the race and keeps 25%</text>
+<text x="28" y="66" font-size="16" fill="#a9b4c4" text-anchor="start" font-weight="400">Bot's profit compared with a plain pool. Bar: median. One dot is one live loop</text>
+<text x="28" y="110" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">Plain pool</text>
+<text x="28" y="132" font-size="15" fill="#a9b4c4" text-anchor="start" font-weight="400">the same bot, the same move</text>
+<path d="M290 96h476q4 0 4 4v16q0 4 -4 4h-476z" fill="#e76624"/>
+<text x="782" y="115" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">100%</text>
+<text x="28" y="172" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">Our pool, hold still open</text>
+<text x="28" y="194" font-size="15" fill="#a9b4c4" text-anchor="start" font-weight="400">paid 0.30%, not yet charged</text>
+<path d="M290 158h359.9842629358932q4 0 4 4v16q0 4 -4 4h-359.9842629358932z" fill="#338ced"/>
+<circle cx="650.7" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.6" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="650.7" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.1" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.2" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.1" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.2" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.1" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.2" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.1" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.2" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.0" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.3" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.0" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.3" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="708.6" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.0" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.3" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.0" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.3" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.0" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.3" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.0" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="651.3" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="654.0" cy="192" r="4" fill="#f0f4fa" opacity="0.6"/>
+<text x="665.9842629358932" y="177" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">76%</text>
+<text x="28" y="234" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">Our pool, fast bot</text>
+<text x="28" y="256" font-size="15" fill="#a9b4c4" text-anchor="start" font-weight="400">25 loops, trades before the price</text>
+<path d="M290 220h116.82975748932745q4 0 4 4v16q0 4 -4 4h-116.82975748932745z" fill="#338ced"/>
+<circle cx="407.5" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="411.5" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="407.5" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="407.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="411.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="407.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="411.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="407.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="411.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="407.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="411.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="407.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="411.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="407.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="411.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="586.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="410.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="408.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="410.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="408.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="410.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="408.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="410.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="408.1" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="410.8" cy="254" r="4" fill="#f0f4fa" opacity="0.6"/>
+<text x="422.82975748932745" y="239" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">25%</text>
+<text x="28" y="296" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">Our pool, slower bot</text>
+<text x="28" y="318" font-size="15" fill="#a9b4c4" text-anchor="start" font-weight="400">6 loops, trades after the price</text>
+<path d="M290 282h68.03246493232416q4 0 4 4v16q0 4 -4 4h-68.03246493232416z" fill="#338ced"/>
+<circle cx="372.8" cy="316" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="362.0" cy="316" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="373.0" cy="316" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="361.7" cy="316" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="373.0" cy="316" r="4" fill="#f0f4fa" opacity="0.6"/>
+<circle cx="361.7" cy="316" r="4" fill="#f0f4fa" opacity="0.6"/>
+<text x="374.03246493232416" y="301" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">15%</text>
+<line x1="290" y1="90" x2="290" y2="326" stroke="#a9b4c4" stroke-width="1"/>
+</svg>

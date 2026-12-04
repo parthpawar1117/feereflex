@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 386" width="880" height="386" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Recovered loss on two real pools</title>
+<desc>0.05% No hold: 6.7%; 0.05% Hold, clock corrected: 69.2%; 0.05% Hold, as planned: 75.9%; 0.30% No hold: 4.3%; 0.30% Hold, clock corrected: 57.6%; 0.30% Hold, as planned: 67.1%</desc>
+<rect width="880" height="386" fill="#0d1117"/>
+<text x="28" y="40" font-size="22" fill="#f0f4fa" text-anchor="start" font-weight="700">What LPs get back, on a week of real trades</text>
+<text x="28" y="66" font-size="16" fill="#a9b4c4" text-anchor="start" font-weight="400">Share of the loss from Base price moves. White lines: 95% intervals. Loop of 2 s</text>
+<text x="28" y="108" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">0.05% pool</text>
+<text x="250" y="108" font-size="16" fill="#a9b4c4" text-anchor="start" font-weight="400">$12.7 million traded in the week</text>
+<text x="28" y="140" font-size="16" fill="#f0f4fa" text-anchor="start" font-weight="400">No hold</text>
+<path d="M250 122h39.73127606255996q4 0 4 4v16q0 4 -4 4h-39.73127606255996z" fill="#e76624"/>
+<line x1="263.6145902816234" y1="134" x2="344.3450927418891" y2="134" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="263.6145902816234" y1="129" x2="263.6145902816234" y2="139" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="344.3450927418891" y1="129" x2="344.3450927418891" y2="139" stroke="#f0f4fa" stroke-width="2"/>
+<text x="356.3450927418891" y="140" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">6.7%</text>
+<text x="28" y="174" font-size="16" fill="#f0f4fa" text-anchor="start" font-weight="400">Hold, clock corrected</text>
+<path d="M250 156h445.5685226985177q4 0 4 4v16q0 4 -4 4h-445.5685226985177z" fill="#338ced"/>
+<line x1="688.8932580732801" y1="168" x2="709.0237300443339" y2="168" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="688.8932580732801" y1="163" x2="688.8932580732801" y2="173" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="709.0237300443339" y1="163" x2="709.0237300443339" y2="173" stroke="#f0f4fa" stroke-width="2"/>
+<text x="721.0237300443339" y="174" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">69.2%</text>
+<text x="28" y="208" font-size="16" fill="#f0f4fa" text-anchor="start" font-weight="400">Hold, as planned</text>
+<path d="M250 190h489.1548372036568q4 0 4 4v16q0 4 -4 4h-489.1548372036568z" fill="#338ced"/>
+<line x1="721.0098139602812" y1="202" x2="760.926120776756" y2="202" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="721.0098139602812" y1="197" x2="721.0098139602812" y2="207" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="760.926120776756" y1="197" x2="760.926120776756" y2="207" stroke="#f0f4fa" stroke-width="2"/>
+<text x="772.926120776756" y="208" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">75.9%</text>
+<text x="28" y="260" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">0.30% pool</text>
+<text x="250" y="260" font-size="16" fill="#a9b4c4" text-anchor="start" font-weight="400">$30,282 traded in the week</text>
+<text x="28" y="292" font-size="16" fill="#f0f4fa" text-anchor="start" font-weight="400">No hold</text>
+<path d="M250 274h23.757347109663765q4 0 4 4v16q0 4 -4 4h-23.757347109663765z" fill="#e76624"/>
+<line x1="263.90925053807763" y1="286" x2="289.1258544478288" y2="286" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="263.90925053807763" y1="281" x2="263.90925053807763" y2="291" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="289.1258544478288" y1="281" x2="289.1258544478288" y2="291" stroke="#f0f4fa" stroke-width="2"/>
+<text x="301.1258544478288" y="292" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">4.3%</text>
+<text x="28" y="326" font-size="16" fill="#f0f4fa" text-anchor="start" font-weight="400">Hold, clock corrected</text>
+<path d="M250 308h370.2904288477719q4 0 4 4v16q0 4 -4 4h-370.2904288477719z" fill="#338ced"/>
+<line x1="594.5345772061437" y1="320" x2="645.1789664466601" y2="320" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="594.5345772061437" y1="315" x2="594.5345772061437" y2="325" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="645.1789664466601" y1="315" x2="645.1789664466601" y2="325" stroke="#f0f4fa" stroke-width="2"/>
+<text x="657.1789664466601" y="326" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">57.6%</text>
+<text x="28" y="360" font-size="16" fill="#f0f4fa" text-anchor="start" font-weight="400">Hold, as planned</text>
+<path d="M250 342h431.8892544236603q4 0 4 4v16q0 4 -4 4h-431.8892544236603z" fill="#338ced"/>
+<line x1="651.3222698249658" y1="354" x2="709.2180277285581" y2="354" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="651.3222698249658" y1="349" x2="651.3222698249658" y2="359" stroke="#f0f4fa" stroke-width="2"/>
+<line x1="709.2180277285581" y1="349" x2="709.2180277285581" y2="359" stroke="#f0f4fa" stroke-width="2"/>
+<text x="721.2180277285581" y="360" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="700">67.1%</text>
+<line x1="250" y1="118" x2="250" y2="222" stroke="#a9b4c4" stroke-width="1"/>
+<line x1="250" y1="270" x2="250" y2="374" stroke="#a9b4c4" stroke-width="1"/>
+</svg>

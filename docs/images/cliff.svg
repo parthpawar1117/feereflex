@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>A slower loop falls off a cliff</title>
+<desc>0.5 s loop: 72% recovered with the hold, 46% without; 1 s loop: 72% recovered with the hold, 32% without; 2 s loop: 69% recovered with the hold, 4% without; 3 s loop: 69% recovered with the hold, 2% without; 4 s loop: 69% recovered with the hold, 3% without; 5 s loop: 69% recovered with the hold, 3% without; 6 s loop: 70% recovered with the hold, 3% without; 7 s loop: 33% recovered with the hold, 4% without; 8 s loop: 8% recovered with the hold, 5% without; 10 s loop: 7% recovered with the hold, 7% without</desc>
+<rect width="880" height="400" fill="#0d1117"/>
+<text x="28" y="40" font-size="22" fill="#f0f4fa" text-anchor="start" font-weight="700">At 2 s we recover 69%. At 8 s, only 8%</text>
+<text x="28" y="66" font-size="16" fill="#a9b4c4" text-anchor="start" font-weight="400">Share of the loss from Base price moves that LPs get back. Replay of a real 0.05% pool</text>
+<line x1="70" y1="330" x2="700" y2="330" stroke="#252c38" stroke-width="1"/>
+<text x="58" y="335" font-size="15" fill="#a9b4c4" text-anchor="end" font-weight="400">0%</text>
+<line x1="70" y1="271.5" x2="700" y2="271.5" stroke="#252c38" stroke-width="1"/>
+<text x="58" y="276.5" font-size="15" fill="#a9b4c4" text-anchor="end" font-weight="400">20%</text>
+<line x1="70" y1="213" x2="700" y2="213" stroke="#252c38" stroke-width="1"/>
+<text x="58" y="218" font-size="15" fill="#a9b4c4" text-anchor="end" font-weight="400">40%</text>
+<line x1="70" y1="154.5" x2="700" y2="154.5" stroke="#252c38" stroke-width="1"/>
+<text x="58" y="159.5" font-size="15" fill="#a9b4c4" text-anchor="end" font-weight="400">60%</text>
+<line x1="70" y1="96" x2="700" y2="96" stroke="#252c38" stroke-width="1"/>
+<text x="58" y="101" font-size="15" fill="#a9b4c4" text-anchor="end" font-weight="400">80%</text>
+<rect x="153.16" y="96" width="165.12300000000002" height="234" fill="#f0f4fa" opacity="0.08"/>
+<text x="235.7215" y="242.25" font-size="16" fill="#f0f4fa" text-anchor="middle" font-weight="400">our live loops</text>
+<text x="235.7215" y="263.25" font-size="16" fill="#f0f4fa" text-anchor="middle" font-weight="700">1.3 s to 3.9 s</text>
+<path d="M101.5 185.6L133.0 223.5L196.0 307.2L259.0 312.6L322.0 312.4L385.0 311.3L448.0 310.0L511.0 308.2L574.0 305.7L700.0 300.9L700.0 318.0L574.0 322.1L511.0 324.1L448.0 325.6L385.0 326.7L322.0 327.7L259.0 328.0L196.0 323.2L133.0 246.5L101.5 202.2z" fill="#e76624" opacity="0.22"/>
+<path d="M101.5 114.4L133.0 114.9L196.0 123.4L259.0 123.5L322.0 123.0L385.0 122.8L448.0 122.4L511.0 223.3L574.0 298.3L700.0 299.1L700.0 316.6L574.0 314.3L511.0 243.3L448.0 131.1L385.0 131.5L322.0 132.0L259.0 132.5L196.0 132.5L133.0 124.7L101.5 124.3z" fill="#338ced" opacity="0.22"/>
+<path d="M101.5 194.5L133.0 236.1L196.0 317.3L259.0 323.0L322.0 322.6L385.0 321.4L448.0 319.9L511.0 318.0L574.0 315.3L700.0 310.6" fill="none" stroke="#e76624" stroke-width="2.5"/>
+<circle cx="101.5" cy="194.5" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="133.0" cy="236.1" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="196.0" cy="317.3" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="259.0" cy="323.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="322.0" cy="322.6" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="385.0" cy="321.4" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="448.0" cy="319.9" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="511.0" cy="318.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="574.0" cy="315.3" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/><circle cx="700.0" cy="310.6" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<path d="M101.5 119.3L133.0 119.6L196.0 127.7L259.0 127.8L322.0 127.2L385.0 126.8L448.0 126.5L511.0 234.3L574.0 307.6L700.0 309.0" fill="none" stroke="#338ced" stroke-width="2.5"/>
+<circle cx="101.5" cy="119.3" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="133.0" cy="119.6" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="196.0" cy="127.7" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="259.0" cy="127.8" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="322.0" cy="127.2" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="385.0" cy="126.8" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="448.0" cy="126.5" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="511.0" cy="234.3" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="574.0" cy="307.6" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/><circle cx="700.0" cy="309.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="70" y="354" font-size="15" fill="#a9b4c4" text-anchor="middle" font-weight="400">0 s</text>
+<text x="196" y="354" font-size="15" fill="#a9b4c4" text-anchor="middle" font-weight="400">2 s</text>
+<text x="322" y="354" font-size="15" fill="#a9b4c4" text-anchor="middle" font-weight="400">4 s</text>
+<text x="448" y="354" font-size="15" fill="#a9b4c4" text-anchor="middle" font-weight="400">6 s</text>
+<text x="574" y="354" font-size="15" fill="#a9b4c4" text-anchor="middle" font-weight="400">8 s</text>
+<text x="700" y="354" font-size="15" fill="#a9b4c4" text-anchor="middle" font-weight="400">10 s</text>
+<text x="385" y="382" font-size="15" fill="#a9b4c4" text-anchor="middle" font-weight="400">Time of the full loop</text>
+<rect x="722" y="142.5" width="14" height="14" fill="#338ced"/>
+<text x="744" y="154.5" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="400">0.10% hold</text>
+<rect x="722" y="172.5" width="14" height="14" fill="#e76624"/>
+<text x="744" y="184.5" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="400">No hold</text>
+<text x="716" y="313.97037082602714" font-size="16" fill="#f0f4fa" text-anchor="start" font-weight="400">both 7%</text>
+</svg>

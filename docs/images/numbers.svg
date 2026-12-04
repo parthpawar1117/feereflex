@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Headline results</title>
+<desc>2.1 s median full loop 60 of 60 loops arrived; 25 of 25 early trades charged our own fast bot, live; 69% of the loss recovered in a replay. No hold: 4%; 30 of 31 ordinary traders got everything back</desc>
+<rect width="880" height="176" fill="#0d1117"/>
+
+<text x="28" y="82" font-size="42" fill="#f0f4fa" text-anchor="start" font-weight="700">2.1 s</text>
+<text x="28" y="114" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="400">median full loop</text>
+<text x="28" y="138" font-size="15" fill="#a9b4c4" text-anchor="start" font-weight="400">60 of 60 loops arrived</text>
+<line x1="226" y1="36" x2="226" y2="140" stroke="#252c38" stroke-width="1"/>
+<text x="244" y="82" font-size="42" fill="#f0f4fa" text-anchor="start" font-weight="700">25 of 25</text>
+<text x="244" y="114" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="400">early trades charged</text>
+<text x="244" y="138" font-size="15" fill="#a9b4c4" text-anchor="start" font-weight="400">our own fast bot, live</text>
+<line x1="442" y1="36" x2="442" y2="140" stroke="#252c38" stroke-width="1"/>
+<text x="460" y="82" font-size="42" fill="#f0f4fa" text-anchor="start" font-weight="700">69%</text>
+<text x="460" y="114" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="400">of the loss recovered</text>
+<text x="460" y="138" font-size="15" fill="#a9b4c4" text-anchor="start" font-weight="400">in a replay. No hold: 4%</text>
+<line x1="658" y1="36" x2="658" y2="140" stroke="#252c38" stroke-width="1"/>
+<text x="676" y="82" font-size="42" fill="#f0f4fa" text-anchor="start" font-weight="700">30 of 31</text>
+<text x="676" y="114" font-size="17" fill="#f0f4fa" text-anchor="start" font-weight="400">ordinary traders</text>
+<text x="676" y="138" font-size="15" fill="#a9b4c4" text-anchor="start" font-weight="400">got everything back</text>
+</svg>
